@@ -3,7 +3,7 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import { provideRouter, withRouterConfig } from '@angular/router';
 import { LayoutModule } from '@angular/cdk/layout';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { provideXiriServices } from '../../../xiri-ng/src/public-api';
+import { provideXiriServices, xiriProtocolInterceptor } from '../../../xiri-ng/src/public-api';
 import { AppRoutes } from './app-routing.module';
 import { mockApiInterceptor } from './mock/mock-api.interceptor';
 
@@ -12,7 +12,7 @@ export const appProviders: ( Provider | EnvironmentProviders )[] = [
 	provideZonelessChangeDetection(),
 	importProvidersFrom( LayoutModule ),
 	provideDateFnsAdapter(),
-	provideHttpClient( withFetch(), withInterceptors( [ mockApiInterceptor ] ) ),
+	provideHttpClient( withFetch(), withInterceptors( [ xiriProtocolInterceptor, mockApiInterceptor ] ) ),
 	provideXiriServices( { api: '/api/' } ),
 	provideRouter( AppRoutes, withRouterConfig( { onSameUrlNavigation: 'reload' } ) ),
 ];

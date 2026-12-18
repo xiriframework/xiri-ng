@@ -7,6 +7,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Protocol version.** `XIRI_PROTOCOL_VERSION` (1) and the optional `xiriProtocolInterceptor`: with
+  `provideHttpClient( withInterceptors( [ xiriProtocolInterceptor ] ) )` it warns once per mismatching value in dev mode
+  when the backend reports another version via `X-Xiri-Protocol` (xiri-go `protocol.Middleware()`).
+
 ## [0.10.8]
 
 ### Changed
