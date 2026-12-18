@@ -7,6 +7,11 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Stability policy from 1.0** (README "Stability"). `release.sh` stops when the public API loses lines from
+  `api/xiri-ng.d.txt` without a major bump; `npm run api:update` refreshes the file.
+
 ### Removed
 
 - **`XiriDataService.postDownload()`** (deprecated): use `postFileResponse()` + `XiriDownloadService.download()`.
