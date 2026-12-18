@@ -254,11 +254,11 @@ describe( 'XiriDynComponentComponent', () => {
 			expect( warn ).toHaveBeenCalledWith( 'xiri: stat.data.fooUnbekannt ist unbekannt (xiri-go und xiri-ng passen nicht zusammen?)' );
 		} );
 
-		it( 'still bei bekannten Feldern, bei {url, reload} und bei Typen ohne Schema', () => {
+		it( 'still bei bekannten Feldern, bei {url, reload} und bei Typen ohne Schema (eigene Typen der Host-App)', () => {
 			render( [
 				{ type: 'stat', data: { value: 1, label: 'x', icon: 'speed' } },
 				{ type: 'stat', data: { url: '/api/Stat', reload: true } },
-				{ type: 'infotext', data: { irgendwas: 1 } },
+				{ type: 'eigener-typ', data: { irgendwas: 1 } },
 			] );
 
 			expect( warn ).not.toHaveBeenCalled();

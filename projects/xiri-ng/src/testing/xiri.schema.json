@@ -39,6 +39,252 @@
 			],
 			"additionalProperties": false
 		},
+		"card": {
+			"type": "object",
+			"properties": {
+				"header": {
+					"type": "string"
+				},
+				"headerSub": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"headerIcon": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"headerIconColor": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"type": {
+					"type": "string"
+				},
+				"buttonsTop": {
+					"type": [
+						"null",
+						"object"
+					],
+					"additionalProperties": true
+				},
+				"buttonsBottom": {
+					"type": [
+						"null",
+						"object"
+					],
+					"additionalProperties": true
+				},
+				"collapsible": {
+					"type": "boolean"
+				},
+				"collapsed": {
+					"type": "boolean"
+				},
+				"maxHeight": {
+					"type": "string"
+				},
+				"padding": {
+					"type": "string"
+				},
+				"flat": {
+					"type": "boolean"
+				},
+				"url": {
+					"type": "string"
+				},
+				"reload": {
+					"type": "boolean"
+				},
+				"components": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				},
+				"fields": {
+					"description": "Spalten-Definitionen der Tabelle"
+				},
+				"data": {
+					"description": "Tabellenzeilen"
+				},
+				"dense": {
+					"type": "boolean"
+				},
+				"forceMinWidth": {
+					"type": "boolean"
+				},
+				"showHeader": {
+					"type": "boolean"
+				},
+				"content": {
+					"description": "Inhalt bei CardType ungleich table"
+				}
+			},
+			"required": [
+				"header",
+				"headerSub",
+				"headerIcon",
+				"headerIconColor",
+				"type",
+				"buttonsTop",
+				"buttonsBottom"
+			],
+			"additionalProperties": false
+		},
+		"chat": {
+			"type": "object",
+			"properties": {
+				"url": {
+					"type": "string"
+				},
+				"stream": {
+					"type": "string"
+				},
+				"poll": {
+					"type": "integer"
+				},
+				"placeholder": {
+					"type": "string"
+				},
+				"maxLength": {
+					"type": "integer"
+				},
+				"height": {
+					"type": "string"
+				},
+				"readonly": {
+					"type": "boolean"
+				},
+				"messages": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string"
+							},
+							"text": {
+								"type": "string"
+							},
+							"time": {
+								"type": "integer"
+							},
+							"format": {
+								"type": "string"
+							},
+							"own": {
+								"type": "boolean"
+							},
+							"status": {
+								"type": "string"
+							},
+							"from": {
+								"type": "string"
+							},
+							"avatar": {
+								"type": "string"
+							},
+							"clientId": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"id",
+							"text",
+							"time"
+						],
+						"additionalProperties": false
+					}
+				},
+				"cursor": {
+					"type": "string"
+				},
+				"hasOlder": {
+					"type": "boolean"
+				},
+				"activity": {
+					"type": [
+						"null",
+						"object"
+					],
+					"properties": {
+						"text": {
+							"type": "string"
+						},
+						"since": {
+							"type": "integer"
+						}
+					},
+					"required": [
+						"text"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"url"
+			],
+			"additionalProperties": false
+		},
+		"description-list": {
+			"type": "object",
+			"properties": {
+				"items": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"label": {
+								"type": "string"
+							},
+							"value": {
+								"type": "string"
+							},
+							"icon": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							},
+							"type": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"label",
+							"value"
+						],
+						"additionalProperties": false
+					}
+				},
+				"columns": {
+					"type": "integer"
+				},
+				"layout": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"items"
+			],
+			"additionalProperties": false
+		},
 		"empty-state": {
 			"type": "object",
 			"properties": {
@@ -66,6 +312,128 @@
 			],
 			"additionalProperties": false
 		},
+		"html": {
+			"type": "object",
+			"properties": {
+				"html": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"html"
+			],
+			"additionalProperties": false
+		},
+		"imagetext": {
+			"type": "object",
+			"properties": {
+				"url": {
+					"type": "string"
+				},
+				"info": {
+					"type": "string"
+				},
+				"header": {
+					"type": "string"
+				},
+				"headerSub": {
+					"type": "string"
+				},
+				"headerIcon": {
+					"type": "string"
+				},
+				"headerIconColor": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"url",
+				"info"
+			],
+			"additionalProperties": false
+		},
+		"infopoint": {
+			"type": "object",
+			"properties": {
+				"info": {
+					"type": "string"
+				},
+				"text": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"icon": {
+					"type": "string"
+				},
+				"iconColor": {
+					"type": "string"
+				},
+				"iconSet": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"url": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"urlParams": {
+					"type": [
+						"null",
+						"object"
+					],
+					"additionalProperties": {
+						"type": "string"
+					}
+				},
+				"dense": {
+					"type": [
+						"null",
+						"boolean"
+					]
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"html": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"info",
+				"text",
+				"icon",
+				"iconColor",
+				"iconSet",
+				"url",
+				"urlParams",
+				"dense"
+			],
+			"additionalProperties": false
+		},
+		"infotext": {
+			"type": "object",
+			"properties": {
+				"text": {
+					"type": "string"
+				},
+				"html": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"text"
+			],
+			"additionalProperties": false
+		},
 		"lazy": {
 			"type": "object",
 			"properties": {
@@ -81,6 +449,232 @@
 			},
 			"required": [
 				"url"
+			],
+			"additionalProperties": false
+		},
+		"links": {
+			"type": "object",
+			"properties": {
+				"data": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				},
+				"header": {
+					"type": "string"
+				},
+				"headerSub": {
+					"type": "string"
+				},
+				"headerIcon": {
+					"type": "string"
+				},
+				"headerIconColor": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"data"
+			],
+			"additionalProperties": false
+		},
+		"list": {
+			"type": "object",
+			"properties": {
+				"sections": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": [
+									"null",
+									"string"
+								]
+							},
+							"data": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string"
+										},
+										"url": {
+											"type": "string"
+										},
+										"info": {
+											"type": "string"
+										},
+										"icon": {
+											"type": "string"
+										},
+										"iconColor": {
+											"type": "string"
+										},
+										"iconSet": {
+											"type": [
+												"null",
+												"string"
+											]
+										},
+										"hasFavorite": {
+											"type": "boolean"
+										},
+										"isFavorite": {
+											"type": "boolean"
+										},
+										"favoriteUrl": {
+											"type": [
+												"null",
+												"string"
+											]
+										},
+										"favoriteHint": {
+											"type": [
+												"null",
+												"string"
+											]
+										}
+									},
+									"required": [
+										"name",
+										"url",
+										"info",
+										"icon",
+										"iconColor",
+										"iconSet",
+										"hasFavorite",
+										"isFavorite",
+										"favoriteUrl",
+										"favoriteHint"
+									],
+									"additionalProperties": false
+								}
+							}
+						},
+						"required": [
+							"name",
+							"data"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"sections"
+			],
+			"additionalProperties": false
+		},
+		"markdown": {
+			"type": "object",
+			"properties": {
+				"text": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"text"
+			],
+			"additionalProperties": false
+		},
+		"multi-stat": {
+			"type": "object",
+			"properties": {
+				"items": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"value": {
+								"description": "Kennzahl, string oder number"
+							},
+							"label": {
+								"type": "string"
+							},
+							"compact": {
+								"type": "boolean"
+							},
+							"icon": {
+								"type": "string"
+							},
+							"iconColor": {
+								"type": "string"
+							},
+							"trend": {
+								"type": [
+									"null",
+									"object"
+								],
+								"properties": {
+									"value": {
+										"type": "number"
+									},
+									"direction": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"value",
+									"direction"
+								],
+								"additionalProperties": false
+							},
+							"prefix": {
+								"type": "string"
+							},
+							"suffix": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							},
+							"reference": {
+								"type": "string"
+							},
+							"link": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"value",
+							"label"
+						],
+						"additionalProperties": false
+					}
+				},
+				"title": {
+					"type": "string"
+				},
+				"icon": {
+					"type": "string"
+				},
+				"iconColor": {
+					"type": "string"
+				},
+				"verticalItems": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"items"
 			],
 			"additionalProperties": false
 		},
@@ -227,6 +821,86 @@
 			],
 			"additionalProperties": false
 		},
+		"stat-grid": {
+			"type": "object",
+			"properties": {
+				"stats": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"value": {
+								"description": "Kennzahl, string oder number"
+							},
+							"label": {
+								"type": "string"
+							},
+							"compact": {
+								"type": "boolean"
+							},
+							"icon": {
+								"type": "string"
+							},
+							"iconColor": {
+								"type": "string"
+							},
+							"trend": {
+								"type": [
+									"null",
+									"object"
+								],
+								"properties": {
+									"value": {
+										"type": "number"
+									},
+									"direction": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"value",
+									"direction"
+								],
+								"additionalProperties": false
+							},
+							"prefix": {
+								"type": "string"
+							},
+							"suffix": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							},
+							"reference": {
+								"type": "string"
+							},
+							"link": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"value",
+							"label"
+						],
+						"additionalProperties": false
+					}
+				},
+				"columns": {
+					"type": "integer"
+				},
+				"title": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"stats"
+			],
+			"additionalProperties": false
+		},
 		"status": {
 			"type": "object",
 			"properties": {
@@ -253,6 +927,48 @@
 				"label"
 			],
 			"additionalProperties": false
+		},
+		"timeline": {
+			"type": "object",
+			"properties": {
+				"items": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"title": {
+								"type": "string"
+							},
+							"description": {
+								"type": "string"
+							},
+							"datetime": {
+								"type": "string"
+							},
+							"icon": {
+								"type": "string"
+							},
+							"iconColor": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"title"
+						],
+						"additionalProperties": false
+					}
+				},
+				"orientation": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"items"
+			],
+			"additionalProperties": false
 		}
 	},
 	"title": "xiri component",
@@ -276,10 +992,281 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"$ref": "#/$defs/card"
+				},
+				"type": {
+					"const": "card"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/chat"
+				},
+				"type": {
+					"const": "chat"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/description-list"
+				},
+				"type": {
+					"const": "description-list"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/empty-state"
 				},
 				"type": {
 					"const": "empty-state"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/html"
+				},
+				"type": {
+					"const": "html"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/imagetext"
+				},
+				"type": {
+					"const": "imagetext"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/infopoint"
+				},
+				"type": {
+					"const": "infopoint"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/infotext"
+				},
+				"type": {
+					"const": "infotext"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/links"
+				},
+				"type": {
+					"const": "links"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/list"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "list"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/markdown"
+				},
+				"type": {
+					"const": "markdown"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/multi-stat"
+						},
+						{
+							"type": "object",
+							"properties": {
+								"url": {
+									"type": "string"
+								},
+								"reload": {
+									"type": [
+										"null",
+										"boolean"
+									]
+								},
+								"icon": {
+									"type": "string"
+								},
+								"iconColor": {
+									"type": "string"
+								},
+								"items": {
+									"type": [
+										"null",
+										"array"
+									],
+									"items": {
+										"type": "object",
+										"properties": {
+											"value": {
+												"description": "Kennzahl, string oder number"
+											},
+											"label": {
+												"type": "string"
+											},
+											"compact": {
+												"type": "boolean"
+											},
+											"icon": {
+												"type": "string"
+											},
+											"iconColor": {
+												"type": "string"
+											},
+											"trend": {
+												"type": [
+													"null",
+													"object"
+												],
+												"properties": {
+													"value": {
+														"type": "number"
+													},
+													"direction": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"value",
+													"direction"
+												],
+												"additionalProperties": false
+											},
+											"prefix": {
+												"type": "string"
+											},
+											"suffix": {
+												"type": "string"
+											},
+											"color": {
+												"type": "string"
+											},
+											"reference": {
+												"type": "string"
+											},
+											"link": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"value",
+											"label"
+										],
+										"additionalProperties": false
+									}
+								},
+								"title": {
+									"type": "string"
+								},
+								"verticalItems": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"url"
+							],
+							"additionalProperties": false
+						}
+					]
+				},
+				"type": {
+					"const": "multi-stat"
 				}
 			},
 			"required": [
@@ -375,10 +1362,133 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/stat-grid"
+						},
+						{
+							"type": "object",
+							"properties": {
+								"url": {
+									"type": "string"
+								},
+								"reload": {
+									"type": [
+										"null",
+										"boolean"
+									]
+								},
+								"columns": {
+									"type": "integer"
+								},
+								"stats": {
+									"type": [
+										"null",
+										"array"
+									],
+									"items": {
+										"type": "object",
+										"properties": {
+											"value": {
+												"description": "Kennzahl, string oder number"
+											},
+											"label": {
+												"type": "string"
+											},
+											"compact": {
+												"type": "boolean"
+											},
+											"icon": {
+												"type": "string"
+											},
+											"iconColor": {
+												"type": "string"
+											},
+											"trend": {
+												"type": [
+													"null",
+													"object"
+												],
+												"properties": {
+													"value": {
+														"type": "number"
+													},
+													"direction": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"value",
+													"direction"
+												],
+												"additionalProperties": false
+											},
+											"prefix": {
+												"type": "string"
+											},
+											"suffix": {
+												"type": "string"
+											},
+											"color": {
+												"type": "string"
+											},
+											"reference": {
+												"type": "string"
+											},
+											"link": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"value",
+											"label"
+										],
+										"additionalProperties": false
+									}
+								},
+								"title": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"url"
+							],
+							"additionalProperties": false
+						}
+					]
+				},
+				"type": {
+					"const": "stat-grid"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/status"
 				},
 				"type": {
 					"const": "status"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/timeline"
+				},
+				"type": {
+					"const": "timeline"
 				}
 			},
 			"required": [
@@ -395,10 +1505,7 @@
 						"bulletchart",
 						"buttonline",
 						"calendar",
-						"card",
-						"chat",
 						"container",
-						"description-list",
 						"divider",
 						"expansion",
 						"form",
@@ -406,15 +1513,7 @@
 						"gaugechart",
 						"header",
 						"heatmap",
-						"html",
-						"imagetext",
-						"infopoint",
-						"infotext",
 						"linechart",
-						"links",
-						"list",
-						"markdown",
-						"multi-stat",
 						"page-header",
 						"piechart",
 						"query",
@@ -423,12 +1522,10 @@
 						"scatterchart",
 						"section",
 						"spacer",
-						"stat-grid",
 						"stepper",
 						"table",
 						"tabs",
 						"tachotime",
-						"timeline",
 						"toolbar",
 						"tree"
 					]

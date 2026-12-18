@@ -1,0 +1,16 @@
+{
+	"data": {
+		"icon": "local_shipping",
+		"iconColor": "primary",
+		"items": [
+			{
+				"label": "Fahrzeuge",
+				"value": 40
+			}
+		],
+		"title": "Flotte",
+		"verticalItems": true
+	},
+	"display": "xcol-6",
+	"type": "multi-stat"
+}

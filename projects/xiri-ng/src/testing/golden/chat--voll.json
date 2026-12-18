@@ -1,0 +1,37 @@
+{
+	"data": {
+		"activity": {
+			"since": 1797584520,
+			"text": "Agent arbeitet"
+		},
+		"cursor": "c1",
+		"hasOlder": true,
+		"height": "100%",
+		"maxLength": 500,
+		"messages": [
+			{
+				"avatar": "/avatar/anna.png",
+				"from": "Anna",
+				"id": "m1",
+				"text": "Hallo",
+				"time": 1797584400
+			},
+			{
+				"clientId": "c-1",
+				"format": "markdown",
+				"id": "m2",
+				"own": true,
+				"status": "read",
+				"text": "**Ja**",
+				"time": 1797584460
+			}
+		],
+		"placeholder": "Nachricht",
+		"poll": 5,
+		"readonly": true,
+		"stream": "/api/Chat/1/Stream",
+		"url": "/api/Chat/1"
+	},
+	"display": "xcol-6",
+	"type": "chat"
+}

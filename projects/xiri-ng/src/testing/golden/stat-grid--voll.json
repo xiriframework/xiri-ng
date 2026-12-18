@@ -1,0 +1,15 @@
+{
+	"data": {
+		"columns": 3,
+		"stats": [
+			{
+				"icon": "wifi",
+				"label": "Online",
+				"value": 12
+			}
+		],
+		"title": "Kennzahlen"
+	},
+	"display": "xcol-6",
+	"type": "stat-grid"
+}

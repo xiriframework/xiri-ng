@@ -1,0 +1,12 @@
+{
+	"data": {
+		"icon": "local_shipping",
+		"iconColor": "primary",
+		"items": null,
+		"reload": true,
+		"title": "Flotte",
+		"url": "/api/Flotte",
+		"verticalItems": true
+	},
+	"type": "multi-stat"
+}

@@ -1,0 +1,24 @@
+{
+	"data": {
+		"compact": true,
+		"data": [
+			{
+				"action": "link",
+				"color": "primary",
+				"default": false,
+				"disabled": false,
+				"hint": "",
+				"target": "_self",
+				"text": "Dokumentation",
+				"type": "stroked",
+				"url": "/Doku"
+			}
+		],
+		"header": "Weiterführend",
+		"headerIcon": "link",
+		"headerIconColor": "primary",
+		"headerSub": "Hilfe"
+	},
+	"display": "xcol-6",
+	"type": "links"
+}

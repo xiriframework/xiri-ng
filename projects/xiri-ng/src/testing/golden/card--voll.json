@@ -1,0 +1,73 @@
+{
+	"data": {
+		"buttonsBottom": {
+			"buttons": [
+				{
+					"action": "link",
+					"color": "primary",
+					"default": false,
+					"disabled": false,
+					"hint": "",
+					"target": "_self",
+					"text": "Alle",
+					"type": "stroked",
+					"url": "/Geraet"
+				}
+			],
+			"class": "right"
+		},
+		"buttonsTop": {
+			"buttons": [
+				{
+					"action": "link",
+					"color": "primary",
+					"default": false,
+					"disabled": false,
+					"hint": "",
+					"target": "_self",
+					"text": "Bearbeiten",
+					"type": "stroked",
+					"url": "/Geraet/1/Edit"
+				}
+			],
+			"class": "right"
+		},
+		"collapsed": true,
+		"collapsible": true,
+		"data": [
+			{
+				"id": "Status",
+				"text": "Aktiv"
+			}
+		],
+		"dense": false,
+		"fields": [
+			{
+				"id": "id",
+				"name": "Name",
+				"format": "text",
+				"display": "info",
+				"minWidth": "30px"
+			},
+			{
+				"id": "text",
+				"name": "Text",
+				"format": "text",
+				"display": "right",
+				"minWidth": "30px"
+			}
+		],
+		"flat": true,
+		"forceMinWidth": true,
+		"header": "Details",
+		"headerIcon": "info",
+		"headerIconColor": "primary",
+		"headerSub": "Gerät 1",
+		"maxHeight": "300px",
+		"padding": "sm",
+		"showHeader": true,
+		"type": "table"
+	},
+	"display": "xcol-6",
+	"type": "card"
+}
