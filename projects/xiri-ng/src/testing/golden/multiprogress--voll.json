@@ -1,0 +1,29 @@
+{
+	"data": {
+		"compact": true,
+		"data": [
+			{
+				"color": "primary",
+				"progress": 100,
+				"text": "Gesamt",
+				"value": "10"
+			},
+			{
+				"color": "success",
+				"progress": 70,
+				"text": "Erledigt",
+				"value": "7"
+			},
+			{
+				"color": "warn",
+				"progress": 30,
+				"text": "Offen",
+				"value": "3"
+			}
+		],
+		"header": "Status",
+		"show": 1
+	},
+	"display": "xcol-6",
+	"type": "multiprogress"
+}

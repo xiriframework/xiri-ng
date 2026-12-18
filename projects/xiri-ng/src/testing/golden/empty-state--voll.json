@@ -1,0 +1,21 @@
+{
+	"data": {
+		"button": {
+			"action": "link",
+			"color": "primary",
+			"default": false,
+			"disabled": false,
+			"hint": "",
+			"target": "_self",
+			"text": "Gerät anlegen",
+			"type": "stroked",
+			"url": "/Geraet/Neu"
+		},
+		"description": "Lege ein Gerät an.",
+		"icon": "inbox",
+		"iconColor": "primary",
+		"title": "Keine Einträge"
+	},
+	"display": "xcol-6",
+	"type": "empty-state"
+}

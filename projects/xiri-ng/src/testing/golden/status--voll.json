@@ -1,0 +1,11 @@
+{
+	"data": {
+		"ariaLabel": "Status: Wartung",
+		"hint": "Seit 10 Uhr",
+		"icon": "build",
+		"label": "Wartung",
+		"tone": "warning",
+		"variant": "dot"
+	},
+	"type": "status"
+}
