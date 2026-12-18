@@ -50,6 +50,16 @@ fi
 npm test -- --watch=false
 npm run typecheck
 
+# Öffentliche API: Fehlen Zeilen aus api/xiri-ng.d.txt, ist das ein Breaking Change und nur mit
+# einem Major erlaubt. Gewollte Änderungen ohne Major: `npm run api:update` committen.
+CURRENT_MAJOR="$(node -p "require('./projects/xiri-ng/package.json').version.split('.')[0]")"
+if [[ "$BUMP" == major || ( "$BUMP" =~ ^[0-9] && "${BUMP%%.*}" -gt "$CURRENT_MAJOR" ) ]]; then
+  echo "Major-Release — API-Prüfung übersprungen."
+else
+  npm run build
+  node scripts/api.mjs check || { echo "Error: Breaking Change ohne Major — npm run publish -- major, oder bewusst npm run api:update committen."; exit 1; }
+fi
+
 # Bump version
 ( cd projects/xiri-ng && npm version "$BUMP" )
 VERSION="v$(node -p "require('./projects/xiri-ng/package.json').version")"
@@ -74,7 +84,8 @@ if [[ ! -f dist/xiri-ng/skills/xiri-ng-expert/SKILL.md ]]; then
 fi
 
 # Commit, tag, push
-git add projects/xiri-ng/package.json CHANGELOG.md
+node scripts/api.mjs write
+git add projects/xiri-ng/package.json CHANGELOG.md api/xiri-ng.d.txt
 git commit -m "Bump version to $VERSION"
 git tag -a "$VERSION" -m "$VERSION"
 git push --follow-tags
