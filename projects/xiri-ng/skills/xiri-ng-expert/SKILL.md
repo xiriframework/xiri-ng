@@ -34,6 +34,10 @@ export const appConfig: ApplicationConfig = {
 
 Alle Services sind `providedIn: 'root'` (automatisch verfügbar nach Provider-Registrierung).
 
+Optional: `provideHttpClient( withInterceptors( [ xiriProtocolInterceptor ] ) )` warnt im Dev-Modus einmal, wenn das
+Backend über `X-Xiri-Protocol` (xiri-go `protocol.Middleware()`) eine andere Protokollversion als
+`XIRI_PROTOCOL_VERSION` meldet.
+
 ## Services — Quick Reference
 
 ```typescript

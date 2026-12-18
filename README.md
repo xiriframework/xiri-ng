@@ -320,6 +320,23 @@ at `projects/demo/src/app/dynpage/`.)
 
 **[xiri-go](https://github.com/xiriframework/xiri-go)** is the official Go backend framework for xiri-ng. It provides type-safe builders for all xiri-ng components, eliminating manual JSON writing and preventing configuration errors.
 
+### Protocol version
+
+xiri-ng and xiri-go are versioned independently. They fit together when their **protocol version** matches:
+`XIRI_PROTOCOL_VERSION` here, `protocol.Version` in xiri-go. It only increases on a breaking change to the JSON format
+(field removed or renamed, meaning changed); new optional fields and new component types keep it.
+
+If the backend sends its version (`e.Use(protocol.Middleware())` in xiri-go, header `X-Xiri-Protocol`), the optional
+interceptor warns once per mismatching value in dev mode:
+
+```typescript
+provideHttpClient( withInterceptors( [ xiriProtocolInterceptor ] ) )
+```
+
+| Protocol | xiri-ng | xiri-go |
+|---|---|---|
+| 1 | first release with `XIRI_PROTOCOL_VERSION` (after 0.10.8) | first release with package `protocol` (after v0.10.1) |
+
 ### Why xiri-go?
 
 - ✅ **Type-safe component generation** - No more JSON typos or missing fields
