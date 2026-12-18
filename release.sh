@@ -39,6 +39,11 @@ if [[ -z "$(awk '/^## \[Unreleased\]/{f=1;next} /^## \[/{f=0} f' CHANGELOG.md | 
   exit 1
 fi
 
+# Golden-Files müssen dem Stand von xiri-go entsprechen (nur wenn das Nachbar-Repo da ist).
+if [[ -d ../xiri-go/golden/testdata ]]; then
+  npm run golden:check || { echo "Golden-Files veraltet: npm run golden:sync"; exit 1; }
+fi
+
 # Tests vor dem Bump, damit ein Fehlschlag keinen Versions-Commit hinterlässt.
 # typecheck zusätzlich zu test: `ng test` läuft über esbuild und prüft keine Typen, ein
 # Spec, der einen Typvertrag festnagelt (z. B. string-IDs via writeValue), fällt sonst durch.
