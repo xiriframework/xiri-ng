@@ -1,0 +1,7 @@
+{
+	"data": {
+		"reload": true,
+		"url": "/api/Stat/Geraete"
+	},
+	"type": "stat"
+}

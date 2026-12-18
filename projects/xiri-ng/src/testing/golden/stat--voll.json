@@ -1,0 +1,19 @@
+{
+	"data": {
+		"color": "primary",
+		"compact": true,
+		"icon": "speed",
+		"iconColor": "success",
+		"label": "Verfügbarkeit",
+		"link": "/Verfuegbarkeit",
+		"prefix": "≈",
+		"reference": "Vormonat",
+		"suffix": " %",
+		"trend": {
+			"direction": "up",
+			"value": 1.5
+		},
+		"value": "98 %"
+	},
+	"type": "stat"
+}

@@ -1,0 +1,168 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$defs": {
+		"lazy": {
+			"type": "object",
+			"properties": {
+				"url": {
+					"type": "string"
+				},
+				"reload": {
+					"type": [
+						"null",
+						"boolean"
+					]
+				}
+			},
+			"required": [
+				"url"
+			],
+			"additionalProperties": false
+		},
+		"stat": {
+			"type": "object",
+			"properties": {
+				"value": {
+					"type": [
+						"string",
+						"number"
+					],
+					"description": "Kennzahl, string oder number"
+				},
+				"label": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"icon": {
+					"type": "string"
+				},
+				"iconColor": {
+					"type": "string"
+				},
+				"trend": {
+					"type": [
+						"null",
+						"object"
+					],
+					"properties": {
+						"value": {
+							"type": "number"
+						},
+						"direction": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"value",
+						"direction"
+					],
+					"additionalProperties": false
+				},
+				"prefix": {
+					"type": "string"
+				},
+				"suffix": {
+					"type": "string"
+				},
+				"color": {
+					"type": "string"
+				},
+				"reference": {
+					"type": "string"
+				},
+				"link": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"value",
+				"label"
+			],
+			"additionalProperties": false
+		}
+	},
+	"title": "xiri component",
+	"oneOf": [
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/stat"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "stat"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"type": {
+					"enum": [
+						"barchart",
+						"bulletchart",
+						"buttonline",
+						"calendar",
+						"callout",
+						"card",
+						"chat",
+						"container",
+						"description-list",
+						"divider",
+						"empty-state",
+						"expansion",
+						"form",
+						"gantt",
+						"gaugechart",
+						"header",
+						"heatmap",
+						"html",
+						"imagetext",
+						"infopoint",
+						"infotext",
+						"linechart",
+						"links",
+						"list",
+						"markdown",
+						"multi-stat",
+						"multiprogress",
+						"page-header",
+						"piechart",
+						"progress",
+						"query",
+						"radarchart",
+						"sankey",
+						"scatterchart",
+						"section",
+						"spacer",
+						"stat-grid",
+						"status",
+						"stepper",
+						"table",
+						"tabs",
+						"tachotime",
+						"timeline",
+						"toolbar",
+						"tree"
+					]
+				}
+			},
+			"required": [
+				"type"
+			]
+		}
+	]
+}
