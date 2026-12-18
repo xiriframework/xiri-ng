@@ -15,10 +15,12 @@ import { XiriDynComponentComponent } from './dyncomponent.component';
 import { XiriDynData } from './dyndata.interface';
 import { COMPONENT_CATALOG } from './component-catalog';
 import { provideXiriServices } from '../provider';
+import { XIRI_PROTOCOL_VERSION } from '../protocol';
 
 // Golden-Files: echtes Print-JSON aus xiri-go (golden/testdata), kopiert per `npm run golden:sync`.
 const goldenDir: string = join( dirname( fileURLToPath( import.meta.url ) ), '../../testing/golden' );
-const goldenFiles: string[] = ( readdirSync( goldenDir ) as string[] ).filter( f => f.endsWith( '.json' ) ).sort();
+// meta.json trägt die Protokollversion, keine Komponente.
+const goldenFiles: string[] = ( readdirSync( goldenDir ) as string[] ).filter( f => f.endsWith( '.json' ) && f !== 'meta.json' ).sort();
 const readGolden = ( file: string ): XiriDynData => JSON.parse( readFileSync( join( goldenDir, file ), 'utf8' ) );
 
 // Wie `rendererless` in xiri-go component/core/types_test.go: Go-Builder ohne @case, Host-Apps rendern per Template.
@@ -47,6 +49,11 @@ const hasOwnComponent = ( type: string ): boolean => COMPONENT_CATALOG.find( e =
 
 describe( 'Golden-Files aus xiri-go', () => {
 	afterEach( () => vi.restoreAllMocks() );
+
+	it( 'meta.protocol entspricht XIRI_PROTOCOL_VERSION', () => {
+		const meta = JSON.parse( readFileSync( join( goldenDir, 'meta.json' ), 'utf8' ) ) as { protocol: number };
+		expect( meta.protocol, 'xiri-go spricht ein anderes Protokoll als xiri-ng' ).toBe( XIRI_PROTOCOL_VERSION );
+	} );
 
 	it( 'jeder Typ mit Go-Builder hat ein Golden', () => {
 		const missing = COMPONENT_CATALOG.filter( e => e.goBuilder && !goldenFiles.includes( `${ e.type }.json` ) ).map( e => e.type );

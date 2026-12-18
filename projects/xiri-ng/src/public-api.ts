@@ -82,6 +82,7 @@ export * from './lib/description-list/description-list.component';
 
 export * from './lib/layout/cols.directive';
 
+export * from './lib/protocol';
 export * from './lib/services/data.service';
 export * from './lib/services/form.service';
 export * from './lib/services/localStorage.service';
