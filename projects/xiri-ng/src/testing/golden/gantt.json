@@ -1,0 +1,18 @@
+{
+	"data": {
+		"rows": [
+			"Bau"
+		],
+		"tasks": [
+			{
+				"color": "primary",
+				"end": 1767830400000,
+				"name": "Fundament",
+				"row": 0,
+				"start": 1767225600000
+			}
+		]
+	},
+	"id": "plan",
+	"type": "gantt"
+}

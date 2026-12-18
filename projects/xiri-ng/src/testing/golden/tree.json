@@ -1,0 +1,15 @@
+{
+	"data": {
+		"root": {
+			"children": [
+				{
+					"name": "Werk",
+					"value": 1
+				}
+			],
+			"name": "Firma"
+		}
+	},
+	"id": "org",
+	"type": "tree"
+}

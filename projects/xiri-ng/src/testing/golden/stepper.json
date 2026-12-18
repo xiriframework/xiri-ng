@@ -1,0 +1,101 @@
+{
+	"data": {
+		"steps": [
+			{
+				"buttons": [
+					{
+						"action": "back",
+						"color": "primary",
+						"default": false,
+						"disabled": false,
+						"hint": "",
+						"target": "_self",
+						"text": "Zurück",
+						"type": "stroked",
+						"url": ""
+					},
+					{
+						"action": "next",
+						"color": "primary",
+						"default": true,
+						"disabled": false,
+						"hint": "",
+						"target": "_self",
+						"text": "Weiter",
+						"type": "raised",
+						"url": "/api/Assistent"
+					}
+				],
+				"extra": {
+					"step": 1
+				},
+				"fields": [
+					{
+						"class": "",
+						"disabled": false,
+						"form": true,
+						"hide": false,
+						"hint": null,
+						"id": "name",
+						"name": "Name",
+						"required": true,
+						"step": 0,
+						"subtype": "",
+						"type": "text",
+						"value": "Gerät 1"
+					},
+					{
+						"class": "",
+						"disabled": false,
+						"form": true,
+						"hide": false,
+						"hint": null,
+						"id": "anzahl",
+						"locale": "de-DE",
+						"name": "Anzahl",
+						"required": false,
+						"step": 0,
+						"subtype": "number",
+						"type": "number",
+						"value": 2
+					}
+				],
+				"title": "Daten"
+			},
+			{
+				"buttons": [
+					{
+						"action": "prev",
+						"color": "primary",
+						"default": false,
+						"disabled": false,
+						"hint": "",
+						"target": "_self",
+						"text": "Zurück",
+						"type": "stroked",
+						"url": ""
+					},
+					{
+						"action": "next",
+						"color": "primary",
+						"default": true,
+						"disabled": false,
+						"hint": "",
+						"target": "_self",
+						"text": "Fertig",
+						"type": "raised",
+						"url": "/api/Assistent"
+					}
+				],
+				"extra": {
+					"step": 2
+				},
+				"fields": [],
+				"title": "Bestätigen"
+			}
+		],
+		"url": "/api/Assistent"
+	},
+	"display": null,
+	"type": "stepper"
+}

@@ -1,0 +1,19 @@
+{
+	"data": {
+		"data": [
+			{
+				"action": "link",
+				"color": "primary",
+				"default": false,
+				"disabled": false,
+				"hint": "",
+				"target": "_self",
+				"text": "Dokumentation",
+				"type": "stroked",
+				"url": "/Doku"
+			}
+		],
+		"header": "Weiterführend"
+	},
+	"type": "links"
+}

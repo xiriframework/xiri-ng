@@ -1,0 +1,17 @@
+{
+	"data": {
+		"columns": 2,
+		"stats": [
+			{
+				"label": "Online",
+				"value": 12
+			},
+			{
+				"label": "Offline",
+				"value": 3
+			}
+		],
+		"title": "Kennzahlen"
+	},
+	"type": "stat-grid"
+}

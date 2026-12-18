@@ -1,0 +1,9 @@
+{
+	"data": {
+		"current": 3,
+		"label": "Schritte",
+		"total": 10,
+		"value": 30
+	},
+	"type": "progress"
+}

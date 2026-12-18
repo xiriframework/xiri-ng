@@ -1,0 +1,26 @@
+{
+	"data": {
+		"cells": [
+			{
+				"value": 1,
+				"x": 0,
+				"y": 0
+			},
+			{
+				"value": 4,
+				"x": 1,
+				"y": 1
+			}
+		],
+		"xLabels": [
+			"Mo",
+			"Di"
+		],
+		"yLabels": [
+			"Früh",
+			"Spät"
+		]
+	},
+	"id": "last",
+	"type": "heatmap"
+}

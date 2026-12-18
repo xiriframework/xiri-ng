@@ -1,0 +1,10 @@
+{
+	"data": {
+		"label": "Ziel",
+		"max": 100,
+		"target": 80,
+		"value": 70
+	},
+	"id": "ziel",
+	"type": "bulletchart"
+}

@@ -1,0 +1,31 @@
+{
+	"data": {
+		"components": null,
+		"data": [
+			{
+				"name": "Gerät 1"
+			},
+			{
+				"name": "Gerät 2"
+			}
+		],
+		"fields": [
+			{
+				"align": "left",
+				"format": "text",
+				"id": "name",
+				"name": "Name"
+			}
+		],
+		"hasFilter": false,
+		"options": {
+			"csv": true,
+			"pagination": true,
+			"reload": true,
+			"search": true,
+			"textNoData": "KEINEDATEN"
+		},
+		"url": null
+	},
+	"type": "table"
+}

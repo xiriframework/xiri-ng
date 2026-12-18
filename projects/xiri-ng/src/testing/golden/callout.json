@@ -1,0 +1,8 @@
+{
+	"data": {
+		"text": "Wartung am Freitag ab 18 Uhr.",
+		"title": "Hinweis",
+		"tone": "info"
+	},
+	"type": "callout"
+}

@@ -1,0 +1,15 @@
+{
+	"data": {
+		"items": [
+			{
+				"label": "Hersteller",
+				"value": "ACME"
+			},
+			{
+				"label": "Baujahr",
+				"value": "2024"
+			}
+		]
+	},
+	"type": "description-list"
+}

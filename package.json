@@ -8,6 +8,8 @@
     "test": "ng test && node --test projects/demo/openui-bridge.test.mjs",
     "openui-bridge": "node projects/demo/openui-bridge.mjs",
     "typecheck": "tsc -p projects/xiri-ng/tsconfig.spec.json --noEmit && tsc -p projects/demo/tsconfig.spec.json --noEmit",
+    "golden:sync": "rm -rf projects/xiri-ng/src/testing/golden && cp -r ../xiri-go/golden/testdata projects/xiri-ng/src/testing/golden",
+    "golden:check": "diff -r ../xiri-go/golden/testdata projects/xiri-ng/src/testing/golden",
     "lint": "ng lint",
     "e2e": "ng e2e",
     "version": "cd projects/xiri-ng && npm version patch",

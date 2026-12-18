@@ -38,7 +38,8 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/xiri-ng/tsconfig.spec.json",
-            "buildTarget": "xiri-ng:build"
+            "buildTarget": "xiri-ng:build",
+            "setupFiles": [ "projects/demo/src/test-setup.ts" ]
           }
         },
         "lint": {

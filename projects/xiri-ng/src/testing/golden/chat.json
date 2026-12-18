@@ -1,0 +1,22 @@
+{
+	"data": {
+		"cursor": "",
+		"hasOlder": false,
+		"messages": [
+			{
+				"from": "Anna",
+				"id": "m1",
+				"text": "Hallo, ist das Gerät online?",
+				"time": 1797584400
+			},
+			{
+				"id": "m2",
+				"own": true,
+				"text": "Ja, seit 8 Uhr.",
+				"time": 1797584460
+			}
+		],
+		"url": "/api/Chat/1"
+	},
+	"type": "chat"
+}

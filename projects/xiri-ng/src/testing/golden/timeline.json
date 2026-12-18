@@ -1,0 +1,16 @@
+{
+	"data": {
+		"items": [
+			{
+				"datetime": "2026-12-01 09:00",
+				"description": "Gerät registriert",
+				"title": "Angelegt"
+			},
+			{
+				"datetime": "2026-12-15 14:30",
+				"title": "Gewartet"
+			}
+		]
+	},
+	"type": "timeline"
+}

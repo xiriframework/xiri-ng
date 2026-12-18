@@ -1,0 +1,18 @@
+{
+	"data": {
+		"bars": [
+			{
+				"label": "Jan",
+				"value": 10
+			},
+			{
+				"label": "Feb",
+				"value": 12
+			}
+		],
+		"title": "Umsatz"
+	},
+	"id": "umsatz",
+	"mode": "simple",
+	"type": "barchart"
+}

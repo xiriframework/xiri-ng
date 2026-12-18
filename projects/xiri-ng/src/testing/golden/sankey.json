@@ -1,0 +1,23 @@
+{
+	"data": {
+		"links": [
+			{
+				"source": "Quelle",
+				"target": "Ziel",
+				"value": 5
+			}
+		],
+		"nodes": [
+			{
+				"color": "primary",
+				"name": "Quelle"
+			},
+			{
+				"color": "success",
+				"name": "Ziel"
+			}
+		]
+	},
+	"id": "fluss",
+	"type": "sankey"
+}

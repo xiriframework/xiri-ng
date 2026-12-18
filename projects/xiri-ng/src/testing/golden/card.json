@@ -1,0 +1,22 @@
+{
+	"data": {
+		"buttonsBottom": null,
+		"buttonsTop": null,
+		"components": [
+			{
+				"data": {
+					"label": "Offen",
+					"value": 7
+				},
+				"type": "stat"
+			}
+		],
+		"header": "Übersicht",
+		"headerIcon": null,
+		"headerIconColor": null,
+		"headerSub": null,
+		"type": "table"
+	},
+	"display": null,
+	"type": "card"
+}
