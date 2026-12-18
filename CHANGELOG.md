@@ -9,6 +9,10 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Dev warning for unknown `data` keys.** In dev mode `xiri-dyncomponent` warns once per type and key when a
+  component's `data` contains a key the xiri-go schema does not know (`xiri: stat.data.foo ist unbekannt`).
+  Component types without a schema (host-app types) stay silent.
+
 - **Protocol version.** `XIRI_PROTOCOL_VERSION` (1) and the optional `xiriProtocolInterceptor`: with
   `provideHttpClient( withInterceptors( [ xiriProtocolInterceptor ] ) )` it warns once per mismatching value in dev mode
   when the backend reports another version via `X-Xiri-Protocol` (xiri-go `protocol.Middleware()`).
