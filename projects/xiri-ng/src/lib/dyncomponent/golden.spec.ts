@@ -70,7 +70,8 @@ describe( 'Golden-Files aus xiri-go', () => {
 		expect( host.textContent ).not.toContain( 'unknown type:' );
 		expect( host.querySelector( '*' ), 'nichts gerendert' ).not.toBeNull();
 		if ( hasOwnComponent( golden.type ) ) {
-			const own = [ ...host.querySelectorAll( '*' ) ].some( el => el.tagName.startsWith( 'XIRI-' ) );
+			// xiri-skeleton ist der @placeholder eines nicht geladenen Defer-Blocks, zählt also nicht.
+			const own = [ ...host.querySelectorAll( '*' ) ].some( el => el.tagName.startsWith( 'XIRI-' ) && el.tagName !== 'XIRI-SKELETON' );
 			expect( own, 'keine xiri-*-Komponente gerendert (Defer-Block nicht geladen?)' ).toBe( true );
 		}
 		expect( errors ).not.toHaveBeenCalled();
