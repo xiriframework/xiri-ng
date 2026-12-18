@@ -1,0 +1,22 @@
+{
+	"data": {
+		"compact": true,
+		"rangeEnd": 1769904000000,
+		"rangeStart": 1767225600000,
+		"rows": [
+			"Bau"
+		],
+		"tasks": [
+			{
+				"end": 1767830400000,
+				"name": "Fundament",
+				"row": 0,
+				"start": 1767225600000
+			}
+		],
+		"title": "Plan"
+	},
+	"display": "xcol-6",
+	"id": "plan",
+	"type": "gantt"
+}

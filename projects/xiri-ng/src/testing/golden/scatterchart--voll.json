@@ -1,0 +1,21 @@
+{
+	"data": {
+		"compact": true,
+		"series": [
+			{
+				"name": "Messung",
+				"points": [
+					{
+						"name": "Anna",
+						"x": 70,
+						"y": 175
+					}
+				]
+			}
+		],
+		"title": "Punkte"
+	},
+	"display": "xcol-6",
+	"id": "punkte",
+	"type": "scatterchart"
+}

@@ -1,6 +1,154 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$defs": {
+		"barchart": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"color": {
+					"type": "string"
+				},
+				"xLabelRotate": {
+					"type": "integer"
+				},
+				"yMin": {
+					"type": "number"
+				},
+				"yMax": {
+					"type": "number"
+				},
+				"showValues": {
+					"type": "boolean"
+				},
+				"labelPosition": {
+					"type": "string"
+				},
+				"horizontal": {
+					"type": "boolean"
+				},
+				"bars": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"label": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"value": {
+								"type": "number"
+							},
+							"segments": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"properties": {
+										"value": {
+											"type": "number"
+										},
+										"color": {
+											"type": "string"
+										},
+										"name": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"value",
+										"color"
+									],
+									"additionalProperties": false
+								}
+							},
+							"url": {
+								"type": "string"
+							},
+							"text": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"label"
+						],
+						"additionalProperties": false
+					},
+					"description": "ModeSimple und ModeStacked"
+				},
+				"points": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"time": {
+								"type": "integer"
+							},
+							"value": {
+								"type": "number"
+							},
+							"name": {
+								"type": "string"
+							},
+							"url": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"time",
+							"value"
+						],
+						"additionalProperties": false
+					},
+					"description": "ModeHeatmap"
+				}
+			},
+			"additionalProperties": false
+		},
+		"bulletchart": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"color": {
+					"type": "string"
+				},
+				"value": {
+					"type": "number"
+				},
+				"target": {
+					"type": "number"
+				},
+				"max": {
+					"type": "number"
+				},
+				"label": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"value"
+			],
+			"additionalProperties": false
+		},
 		"buttonline": {
 			"type": "object",
 			"properties": {
@@ -21,6 +169,69 @@
 			"required": [
 				"class",
 				"buttons"
+			],
+			"additionalProperties": false
+		},
+		"calendar": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"range": {
+					"type": [
+						"string",
+						"array"
+					],
+					"description": "Jahr 'YYYY' oder ['YYYY-MM-DD', 'YYYY-MM-DD']"
+				},
+				"cells": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"date": {
+								"type": "string"
+							},
+							"value": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"date",
+							"value"
+						],
+						"additionalProperties": false
+					}
+				},
+				"min": {
+					"type": "number"
+				},
+				"max": {
+					"type": "number"
+				},
+				"colorRange": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "string"
+					},
+					"description": "[low, high] als CSS-Farben"
+				},
+				"cellSize": {
+					"type": "integer"
+				}
+			},
+			"required": [
+				"cells"
 			],
 			"additionalProperties": false
 		},
@@ -469,6 +680,100 @@
 			],
 			"additionalProperties": false
 		},
+		"gantt": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"rows": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "string"
+					}
+				},
+				"tasks": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"row": {
+								"type": "integer"
+							},
+							"name": {
+								"type": "string"
+							},
+							"start": {
+								"type": "integer"
+							},
+							"end": {
+								"type": "integer"
+							},
+							"color": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"row",
+							"name",
+							"start",
+							"end"
+						],
+						"additionalProperties": false
+					}
+				},
+				"rangeStart": {
+					"type": "integer"
+				},
+				"rangeEnd": {
+					"type": "integer"
+				}
+			},
+			"required": [
+				"rows",
+				"tasks"
+			],
+			"additionalProperties": false
+		},
+		"gaugechart": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"color": {
+					"type": "string"
+				},
+				"value": {
+					"type": "number"
+				},
+				"min": {
+					"type": "number"
+				},
+				"max": {
+					"type": "number"
+				},
+				"label": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"value"
+			],
+			"additionalProperties": false
+		},
 		"header": {
 			"type": "object",
 			"properties": {
@@ -489,6 +794,89 @@
 				"text",
 				"color",
 				"size"
+			],
+			"additionalProperties": false
+		},
+		"heatmap": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"xLabelRotate": {
+					"type": "integer"
+				},
+				"xLabels": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "string"
+					}
+				},
+				"yLabels": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "string"
+					}
+				},
+				"cells": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"x": {
+								"type": "integer"
+							},
+							"y": {
+								"type": "integer"
+							},
+							"value": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"x",
+							"y",
+							"value"
+						],
+						"additionalProperties": false
+					}
+				},
+				"min": {
+					"type": "number"
+				},
+				"max": {
+					"type": "number"
+				},
+				"colorRange": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "string"
+					},
+					"description": "[low, high] als CSS-Farben"
+				},
+				"showValues": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"xLabels",
+				"yLabels",
+				"cells"
 			],
 			"additionalProperties": false
 		},
@@ -629,6 +1017,82 @@
 			},
 			"required": [
 				"url"
+			],
+			"additionalProperties": false
+		},
+		"linechart": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"color": {
+					"type": "string"
+				},
+				"xLabelRotate": {
+					"type": "integer"
+				},
+				"yMin": {
+					"type": "number"
+				},
+				"yMax": {
+					"type": "number"
+				},
+				"smooth": {
+					"type": "boolean"
+				},
+				"xLabels": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "string"
+					}
+				},
+				"lines": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"values": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "number"
+								}
+							},
+							"color": {
+								"type": "string"
+							},
+							"dashed": {
+								"type": "boolean"
+							},
+							"area": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"name",
+							"values"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"lines"
 			],
 			"additionalProperties": false
 		},
@@ -952,6 +1416,55 @@
 			],
 			"additionalProperties": false
 		},
+		"piechart": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"donut": {
+					"type": "boolean"
+				},
+				"nightingale": {
+					"type": "boolean"
+				},
+				"nightingaleType": {
+					"type": "string"
+				},
+				"slices": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"value": {
+								"type": "number"
+							},
+							"color": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"name",
+							"value"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"slices"
+			],
+			"additionalProperties": false
+		},
 		"progress": {
 			"type": "object",
 			"properties": {
@@ -979,6 +1492,211 @@
 				"current",
 				"total",
 				"value"
+			],
+			"additionalProperties": false
+		},
+		"radarchart": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"area": {
+					"type": "boolean"
+				},
+				"indicators": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"max": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"name"
+						],
+						"additionalProperties": false
+					}
+				},
+				"series": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"values": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "number"
+								}
+							},
+							"color": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"name",
+							"values"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"indicators",
+				"series"
+			],
+			"additionalProperties": false
+		},
+		"sankey": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"nodes": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"name"
+						],
+						"additionalProperties": false
+					}
+				},
+				"links": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"source": {
+								"type": "string"
+							},
+							"target": {
+								"type": "string"
+							},
+							"value": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"source",
+							"target",
+							"value"
+						],
+						"additionalProperties": false
+					}
+				},
+				"orient": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"nodes",
+				"links"
+			],
+			"additionalProperties": false
+		},
+		"scatterchart": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"xLabel": {
+					"type": "string"
+				},
+				"yLabel": {
+					"type": "string"
+				},
+				"series": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"points": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"properties": {
+										"x": {
+											"type": "number"
+										},
+										"y": {
+											"type": "number"
+										},
+										"name": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"x",
+										"y"
+									],
+									"additionalProperties": false
+								}
+							},
+							"color": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"name",
+							"points"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"series"
 			],
 			"additionalProperties": false
 		},
@@ -1384,10 +2102,76 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/barchart"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "barchart"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/bulletchart"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "bulletchart"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/buttonline"
 				},
 				"type": {
 					"const": "buttonline"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/calendar"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "calendar"
 				}
 			},
 			"required": [
@@ -1519,10 +2303,76 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/gantt"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "gantt"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/gaugechart"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "gaugechart"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/header"
 				},
 				"type": {
 					"const": "header"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/heatmap"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "heatmap"
 				}
 			},
 			"required": [
@@ -1583,6 +2433,28 @@
 				},
 				"type": {
 					"const": "infotext"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/linechart"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "linechart"
 				}
 			},
 			"required": [
@@ -1817,6 +2689,28 @@
 				"data": {
 					"anyOf": [
 						{
+							"$ref": "#/$defs/piechart"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "piechart"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
 							"$ref": "#/$defs/progress"
 						},
 						{
@@ -1826,6 +2720,58 @@
 				},
 				"type": {
 					"const": "progress"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/radarchart"
+				},
+				"type": {
+					"const": "radarchart"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/sankey"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
+					]
+				},
+				"type": {
+					"const": "sankey"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/scatterchart"
+				},
+				"type": {
+					"const": "scatterchart"
 				}
 			},
 			"required": [
@@ -2058,19 +3004,8 @@
 			"properties": {
 				"type": {
 					"enum": [
-						"barchart",
-						"bulletchart",
-						"calendar",
 						"form",
-						"gantt",
-						"gaugechart",
-						"heatmap",
-						"linechart",
-						"piechart",
 						"query",
-						"radarchart",
-						"sankey",
-						"scatterchart",
 						"stepper",
 						"table",
 						"tachotime",

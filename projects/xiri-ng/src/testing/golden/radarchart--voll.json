@@ -1,0 +1,23 @@
+{
+	"data": {
+		"area": true,
+		"compact": true,
+		"indicators": [
+			{
+				"name": "Tempo"
+			}
+		],
+		"series": [
+			{
+				"name": "Team",
+				"values": [
+					60
+				]
+			}
+		],
+		"title": "Profil"
+	},
+	"display": "xcol-6",
+	"id": "profil",
+	"type": "radarchart"
+}

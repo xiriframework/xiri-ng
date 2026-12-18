@@ -3,7 +3,9 @@ import {
 	XIRI_DATA_KEYS, XiriButtonlineData, XiriCalloutData, XiriCardData, XiriChatData, XiriDescriptionListData, XiriDividerData,
 	XiriEmptyStateData, XiriExpansionData, XiriHeaderData, XiriImagetextData, XiriInfopointData, XiriLinksData, XiriListData,
 	XiriMarkdownData, XiriMultiprogressData, XiriMultiStatData, XiriPageHeaderData, XiriProgressData, XiriSectionData, XiriStatData,
-	XiriStatGridData, XiriStatusData, XiriTabsData, XiriTimelineData, XiriToolbarData,
+	XiriStatGridData, XiriStatusData, XiriTabsData, XiriTimelineData, XiriToolbarData, XiriBarchartData, XiriLinechartData,
+	XiriPiechartData, XiriGaugechartData, XiriBulletchartData, XiriHeatmapData, XiriCalendarData, XiriSankeyData, XiriGanttData,
+	XiriRadarchartData, XiriScatterchartData,
 } from './xiri-data';
 import { XiriStatSettings } from '../stat/stat.component';
 import { XiriStatusSettings } from '../status/status.component';
@@ -30,6 +32,17 @@ import { XiriToolbarSettings } from '../toolbar/toolbar.component';
 import { XiriSectionSettings } from '../section/section.component';
 import { XiriPageHeaderSettings } from '../page-header/page-header.component';
 import { XiriDividerSettings } from '../divider/divider.component';
+import { XiriBarChartSettings } from '../barchart/barchart.component';
+import { XiriLineChartSettings } from '../linechart/linechart.component';
+import { XiriPieChartSettings } from '../piechart/piechart.component';
+import { XiriGaugeChartSettings } from '../gaugechart/gaugechart.component';
+import { XiriBulletChartSettings } from '../bulletchart/bulletchart.component';
+import { XiriHeatmapSettings } from '../heatmap/heatmap.component';
+import { XiriCalendarSettings } from '../calendar/calendar.component';
+import { XiriSankeySettings } from '../sankey/sankey.component';
+import { XiriGanttSettings } from '../gantt/gantt.component';
+import { XiriRadarChartSettings } from '../radarchart/radarchart.component';
+import { XiriScatterChartSettings } from '../scatterchart/scatterchart.component';
 
 // Key-Abgleich zwischen dem Datenstruct aus xiri-go (generiert) und den handgeschriebenen Settings.
 // Weichen die Keys ab, meldet `npm run typecheck` hier, welche Keys nur in Go bzw. nur in xiri-ng stehen.
@@ -70,6 +83,18 @@ const parity: Record<string, true> = {
 	divider: true satisfies SameKeys<XiriDividerData, XiriDividerSettings>,
 	spacer: true, // kein Settings-Interface: Inline-Primitive im dyncomponent-Template, data ist null
 	container: true, // kein Settings-Interface: Inline-Primitive im dyncomponent-Template (rendert components)
+	barchart: true satisfies SameKeys<XiriBarchartData, XiriBarChartSettings>,
+	// Fund: Go sendet 'color' (LineChart.Color, Default-Farbe der Linien), xiri-ng ignoriert ihn
+	linechart: true satisfies SameKeys<Omit<XiriLinechartData, 'color'>, XiriLineChartSettings>,
+	piechart: true satisfies SameKeys<XiriPiechartData, XiriPieChartSettings>,
+	gaugechart: true satisfies SameKeys<XiriGaugechartData, XiriGaugeChartSettings>,
+	bulletchart: true satisfies SameKeys<XiriBulletchartData, XiriBulletChartSettings>,
+	heatmap: true satisfies SameKeys<XiriHeatmapData, XiriHeatmapSettings>,
+	calendar: true satisfies SameKeys<XiriCalendarData, XiriCalendarSettings>,
+	sankey: true satisfies SameKeys<XiriSankeyData, XiriSankeySettings>,
+	gantt: true satisfies SameKeys<XiriGanttData, XiriGanttSettings>,
+	radarchart: true satisfies SameKeys<XiriRadarchartData, XiriRadarChartSettings>,
+	scatterchart: true satisfies SameKeys<XiriScatterchartData, XiriScatterChartSettings>,
 };
 
 describe( 'Datenstructs aus xiri-go', () => {
