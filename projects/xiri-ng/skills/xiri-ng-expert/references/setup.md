@@ -55,9 +55,6 @@ postFileResponse(url: string, data: any): Observable<HttpResponse<Blob>>
 
 getConfigApi(): string
   // aktuelle Base-URL (z.B. '/api/')
-
-postDownload(url: string, data: any): void
-  // DEPRECATED — nutze postFileResponse() + XiriDownloadService.download()
 ```
 
 URLs werden mit `getConfigApi()` prefixed, wenn sie nicht absolut sind.

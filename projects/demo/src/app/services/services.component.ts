@@ -62,7 +62,7 @@ export class ServicesComponent {
 
 	sectionDataService: XiriSectionSettings = {
 		title: 'XiriDataService',
-		subtitle: 'Central HTTP service. Methods: get(), post(), postFile(), postDownload(), getConfigApi().',
+		subtitle: 'Central HTTP service. Methods: get(), post(), postFile(), postFileResponse(), getConfigApi().',
 		icon: 'cloud',
 		iconColor: 'accent',
 	};

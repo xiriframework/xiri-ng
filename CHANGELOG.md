@@ -7,6 +7,10 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- **`XiriDataService.postDownload()`** (deprecated): use `postFileResponse()` + `XiriDownloadService.download()`.
+
 ### Added
 
 - **Dev warning for unknown `data` keys.** In dev mode `xiri-dyncomponent` warns once per type and key when a

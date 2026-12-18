@@ -70,7 +70,6 @@ describe( 'XiriTableComponent', () => {
 	let mockDataService: {
 		get: ReturnType<typeof vi.fn>;
 		post: ReturnType<typeof vi.fn>;
-		postDownload: ReturnType<typeof vi.fn>;
 		postFileResponse: ReturnType<typeof vi.fn>;
 	};
 	let mockDownloadService: { download: ReturnType<typeof vi.fn>; openTab: ReturnType<typeof vi.fn> };
@@ -86,7 +85,6 @@ describe( 'XiriTableComponent', () => {
 		mockDataService = {
 			get: vi.fn().mockReturnValue( of( {} ) ),
 			post: vi.fn().mockReturnValue( of( { data: [] } ) ),
-			postDownload: vi.fn(),
 			postFileResponse: vi.fn().mockReturnValue( of( { headers: { get: () => null }, body: new Blob() } ) ),
 		};
 		mockDownloadService = { download: vi.fn(), openTab: vi.fn().mockReturnValue( null ) };

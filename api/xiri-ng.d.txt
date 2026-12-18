@@ -387,7 +387,6 @@ export declare class XiriDataService {
 export declare class XiriDataService { :: get(url: string): Observable<object>;
 export declare class XiriDataService { :: getConfigApi(): string;
 export declare class XiriDataService { :: post(url: string, data: unknown): Observable<unknown>;
-export declare class XiriDataService { :: postDownload(url: string, data: unknown): void;
 export declare class XiriDataService { :: postFile(url: string, data: unknown): Observable<Blob>;
 export declare class XiriDataService { :: postFileResponse(url: string, data: unknown): Observable<HttpResponse<Blob>>;
 export declare class XiriDataServiceConfig {

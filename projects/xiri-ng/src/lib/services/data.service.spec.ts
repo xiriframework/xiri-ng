@@ -196,44 +196,6 @@ describe( 'XiriDataService', () => {
 		} );
 	} );
 
-	describe( 'postDownload', () => {
-		it( 'should create and submit a form element', () => {
-			const mockForm = {
-				target: '',
-				method: '',
-				action: '',
-				appendChild: vi.fn(),
-				submit: vi.fn(),
-			};
-			const mockInput = {
-				type: '',
-				name: '',
-				setAttribute: vi.fn(),
-			};
-
-			vi.spyOn( document, 'createElement' ).mockImplementation( ( ( tag: string ) => {
-				if ( tag === 'form' ) return mockForm as unknown as HTMLElement;
-				if ( tag === 'input' ) return mockInput as unknown as HTMLElement;
-				return document.createElement( tag );
-			} ) as typeof document.createElement );
-			vi.spyOn( document.body, 'appendChild' ).mockImplementation( vi.fn() );
-
-			const data = { key: 'value' };
-			service.postDownload( '/download/file', data );
-
-			expect( mockForm.target ).toBe( '_blank' );
-			expect( mockForm.method ).toBe( 'POST' );
-			expect( mockForm.action ).toBe( '/download/file' );
-			expect( mockInput.type ).toBe( 'hidden' );
-			expect( mockInput.name ).toBe( 'data' );
-			expect( mockInput.setAttribute ).toHaveBeenCalledWith( 'value', JSON.stringify( data ) );
-			expect( mockForm.appendChild ).toHaveBeenCalledWith( mockInput );
-			expect( mockForm.submit ).toHaveBeenCalled();
-
-			vi.restoreAllMocks();
-		} );
-	} );
-
 	describe( 'getConfigApi', () => {
 		it( 'should return the config api value', () => {
 			expect( service.getConfigApi() ).toBe( '/api/' );
