@@ -333,6 +333,9 @@ interceptor warns once per mismatching value in dev mode:
 provideHttpClient( withInterceptors( [ xiriProtocolInterceptor ] ) )
 ```
 
+For a cross-origin backend the browser only exposes the header if `Access-Control-Expose-Headers` lists it; xiri-go's
+middleware adds it, but a custom CORS `ExposeHeaders` list must include `X-Xiri-Protocol`.
+
 | Protocol | xiri-ng | xiri-go |
 |---|---|---|
 | 1 | first release with `XIRI_PROTOCOL_VERSION` (after 0.10.8) | first release with package `protocol` (after v0.10.1) |
