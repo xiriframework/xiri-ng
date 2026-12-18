@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-	XIRI_DATA_KEYS, XiriCalloutData, XiriCardData, XiriChatData, XiriDescriptionListData, XiriEmptyStateData, XiriImagetextData,
-	XiriInfopointData, XiriLinksData, XiriListData, XiriMarkdownData, XiriMultiprogressData, XiriMultiStatData, XiriProgressData,
-	XiriStatData, XiriStatGridData, XiriStatusData, XiriTimelineData,
+	XIRI_DATA_KEYS, XiriButtonlineData, XiriCalloutData, XiriCardData, XiriChatData, XiriDescriptionListData, XiriDividerData,
+	XiriEmptyStateData, XiriExpansionData, XiriHeaderData, XiriImagetextData, XiriInfopointData, XiriLinksData, XiriListData,
+	XiriMarkdownData, XiriMultiprogressData, XiriMultiStatData, XiriPageHeaderData, XiriProgressData, XiriSectionData, XiriStatData,
+	XiriStatGridData, XiriStatusData, XiriTabsData, XiriTimelineData, XiriToolbarData,
 } from './xiri-data';
 import { XiriStatSettings } from '../stat/stat.component';
 import { XiriStatusSettings } from '../status/status.component';
@@ -21,6 +22,14 @@ import { XiriMultiStatSettings } from '../multi-stat/multi-stat.component';
 import { XiriDescriptionListSettings } from '../description-list/description-list.component';
 import { XiriTimelineSettings } from '../timeline/timeline.component';
 import { XiriChatSettings } from '../chat/chat.types';
+import { XiriHeaderSettings } from '../header/header.component';
+import { XiriButtonlineSettings } from '../buttonline/buttonline.component';
+import { XiriTabsSettings } from '../tabs/tabs.component';
+import { XiriExpansionSettings } from '../expansion/expansion.component';
+import { XiriToolbarSettings } from '../toolbar/toolbar.component';
+import { XiriSectionSettings } from '../section/section.component';
+import { XiriPageHeaderSettings } from '../page-header/page-header.component';
+import { XiriDividerSettings } from '../divider/divider.component';
 
 // Key-Abgleich zwischen dem Datenstruct aus xiri-go (generiert) und den handgeschriebenen Settings.
 // Weichen die Keys ab, meldet `npm run typecheck` hier, welche Keys nur in Go bzw. nur in xiri-ng stehen.
@@ -51,6 +60,16 @@ const parity: Record<string, true> = {
 	'description-list': true satisfies SameKeys<XiriDescriptionListData, XiriDescriptionListSettings>,
 	timeline: true satisfies SameKeys<XiriTimelineData, XiriTimelineSettings>,
 	chat: true satisfies SameKeys<XiriChatData, XiriChatSettings>,
+	header: true satisfies SameKeys<XiriHeaderData, XiriHeaderSettings>,
+	buttonline: true satisfies SameKeys<XiriButtonlineData, XiriButtonlineSettings>,
+	tabs: true satisfies SameKeys<XiriTabsData, XiriTabsSettings>,
+	expansion: true satisfies SameKeys<XiriExpansionData, XiriExpansionSettings>,
+	toolbar: true satisfies SameKeys<XiriToolbarData, XiriToolbarSettings>,
+	section: true satisfies SameKeys<XiriSectionData, XiriSectionSettings>,
+	'page-header': true satisfies SameKeys<XiriPageHeaderData, XiriPageHeaderSettings>,
+	divider: true satisfies SameKeys<XiriDividerData, XiriDividerSettings>,
+	spacer: true, // kein Settings-Interface: Inline-Primitive im dyncomponent-Template, data ist null
+	container: true, // kein Settings-Interface: Inline-Primitive im dyncomponent-Template (rendert components)
 };
 
 describe( 'Datenstructs aus xiri-go', () => {

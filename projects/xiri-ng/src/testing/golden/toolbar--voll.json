@@ -1,0 +1,25 @@
+{
+	"data": {
+		"buttons": {
+			"buttons": [
+				{
+					"action": "link",
+					"color": "primary",
+					"default": false,
+					"disabled": false,
+					"hint": "",
+					"target": "_self",
+					"text": "Neu",
+					"type": "stroked",
+					"url": "/Geraet/Neu"
+				}
+			],
+			"class": "right"
+		},
+		"icon": "devices",
+		"search": true,
+		"title": "Geräte"
+	},
+	"display": "xcol-6",
+	"type": "toolbar"
+}

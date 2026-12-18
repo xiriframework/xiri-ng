@@ -1,6 +1,29 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$defs": {
+		"buttonline": {
+			"type": "object",
+			"properties": {
+				"class": {
+					"type": "string"
+				},
+				"buttons": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				}
+			},
+			"required": [
+				"class",
+				"buttons"
+			],
+			"additionalProperties": false
+		},
 		"callout": {
 			"type": "object",
 			"properties": {
@@ -239,6 +262,25 @@
 			],
 			"additionalProperties": false
 		},
+		"container": {
+			"type": "object",
+			"properties": {
+				"components": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				}
+			},
+			"required": [
+				"components"
+			],
+			"additionalProperties": false
+		},
 		"description-list": {
 			"type": "object",
 			"properties": {
@@ -285,6 +327,21 @@
 			],
 			"additionalProperties": false
 		},
+		"divider": {
+			"type": "object",
+			"properties": {
+				"text": {
+					"type": "string"
+				},
+				"icon": {
+					"type": "string"
+				},
+				"spacing": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
 		"empty-state": {
 			"type": "object",
 			"properties": {
@@ -309,6 +366,129 @@
 				"icon",
 				"iconColor",
 				"title"
+			],
+			"additionalProperties": false
+		},
+		"expansion": {
+			"type": "object",
+			"properties": {
+				"panels": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"title": {
+								"type": "string"
+							},
+							"description": {
+								"type": "string"
+							},
+							"icon": {
+								"type": "string"
+							},
+							"disabled": {
+								"type": "boolean"
+							},
+							"expanded": {
+								"type": "boolean"
+							},
+							"lazy": {
+								"type": "boolean"
+							},
+							"unload": {
+								"type": "boolean"
+							},
+							"buttons": {
+								"type": "object",
+								"properties": {
+									"class": {
+										"type": "string"
+									},
+									"buttons": {
+										"type": [
+											"null",
+											"array"
+										],
+										"items": {
+											"type": "object",
+											"additionalProperties": true
+										}
+									}
+								},
+								"required": [
+									"class",
+									"buttons"
+								],
+								"additionalProperties": false
+							},
+							"url": {
+								"type": "string"
+							},
+							"data": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							}
+						},
+						"required": [
+							"title",
+							"data"
+						],
+						"additionalProperties": false
+					}
+				},
+				"multi": {
+					"type": "boolean"
+				},
+				"displayMode": {
+					"type": "string"
+				},
+				"togglePosition": {
+					"type": "string"
+				},
+				"hideToggle": {
+					"type": "boolean"
+				},
+				"lazy": {
+					"type": "boolean"
+				},
+				"unload": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"panels"
+			],
+			"additionalProperties": false
+		},
+		"header": {
+			"type": "object",
+			"properties": {
+				"text": {
+					"type": "string"
+				},
+				"color": {
+					"type": "string"
+				},
+				"size": {
+					"type": [
+						"null",
+						"string"
+					]
+				}
+			},
+			"required": [
+				"text",
+				"color",
+				"size"
 			],
 			"additionalProperties": false
 		},
@@ -728,6 +908,50 @@
 			],
 			"additionalProperties": false
 		},
+		"page-header": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"subtitle": {
+					"type": "string"
+				},
+				"icon": {
+					"type": "string"
+				},
+				"iconColor": {
+					"type": "string"
+				},
+				"buttons": {
+					"type": "object",
+					"properties": {
+						"class": {
+							"type": "string"
+						},
+						"buttons": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"additionalProperties": true
+							}
+						}
+					},
+					"required": [
+						"class",
+						"buttons"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"title"
+			],
+			"additionalProperties": false
+		},
 		"progress": {
 			"type": "object",
 			"properties": {
@@ -755,6 +979,70 @@
 				"current",
 				"total",
 				"value"
+			],
+			"additionalProperties": false
+		},
+		"section": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"subtitle": {
+					"type": "string"
+				},
+				"icon": {
+					"type": "string"
+				},
+				"iconColor": {
+					"type": "string"
+				},
+				"collapsible": {
+					"type": "boolean"
+				},
+				"collapsed": {
+					"type": "boolean"
+				},
+				"buttons": {
+					"type": "object",
+					"properties": {
+						"class": {
+							"type": "string"
+						},
+						"buttons": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"additionalProperties": true
+							}
+						}
+					},
+					"required": [
+						"class",
+						"buttons"
+					],
+					"additionalProperties": false
+				},
+				"components": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"spacer": {
+			"type": [
+				"null",
+				"object"
 			],
 			"additionalProperties": false
 		},
@@ -928,6 +1216,83 @@
 			],
 			"additionalProperties": false
 		},
+		"tabs": {
+			"type": "object",
+			"properties": {
+				"tabs": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"label": {
+								"type": "string"
+							},
+							"icon": {
+								"type": "string"
+							},
+							"disabled": {
+								"type": "boolean"
+							},
+							"lazy": {
+								"type": "boolean"
+							},
+							"unload": {
+								"type": "boolean"
+							},
+							"noPadding": {
+								"type": "boolean"
+							},
+							"data": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							}
+						},
+						"required": [
+							"label",
+							"data"
+						],
+						"additionalProperties": false
+					}
+				},
+				"selectedIndex": {
+					"type": "integer"
+				},
+				"dynamicHeight": {
+					"type": "boolean"
+				},
+				"animationDuration": {
+					"type": "string"
+				},
+				"lazy": {
+					"type": "boolean"
+				},
+				"unload": {
+					"type": "boolean"
+				},
+				"headerPosition": {
+					"type": "string"
+				},
+				"alignTabs": {
+					"type": "string"
+				},
+				"stretchTabs": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"tabs"
+			],
+			"additionalProperties": false
+		},
 		"timeline": {
 			"type": "object",
 			"properties": {
@@ -969,10 +1334,67 @@
 				"items"
 			],
 			"additionalProperties": false
+		},
+		"toolbar": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"icon": {
+					"type": "string"
+				},
+				"search": {
+					"type": [
+						"boolean",
+						"object"
+					],
+					"description": "true oder {placeholder}"
+				},
+				"buttons": {
+					"type": "object",
+					"properties": {
+						"class": {
+							"type": "string"
+						},
+						"buttons": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"additionalProperties": true
+							}
+						}
+					},
+					"required": [
+						"class",
+						"buttons"
+					],
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
 		}
 	},
 	"title": "xiri component",
 	"oneOf": [
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/buttonline"
+				},
+				"type": {
+					"const": "buttonline"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
 		{
 			"type": "object",
 			"properties": {
@@ -1022,6 +1444,21 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"$ref": "#/$defs/container"
+				},
+				"type": {
+					"const": "container"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/description-list"
 				},
 				"type": {
@@ -1037,10 +1474,55 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"$ref": "#/$defs/divider"
+				},
+				"type": {
+					"const": "divider"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/empty-state"
 				},
 				"type": {
 					"const": "empty-state"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/expansion"
+				},
+				"type": {
+					"const": "expansion"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/header"
+				},
+				"type": {
+					"const": "header"
 				}
 			},
 			"required": [
@@ -1318,6 +1800,21 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"$ref": "#/$defs/page-header"
+				},
+				"type": {
+					"const": "page-header"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"anyOf": [
 						{
 							"$ref": "#/$defs/progress"
@@ -1329,6 +1826,36 @@
 				},
 				"type": {
 					"const": "progress"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/section"
+				},
+				"type": {
+					"const": "section"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/spacer"
+				},
+				"type": {
+					"const": "spacer"
 				}
 			},
 			"required": [
@@ -1485,6 +2012,21 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"$ref": "#/$defs/tabs"
+				},
+				"type": {
+					"const": "tabs"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/timeline"
 				},
 				"type": {
@@ -1499,34 +2041,39 @@
 		{
 			"type": "object",
 			"properties": {
+				"data": {
+					"$ref": "#/$defs/toolbar"
+				},
+				"type": {
+					"const": "toolbar"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
 				"type": {
 					"enum": [
 						"barchart",
 						"bulletchart",
-						"buttonline",
 						"calendar",
-						"container",
-						"divider",
-						"expansion",
 						"form",
 						"gantt",
 						"gaugechart",
-						"header",
 						"heatmap",
 						"linechart",
-						"page-header",
 						"piechart",
 						"query",
 						"radarchart",
 						"sankey",
 						"scatterchart",
-						"section",
-						"spacer",
 						"stepper",
 						"table",
-						"tabs",
 						"tachotime",
-						"toolbar",
 						"tree"
 					]
 				}

@@ -1,5 +1,14 @@
 // GENERIERT von npm run schema:types – nicht von Hand ändern. Quelle: xiri-go schema/xiri.schema.json
 
+export interface XiriButtonlineData {
+	class: string;
+	buttons:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+}
+
 export interface XiriCalloutData {
 	tone: string;
 	text: string;
@@ -90,6 +99,14 @@ export interface XiriChatData {
 	};
 }
 
+export interface XiriContainerData {
+	components:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+}
+
 export interface XiriDescriptionListData {
 	items:
 		| null
@@ -104,6 +121,12 @@ export interface XiriDescriptionListData {
 	layout?: string;
 }
 
+export interface XiriDividerData {
+	text?: string;
+	icon?: string;
+	spacing?: string;
+}
+
 export interface XiriEmptyStateData {
 	icon: string;
 	iconColor: string;
@@ -112,6 +135,46 @@ export interface XiriEmptyStateData {
 	button?: {
 		[k: string]: unknown;
 	};
+}
+
+export interface XiriExpansionData {
+	panels:
+		| null
+		| {
+				title: string;
+				description?: string;
+				icon?: string;
+				disabled?: boolean;
+				expanded?: boolean;
+				lazy?: boolean;
+				unload?: boolean;
+				buttons?: {
+					class: string;
+					buttons:
+						| null
+						| {
+								[k: string]: unknown;
+						  }[];
+				};
+				url?: string;
+				data:
+					| null
+					| {
+							[k: string]: unknown;
+					  }[];
+		  }[];
+	multi?: boolean;
+	displayMode?: string;
+	togglePosition?: string;
+	hideToggle?: boolean;
+	lazy?: boolean;
+	unload?: boolean;
+}
+
+export interface XiriHeaderData {
+	text: string;
+	color: string;
+	size: null | string;
 }
 
 export interface XiriHtmlData {
@@ -236,6 +299,21 @@ export interface XiriMultiprogressData {
 	compact?: boolean;
 }
 
+export interface XiriPageHeaderData {
+	title: string;
+	subtitle?: string;
+	icon?: string;
+	iconColor?: string;
+	buttons?: {
+		class: string;
+		buttons:
+			| null
+			| {
+					[k: string]: unknown;
+			  }[];
+	};
+}
+
 export interface XiriProgressData {
 	label: string;
 	current: number;
@@ -244,6 +322,30 @@ export interface XiriProgressData {
 	color?: string;
 	indeterminate?: boolean;
 }
+
+export interface XiriSectionData {
+	title?: string;
+	subtitle?: string;
+	icon?: string;
+	iconColor?: string;
+	collapsible?: boolean;
+	collapsed?: boolean;
+	buttons?: {
+		class: string;
+		buttons:
+			| null
+			| {
+					[k: string]: unknown;
+			  }[];
+	};
+	components?:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+}
+
+export type XiriSpacerData = null | {};
 
 export interface XiriStatData {
 	/**
@@ -302,6 +404,32 @@ export interface XiriStatusData {
 	ariaLabel?: string;
 }
 
+export interface XiriTabsData {
+	tabs:
+		| null
+		| {
+				label: string;
+				icon?: string;
+				disabled?: boolean;
+				lazy?: boolean;
+				unload?: boolean;
+				noPadding?: boolean;
+				data:
+					| null
+					| {
+							[k: string]: unknown;
+					  }[];
+		  }[];
+	selectedIndex?: number;
+	dynamicHeight?: boolean;
+	animationDuration?: string;
+	lazy?: boolean;
+	unload?: boolean;
+	headerPosition?: string;
+	alignTabs?: string;
+	stretchTabs?: boolean;
+}
+
 export interface XiriTimelineData {
 	items:
 		| null
@@ -315,13 +443,35 @@ export interface XiriTimelineData {
 	orientation?: string;
 }
 
+export interface XiriToolbarData {
+	title?: string;
+	icon?: string;
+	/**
+	 * true oder {placeholder}
+	 */
+	search?: boolean | {};
+	buttons?: {
+		class: string;
+		buttons:
+			| null
+			| {
+					[k: string]: unknown;
+			  }[];
+	};
+}
+
 /** Bekannte data-Keys je Komponententyp; Basis der Dev-Warnung bei unbekannten Feldern. */
 export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
+	buttonline: [ 'class', 'buttons' ],
 	callout: [ 'tone', 'text', 'title', 'icon', 'actions', 'dismissible', 'compact' ],
 	card: [ 'header', 'headerSub', 'headerIcon', 'headerIconColor', 'type', 'buttonsTop', 'buttonsBottom', 'collapsible', 'collapsed', 'maxHeight', 'padding', 'flat', 'url', 'reload', 'components', 'fields', 'data', 'dense', 'forceMinWidth', 'showHeader', 'content' ],
 	chat: [ 'url', 'stream', 'poll', 'placeholder', 'maxLength', 'height', 'readonly', 'messages', 'cursor', 'hasOlder', 'activity' ],
+	container: [ 'components' ],
 	'description-list': [ 'items', 'columns', 'layout' ],
+	divider: [ 'text', 'icon', 'spacing' ],
 	'empty-state': [ 'icon', 'iconColor', 'title', 'description', 'button' ],
+	expansion: [ 'panels', 'multi', 'displayMode', 'togglePosition', 'hideToggle', 'lazy', 'unload' ],
+	header: [ 'text', 'color', 'size' ],
 	html: [ 'html' ],
 	imagetext: [ 'url', 'info', 'header', 'headerSub', 'headerIcon', 'headerIconColor', 'compact' ],
 	infopoint: [ 'info', 'text', 'icon', 'iconColor', 'iconSet', 'url', 'urlParams', 'dense', 'compact', 'html' ],
@@ -331,11 +481,16 @@ export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
 	markdown: [ 'text' ],
 	'multi-stat': [ 'items', 'title', 'icon', 'iconColor', 'verticalItems' ],
 	multiprogress: [ 'header', 'show', 'data', 'compact' ],
+	'page-header': [ 'title', 'subtitle', 'icon', 'iconColor', 'buttons' ],
 	progress: [ 'label', 'current', 'total', 'value', 'color', 'indeterminate' ],
+	section: [ 'title', 'subtitle', 'icon', 'iconColor', 'collapsible', 'collapsed', 'buttons', 'components' ],
+	spacer: [  ],
 	stat: [ 'value', 'label', 'compact', 'icon', 'iconColor', 'trend', 'prefix', 'suffix', 'color', 'reference', 'link' ],
 	'stat-grid': [ 'stats', 'columns', 'title' ],
 	status: [ 'label', 'tone', 'variant', 'icon', 'hint', 'ariaLabel' ],
+	tabs: [ 'tabs', 'selectedIndex', 'dynamicHeight', 'animationDuration', 'lazy', 'unload', 'headerPosition', 'alignTabs', 'stretchTabs' ],
 	timeline: [ 'items', 'orientation' ],
+	toolbar: [ 'title', 'icon', 'search', 'buttons' ],
 };
 
 /** data-Keys einer Komponente mit SetURL (Daten werden nachgeladen). */

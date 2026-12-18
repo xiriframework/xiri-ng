@@ -1,0 +1,9 @@
+{
+	"data": {
+		"color": "primary",
+		"size": "h2",
+		"text": "Geräte"
+	},
+	"display": "xcol-6",
+	"type": "header"
+}

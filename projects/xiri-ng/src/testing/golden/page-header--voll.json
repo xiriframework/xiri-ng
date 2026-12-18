@@ -1,0 +1,26 @@
+{
+	"data": {
+		"buttons": {
+			"buttons": [
+				{
+					"action": "link",
+					"color": "primary",
+					"default": false,
+					"disabled": false,
+					"hint": "",
+					"target": "_self",
+					"text": "Neu",
+					"type": "stroked",
+					"url": "/Geraet/Neu"
+				}
+			],
+			"class": "right"
+		},
+		"icon": "devices",
+		"iconColor": "primary",
+		"subtitle": "Alle registrierten Geräte",
+		"title": "Geräte"
+	},
+	"display": "xcol-6",
+	"type": "page-header"
+}
