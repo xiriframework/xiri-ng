@@ -26,6 +26,7 @@ import { XiriTimelineSettings } from '../timeline/timeline.component';
 import { XiriChatSettings } from '../chat/chat.types';
 import { XiriHeaderSettings } from '../header/header.component';
 import { XiriButtonlineSettings } from '../buttonline/buttonline.component';
+import { XiriButton } from '../button/button.component';
 import { XiriTabSettings, XiriTabsSettings } from '../tabs/tabs.component';
 import { XiriExpansionPanelSettings, XiriExpansionSettings } from '../expansion/expansion.component';
 import { XiriToolbarSettings } from '../toolbar/toolbar.component';
@@ -118,12 +119,15 @@ const nestedParity: Record<string, true> = {
 	'table.options': true satisfies SameKeys<Omit<NonNullable<XiriTableData['options']>, 'csv' | 'query'>,
 		Omit<XiriTableOptions, 'sort' | 'clientExport'>>,
 	'tabs.tabs[]': true satisfies SameKeys<NonNullable<XiriTabsData['tabs']>[number], XiriTabSettings>,
+	// nur xiri-ng: Zustand (loading), interne Verwendung (send/check, inline, menuItems) und Icon-Varianten, die Button.Print nicht ausgibt
+	'button': true satisfies SameKeys<NonNullable<XiriButtonlineData['buttons']>[number],
+		Omit<XiriButton, 'send' | 'check' | 'class' | 'iconColor' | 'fontIcon' | 'fontSet' | 'inline' | 'loading' | 'menuItems'>>,
 	'expansion.panels[]': true satisfies SameKeys<NonNullable<XiriExpansionData['panels']>[number], XiriExpansionPanelSettings>,
 };
 
 describe( 'Datenstructs aus xiri-go', () => {
 	it( 'verschachtelte Abgleiche sind eingetragen', () => {
-		expect( Object.keys( nestedParity ) ).toEqual( [ 'table.options', 'tabs.tabs[]', 'expansion.panels[]' ] );
+		expect( Object.keys( nestedParity ) ).toEqual( [ 'table.options', 'tabs.tabs[]', 'button', 'expansion.panels[]' ] );
 	} );
 
 	it( 'jeder generierte Typ hat einen Key-Abgleich', () => {

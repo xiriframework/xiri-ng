@@ -178,6 +178,8 @@
 					"disabled": false,
 					"hint": "Archivieren",
 					"icon": "archive",
+					"selectMax": 50,
+					"selectMin": 1,
 					"target": "_self",
 					"type": "icon",
 					"url": "/api/Knoten/Archiv"

@@ -14,12 +14,16 @@ const pascal = name => name.split( /[-_]/ ).map( p => p[ 0 ].toUpperCase() + p.s
 const interfaceName = name => `Xiri${ pascal( name ) }Data`;
 // Kein Komponententyp, sondern das data-Feld einer Komponente mit SetURL.
 const NOT_A_TYPE = [ 'lazy' ];
+// Kind-Komponenten verweisen auf #/$defs/component; jeder $defs-Eintrag wird allein kompiliert, daher ein fester TS-Typ.
+const childComponents = node => JSON.parse( JSON.stringify( node ), ( _, v ) =>
+	v?.$ref === '#/$defs/component' ? { tsType: 'Record<string, unknown>' } : v );
 
 export async function generate( schema ) {
-	const defs = Object.entries( schema.$defs ?? {} ).sort( ( [ a ], [ b ] ) => a.localeCompare( b ) );
+	const defs = Object.entries( schema.$defs ?? {} ).filter( ( [ name ] ) => name !== 'component' )
+		.sort( ( [ a ], [ b ] ) => a.localeCompare( b ) );
 	const parts = [ '// GENERIERT von npm run schema:types – nicht von Hand ändern. Quelle: xiri-go schema/xiri.schema.json' ];
 	for ( const [ name, def ] of defs ) {
-		const ts = await compile( { ...def, title: interfaceName( name ) }, interfaceName( name ), {
+		const ts = await compile( { ...childComponents( def ), title: interfaceName( name ) }, interfaceName( name ), {
 			bannerComment: '',
 			additionalProperties: false,
 			format: true,

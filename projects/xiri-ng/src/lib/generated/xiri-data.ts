@@ -57,7 +57,28 @@ export interface XiriButtonlineData {
 	buttons:
 		| null
 		| {
-				[k: string]: unknown;
+				action: string;
+				url: string;
+				type: string;
+				color: string;
+				disabled: boolean;
+				default: boolean;
+				hint: string;
+				target: string;
+				tabIndex?: null | number;
+				icon?: string;
+				text?: string;
+				filename?: string;
+				/**
+				 * Nutzdaten aus WithData
+				 */
+				data?: {
+					[k: string]: unknown;
+				};
+				hide?: boolean;
+				autoLoad?: boolean;
+				selectMin?: null | number;
+				selectMax?: null | number;
 		  }[];
 }
 
@@ -91,7 +112,28 @@ export interface XiriCalloutData {
 	actions?:
 		| null
 		| {
-				[k: string]: unknown;
+				action: string;
+				url: string;
+				type: string;
+				color: string;
+				disabled: boolean;
+				default: boolean;
+				hint: string;
+				target: string;
+				tabIndex?: null | number;
+				icon?: string;
+				text?: string;
+				filename?: string;
+				/**
+				 * Nutzdaten aus WithData
+				 */
+				data?: {
+					[k: string]: unknown;
+				};
+				hide?: boolean;
+				autoLoad?: boolean;
+				selectMin?: null | number;
+				selectMax?: null | number;
 		  }[];
 	dismissible?: boolean;
 	compact?: boolean;
@@ -104,10 +146,62 @@ export interface XiriCardData {
 	headerIconColor: null | string;
 	type: string;
 	buttonsTop: null | {
-		[k: string]: unknown;
+		class: string;
+		buttons:
+			| null
+			| {
+					action: string;
+					url: string;
+					type: string;
+					color: string;
+					disabled: boolean;
+					default: boolean;
+					hint: string;
+					target: string;
+					tabIndex?: null | number;
+					icon?: string;
+					text?: string;
+					filename?: string;
+					/**
+					 * Nutzdaten aus WithData
+					 */
+					data?: {
+						[k: string]: unknown;
+					};
+					hide?: boolean;
+					autoLoad?: boolean;
+					selectMin?: null | number;
+					selectMax?: null | number;
+			  }[];
 	};
 	buttonsBottom: null | {
-		[k: string]: unknown;
+		class: string;
+		buttons:
+			| null
+			| {
+					action: string;
+					url: string;
+					type: string;
+					color: string;
+					disabled: boolean;
+					default: boolean;
+					hint: string;
+					target: string;
+					tabIndex?: null | number;
+					icon?: string;
+					text?: string;
+					filename?: string;
+					/**
+					 * Nutzdaten aus WithData
+					 */
+					data?: {
+						[k: string]: unknown;
+					};
+					hide?: boolean;
+					autoLoad?: boolean;
+					selectMin?: null | number;
+					selectMax?: null | number;
+			  }[];
 	};
 	collapsible?: boolean;
 	collapsed?: boolean;
@@ -116,11 +210,7 @@ export interface XiriCardData {
 	flat?: boolean;
 	url?: string;
 	reload?: boolean;
-	components?:
-		| null
-		| {
-				[k: string]: unknown;
-		  }[];
+	components?: null | Record<string, unknown>[];
 	/**
 	 * Spalten-Definitionen der Tabelle
 	 */
@@ -174,11 +264,7 @@ export interface XiriChatData {
 }
 
 export interface XiriContainerData {
-	components:
-		| null
-		| {
-				[k: string]: unknown;
-		  }[];
+	components: null | Record<string, unknown>[];
 }
 
 export interface XiriDescriptionListData {
@@ -206,8 +292,29 @@ export interface XiriEmptyStateData {
 	iconColor: string;
 	title: string;
 	description?: string;
-	button?: {
-		[k: string]: unknown;
+	button?: null | {
+		action: string;
+		url: string;
+		type: string;
+		color: string;
+		disabled: boolean;
+		default: boolean;
+		hint: string;
+		target: string;
+		tabIndex?: null | number;
+		icon?: string;
+		text?: string;
+		filename?: string;
+		/**
+		 * Nutzdaten aus WithData
+		 */
+		data?: {
+			[k: string]: unknown;
+		};
+		hide?: boolean;
+		autoLoad?: boolean;
+		selectMin?: null | number;
+		selectMax?: null | number;
 	};
 }
 
@@ -227,15 +334,32 @@ export interface XiriExpansionData {
 					buttons:
 						| null
 						| {
-								[k: string]: unknown;
+								action: string;
+								url: string;
+								type: string;
+								color: string;
+								disabled: boolean;
+								default: boolean;
+								hint: string;
+								target: string;
+								tabIndex?: null | number;
+								icon?: string;
+								text?: string;
+								filename?: string;
+								/**
+								 * Nutzdaten aus WithData
+								 */
+								data?: {
+									[k: string]: unknown;
+								};
+								hide?: boolean;
+								autoLoad?: boolean;
+								selectMin?: null | number;
+								selectMax?: null | number;
 						  }[];
 				};
 				url?: string;
-				data:
-					| null
-					| {
-							[k: string]: unknown;
-					  }[];
+				data: null | Record<string, unknown>[];
 		  }[];
 	multi?: boolean;
 	displayMode?: string;
@@ -256,7 +380,28 @@ export interface XiriFormData {
 	buttons:
 		| null
 		| {
-				[k: string]: unknown;
+				action: string;
+				url: string;
+				type: string;
+				color: string;
+				disabled: boolean;
+				default: boolean;
+				hint: string;
+				target: string;
+				tabIndex?: null | number;
+				icon?: string;
+				text?: string;
+				filename?: string;
+				/**
+				 * Nutzdaten aus WithData
+				 */
+				data?: {
+					[k: string]: unknown;
+				};
+				hide?: boolean;
+				autoLoad?: boolean;
+				selectMin?: null | number;
+				selectMax?: null | number;
 		  }[];
 }
 
@@ -378,7 +523,28 @@ export interface XiriLinksData {
 	data:
 		| null
 		| {
-				[k: string]: unknown;
+				action: string;
+				url: string;
+				type: string;
+				color: string;
+				disabled: boolean;
+				default: boolean;
+				hint: string;
+				target: string;
+				tabIndex?: null | number;
+				icon?: string;
+				text?: string;
+				filename?: string;
+				/**
+				 * Nutzdaten aus WithData
+				 */
+				data?: {
+					[k: string]: unknown;
+				};
+				hide?: boolean;
+				autoLoad?: boolean;
+				selectMin?: null | number;
+				selectMax?: null | number;
 		  }[];
 	header?: string;
 	headerSub?: string;
@@ -467,7 +633,28 @@ export interface XiriPageHeaderData {
 		buttons:
 			| null
 			| {
-					[k: string]: unknown;
+					action: string;
+					url: string;
+					type: string;
+					color: string;
+					disabled: boolean;
+					default: boolean;
+					hint: string;
+					target: string;
+					tabIndex?: null | number;
+					icon?: string;
+					text?: string;
+					filename?: string;
+					/**
+					 * Nutzdaten aus WithData
+					 */
+					data?: {
+						[k: string]: unknown;
+					};
+					hide?: boolean;
+					autoLoad?: boolean;
+					selectMin?: null | number;
+					selectMax?: null | number;
 			  }[];
 	};
 }
@@ -502,18 +689,9 @@ export interface XiriQueryData {
 		| {
 				[k: string]: unknown;
 		  }[];
-	dyn:
-		| null
-		| {
-				[k: string]: unknown;
-		  }[];
+	dyn: null | Record<string, unknown>[];
 	url: null | string;
-	/**
-	 * buttonline-Komponente
-	 */
-	buttonline: null | {
-		[k: string]: unknown;
-	};
+	buttonline: null | Record<string, unknown>;
 	saveState: boolean;
 	saveStateId: null | string;
 	extra: null | {
@@ -594,14 +772,31 @@ export interface XiriSectionData {
 		buttons:
 			| null
 			| {
-					[k: string]: unknown;
+					action: string;
+					url: string;
+					type: string;
+					color: string;
+					disabled: boolean;
+					default: boolean;
+					hint: string;
+					target: string;
+					tabIndex?: null | number;
+					icon?: string;
+					text?: string;
+					filename?: string;
+					/**
+					 * Nutzdaten aus WithData
+					 */
+					data?: {
+						[k: string]: unknown;
+					};
+					hide?: boolean;
+					autoLoad?: boolean;
+					selectMin?: null | number;
+					selectMax?: null | number;
 			  }[];
 	};
-	components?:
-		| null
-		| {
-				[k: string]: unknown;
-		  }[];
+	components?: null | Record<string, unknown>[];
 }
 
 export type XiriSpacerData = null | {};
@@ -763,8 +958,29 @@ export interface XiriTableData {
 			iconColor: string;
 			title: string;
 			description?: string;
-			button?: {
-				[k: string]: unknown;
+			button?: null | {
+				action: string;
+				url: string;
+				type: string;
+				color: string;
+				disabled: boolean;
+				default: boolean;
+				hint: string;
+				target: string;
+				tabIndex?: null | number;
+				icon?: string;
+				text?: string;
+				filename?: string;
+				/**
+				 * Nutzdaten aus WithData
+				 */
+				data?: {
+					[k: string]: unknown;
+				};
+				hide?: boolean;
+				autoLoad?: boolean;
+				selectMin?: null | number;
+				selectMax?: null | number;
 			};
 		};
 		itemsPerPage?: number;
@@ -776,7 +992,28 @@ export interface XiriTableData {
 			buttons:
 				| null
 				| {
-						[k: string]: unknown;
+						action: string;
+						url: string;
+						type: string;
+						color: string;
+						disabled: boolean;
+						default: boolean;
+						hint: string;
+						target: string;
+						tabIndex?: null | number;
+						icon?: string;
+						text?: string;
+						filename?: string;
+						/**
+						 * Nutzdaten aus WithData
+						 */
+						data?: {
+							[k: string]: unknown;
+						};
+						hide?: boolean;
+						autoLoad?: boolean;
+						selectMin?: null | number;
+						selectMax?: null | number;
 				  }[];
 		};
 		reload?: boolean;
@@ -798,12 +1035,54 @@ export interface XiriTableData {
 		selectButtons?:
 			| null
 			| {
-					[k: string]: unknown;
+					action: string;
+					url: string;
+					type: string;
+					color: string;
+					disabled: boolean;
+					default: boolean;
+					hint: string;
+					target: string;
+					tabIndex?: null | number;
+					icon?: string;
+					text?: string;
+					filename?: string;
+					/**
+					 * Nutzdaten aus WithData
+					 */
+					data?: {
+						[k: string]: unknown;
+					};
+					hide?: boolean;
+					autoLoad?: boolean;
+					selectMin?: null | number;
+					selectMax?: null | number;
 			  }[];
 		bulkActions?:
 			| null
 			| {
-					[k: string]: unknown;
+					action: string;
+					url: string;
+					type: string;
+					color: string;
+					disabled: boolean;
+					default: boolean;
+					hint: string;
+					target: string;
+					tabIndex?: null | number;
+					icon?: string;
+					text?: string;
+					filename?: string;
+					/**
+					 * Nutzdaten aus WithData
+					 */
+					data?: {
+						[k: string]: unknown;
+					};
+					hide?: boolean;
+					autoLoad?: boolean;
+					selectMin?: null | number;
+					selectMax?: null | number;
 			  }[];
 		selectAllResults?: boolean;
 		stickyBulkBar?: boolean;
@@ -852,11 +1131,7 @@ export interface XiriTabsData {
 				lazy?: boolean;
 				unload?: boolean;
 				noPadding?: boolean;
-				data:
-					| null
-					| {
-							[k: string]: unknown;
-					  }[];
+				data: null | Record<string, unknown>[];
 		  }[];
 	selectedIndex?: number;
 	dynamicHeight?: boolean;
@@ -921,7 +1196,28 @@ export interface XiriToolbarData {
 		buttons:
 			| null
 			| {
-					[k: string]: unknown;
+					action: string;
+					url: string;
+					type: string;
+					color: string;
+					disabled: boolean;
+					default: boolean;
+					hint: string;
+					target: string;
+					tabIndex?: null | number;
+					icon?: string;
+					text?: string;
+					filename?: string;
+					/**
+					 * Nutzdaten aus WithData
+					 */
+					data?: {
+						[k: string]: unknown;
+					};
+					hide?: boolean;
+					autoLoad?: boolean;
+					selectMin?: null | number;
+					selectMax?: null | number;
 			  }[];
 	};
 }

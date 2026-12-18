@@ -1,5 +1,6 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$ref": "#/$defs/component",
 	"$defs": {
 		"barchart": {
 			"type": "object",
@@ -162,7 +163,81 @@
 					],
 					"items": {
 						"type": "object",
-						"additionalProperties": true
+						"properties": {
+							"action": {
+								"type": "string"
+							},
+							"url": {
+								"type": "string"
+							},
+							"type": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							},
+							"disabled": {
+								"type": "boolean"
+							},
+							"default": {
+								"type": "boolean"
+							},
+							"hint": {
+								"type": "string"
+							},
+							"target": {
+								"type": "string"
+							},
+							"tabIndex": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"icon": {
+								"type": "string"
+							},
+							"text": {
+								"type": "string"
+							},
+							"filename": {
+								"type": "string"
+							},
+							"data": {
+								"type": "object",
+								"description": "Nutzdaten aus WithData",
+								"additionalProperties": true
+							},
+							"hide": {
+								"type": "boolean"
+							},
+							"autoLoad": {
+								"type": "boolean"
+							},
+							"selectMin": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"selectMax": {
+								"type": [
+									"null",
+									"integer"
+								]
+							}
+						},
+						"required": [
+							"action",
+							"url",
+							"type",
+							"color",
+							"disabled",
+							"default",
+							"hint",
+							"target"
+						],
+						"additionalProperties": false
 					}
 				}
 			},
@@ -257,7 +332,81 @@
 					],
 					"items": {
 						"type": "object",
-						"additionalProperties": true
+						"properties": {
+							"action": {
+								"type": "string"
+							},
+							"url": {
+								"type": "string"
+							},
+							"type": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							},
+							"disabled": {
+								"type": "boolean"
+							},
+							"default": {
+								"type": "boolean"
+							},
+							"hint": {
+								"type": "string"
+							},
+							"target": {
+								"type": "string"
+							},
+							"tabIndex": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"icon": {
+								"type": "string"
+							},
+							"text": {
+								"type": "string"
+							},
+							"filename": {
+								"type": "string"
+							},
+							"data": {
+								"type": "object",
+								"description": "Nutzdaten aus WithData",
+								"additionalProperties": true
+							},
+							"hide": {
+								"type": "boolean"
+							},
+							"autoLoad": {
+								"type": "boolean"
+							},
+							"selectMin": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"selectMax": {
+								"type": [
+									"null",
+									"integer"
+								]
+							}
+						},
+						"required": [
+							"action",
+							"url",
+							"type",
+							"color",
+							"disabled",
+							"default",
+							"hint",
+							"target"
+						],
+						"additionalProperties": false
 					}
 				},
 				"dismissible": {
@@ -305,14 +454,200 @@
 						"null",
 						"object"
 					],
-					"additionalProperties": true
+					"properties": {
+						"class": {
+							"type": "string"
+						},
+						"buttons": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"properties": {
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"type": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"disabled": {
+										"type": "boolean"
+									},
+									"default": {
+										"type": "boolean"
+									},
+									"hint": {
+										"type": "string"
+									},
+									"target": {
+										"type": "string"
+									},
+									"tabIndex": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"icon": {
+										"type": "string"
+									},
+									"text": {
+										"type": "string"
+									},
+									"filename": {
+										"type": "string"
+									},
+									"data": {
+										"type": "object",
+										"description": "Nutzdaten aus WithData",
+										"additionalProperties": true
+									},
+									"hide": {
+										"type": "boolean"
+									},
+									"autoLoad": {
+										"type": "boolean"
+									},
+									"selectMin": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"selectMax": {
+										"type": [
+											"null",
+											"integer"
+										]
+									}
+								},
+								"required": [
+									"action",
+									"url",
+									"type",
+									"color",
+									"disabled",
+									"default",
+									"hint",
+									"target"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"class",
+						"buttons"
+					],
+					"additionalProperties": false
 				},
 				"buttonsBottom": {
 					"type": [
 						"null",
 						"object"
 					],
-					"additionalProperties": true
+					"properties": {
+						"class": {
+							"type": "string"
+						},
+						"buttons": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"properties": {
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"type": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"disabled": {
+										"type": "boolean"
+									},
+									"default": {
+										"type": "boolean"
+									},
+									"hint": {
+										"type": "string"
+									},
+									"target": {
+										"type": "string"
+									},
+									"tabIndex": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"icon": {
+										"type": "string"
+									},
+									"text": {
+										"type": "string"
+									},
+									"filename": {
+										"type": "string"
+									},
+									"data": {
+										"type": "object",
+										"description": "Nutzdaten aus WithData",
+										"additionalProperties": true
+									},
+									"hide": {
+										"type": "boolean"
+									},
+									"autoLoad": {
+										"type": "boolean"
+									},
+									"selectMin": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"selectMax": {
+										"type": [
+											"null",
+											"integer"
+										]
+									}
+								},
+								"required": [
+									"action",
+									"url",
+									"type",
+									"color",
+									"disabled",
+									"default",
+									"hint",
+									"target"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"class",
+						"buttons"
+					],
+					"additionalProperties": false
 				},
 				"collapsible": {
 					"type": "boolean"
@@ -341,8 +676,7 @@
 						"array"
 					],
 					"items": {
-						"type": "object",
-						"additionalProperties": true
+						"$ref": "#/$defs/component"
 					}
 				},
 				"fields": {
@@ -473,6 +807,1008 @@
 			],
 			"additionalProperties": false
 		},
+		"component": {
+			"oneOf": [
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/barchart"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "barchart"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/bulletchart"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "bulletchart"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/buttonline"
+						},
+						"type": {
+							"const": "buttonline"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/calendar"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "calendar"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/callout"
+						},
+						"type": {
+							"const": "callout"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/card"
+						},
+						"type": {
+							"const": "card"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/chat"
+						},
+						"type": {
+							"const": "chat"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/container"
+						},
+						"type": {
+							"const": "container"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/description-list"
+						},
+						"type": {
+							"const": "description-list"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/divider"
+						},
+						"type": {
+							"const": "divider"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/empty-state"
+						},
+						"type": {
+							"const": "empty-state"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/expansion"
+						},
+						"type": {
+							"const": "expansion"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/form"
+						},
+						"type": {
+							"const": "form"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/gantt"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "gantt"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/gaugechart"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "gaugechart"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/header"
+						},
+						"type": {
+							"const": "header"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/heatmap"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "heatmap"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/html"
+						},
+						"type": {
+							"const": "html"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/imagetext"
+						},
+						"type": {
+							"const": "imagetext"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/infopoint"
+						},
+						"type": {
+							"const": "infopoint"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/infotext"
+						},
+						"type": {
+							"const": "infotext"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/linechart"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "linechart"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/links"
+						},
+						"type": {
+							"const": "links"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/list"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "list"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/markdown"
+						},
+						"type": {
+							"const": "markdown"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/multi-stat"
+								},
+								{
+									"type": "object",
+									"properties": {
+										"url": {
+											"type": "string"
+										},
+										"reload": {
+											"type": [
+												"null",
+												"boolean"
+											]
+										},
+										"icon": {
+											"type": "string"
+										},
+										"iconColor": {
+											"type": "string"
+										},
+										"items": {
+											"type": [
+												"null",
+												"array"
+											],
+											"items": {
+												"type": "object",
+												"properties": {
+													"value": {
+														"description": "Kennzahl, string oder number"
+													},
+													"label": {
+														"type": "string"
+													},
+													"compact": {
+														"type": "boolean"
+													},
+													"icon": {
+														"type": "string"
+													},
+													"iconColor": {
+														"type": "string"
+													},
+													"trend": {
+														"type": [
+															"null",
+															"object"
+														],
+														"properties": {
+															"value": {
+																"type": "number"
+															},
+															"direction": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"value",
+															"direction"
+														],
+														"additionalProperties": false
+													},
+													"prefix": {
+														"type": "string"
+													},
+													"suffix": {
+														"type": "string"
+													},
+													"color": {
+														"type": "string"
+													},
+													"reference": {
+														"type": "string"
+													},
+													"link": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"value",
+													"label"
+												],
+												"additionalProperties": false
+											}
+										},
+										"title": {
+											"type": "string"
+										},
+										"verticalItems": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"url"
+									],
+									"additionalProperties": false
+								}
+							]
+						},
+						"type": {
+							"const": "multi-stat"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/multiprogress"
+								},
+								{
+									"type": "object",
+									"properties": {
+										"url": {
+											"type": "string"
+										},
+										"reload": {
+											"type": [
+												"null",
+												"boolean"
+											]
+										},
+										"header": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"url"
+									],
+									"additionalProperties": false
+								}
+							]
+						},
+						"type": {
+							"const": "multiprogress"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/page-header"
+						},
+						"type": {
+							"const": "page-header"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/piechart"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "piechart"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/progress"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "progress"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/query"
+						},
+						"type": {
+							"const": "query"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/radarchart"
+						},
+						"type": {
+							"const": "radarchart"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/sankey"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "sankey"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/scatterchart"
+						},
+						"type": {
+							"const": "scatterchart"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/section"
+						},
+						"type": {
+							"const": "section"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/spacer"
+						},
+						"type": {
+							"const": "spacer"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/stat"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "stat"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/stat-grid"
+								},
+								{
+									"type": "object",
+									"properties": {
+										"url": {
+											"type": "string"
+										},
+										"reload": {
+											"type": [
+												"null",
+												"boolean"
+											]
+										},
+										"columns": {
+											"type": "integer"
+										},
+										"stats": {
+											"type": [
+												"null",
+												"array"
+											],
+											"items": {
+												"type": "object",
+												"properties": {
+													"value": {
+														"description": "Kennzahl, string oder number"
+													},
+													"label": {
+														"type": "string"
+													},
+													"compact": {
+														"type": "boolean"
+													},
+													"icon": {
+														"type": "string"
+													},
+													"iconColor": {
+														"type": "string"
+													},
+													"trend": {
+														"type": [
+															"null",
+															"object"
+														],
+														"properties": {
+															"value": {
+																"type": "number"
+															},
+															"direction": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"value",
+															"direction"
+														],
+														"additionalProperties": false
+													},
+													"prefix": {
+														"type": "string"
+													},
+													"suffix": {
+														"type": "string"
+													},
+													"color": {
+														"type": "string"
+													},
+													"reference": {
+														"type": "string"
+													},
+													"link": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"value",
+													"label"
+												],
+												"additionalProperties": false
+											}
+										},
+										"title": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"url"
+									],
+									"additionalProperties": false
+								}
+							]
+						},
+						"type": {
+							"const": "stat-grid"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/status"
+						},
+						"type": {
+							"const": "status"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/stepper"
+						},
+						"type": {
+							"const": "stepper"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/table"
+						},
+						"type": {
+							"const": "table"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/tabs"
+						},
+						"type": {
+							"const": "tabs"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/tachotime"
+						},
+						"type": {
+							"const": "tachotime"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/timeline"
+						},
+						"type": {
+							"const": "timeline"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"$ref": "#/$defs/toolbar"
+						},
+						"type": {
+							"const": "toolbar"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"data": {
+							"anyOf": [
+								{
+									"$ref": "#/$defs/tree"
+								},
+								{
+									"$ref": "#/$defs/lazy"
+								}
+							]
+						},
+						"type": {
+							"const": "tree"
+						}
+					},
+					"required": [
+						"type",
+						"data"
+					]
+				}
+			]
+		},
 		"container": {
 			"type": "object",
 			"properties": {
@@ -482,8 +1818,7 @@
 						"array"
 					],
 					"items": {
-						"type": "object",
-						"additionalProperties": true
+						"$ref": "#/$defs/component"
 					}
 				}
 			},
@@ -569,8 +1904,85 @@
 					"type": "string"
 				},
 				"button": {
-					"type": "object",
-					"additionalProperties": true
+					"type": [
+						"null",
+						"object"
+					],
+					"properties": {
+						"action": {
+							"type": "string"
+						},
+						"url": {
+							"type": "string"
+						},
+						"type": {
+							"type": "string"
+						},
+						"color": {
+							"type": "string"
+						},
+						"disabled": {
+							"type": "boolean"
+						},
+						"default": {
+							"type": "boolean"
+						},
+						"hint": {
+							"type": "string"
+						},
+						"target": {
+							"type": "string"
+						},
+						"tabIndex": {
+							"type": [
+								"null",
+								"integer"
+							]
+						},
+						"icon": {
+							"type": "string"
+						},
+						"text": {
+							"type": "string"
+						},
+						"filename": {
+							"type": "string"
+						},
+						"data": {
+							"type": "object",
+							"description": "Nutzdaten aus WithData",
+							"additionalProperties": true
+						},
+						"hide": {
+							"type": "boolean"
+						},
+						"autoLoad": {
+							"type": "boolean"
+						},
+						"selectMin": {
+							"type": [
+								"null",
+								"integer"
+							]
+						},
+						"selectMax": {
+							"type": [
+								"null",
+								"integer"
+							]
+						}
+					},
+					"required": [
+						"action",
+						"url",
+						"type",
+						"color",
+						"disabled",
+						"default",
+						"hint",
+						"target"
+					],
+					"additionalProperties": false
 				}
 			},
 			"required": [
@@ -625,7 +2037,81 @@
 										],
 										"items": {
 											"type": "object",
-											"additionalProperties": true
+											"properties": {
+												"action": {
+													"type": "string"
+												},
+												"url": {
+													"type": "string"
+												},
+												"type": {
+													"type": "string"
+												},
+												"color": {
+													"type": "string"
+												},
+												"disabled": {
+													"type": "boolean"
+												},
+												"default": {
+													"type": "boolean"
+												},
+												"hint": {
+													"type": "string"
+												},
+												"target": {
+													"type": "string"
+												},
+												"tabIndex": {
+													"type": [
+														"null",
+														"integer"
+													]
+												},
+												"icon": {
+													"type": "string"
+												},
+												"text": {
+													"type": "string"
+												},
+												"filename": {
+													"type": "string"
+												},
+												"data": {
+													"type": "object",
+													"description": "Nutzdaten aus WithData",
+													"additionalProperties": true
+												},
+												"hide": {
+													"type": "boolean"
+												},
+												"autoLoad": {
+													"type": "boolean"
+												},
+												"selectMin": {
+													"type": [
+														"null",
+														"integer"
+													]
+												},
+												"selectMax": {
+													"type": [
+														"null",
+														"integer"
+													]
+												}
+											},
+											"required": [
+												"action",
+												"url",
+												"type",
+												"color",
+												"disabled",
+												"default",
+												"hint",
+												"target"
+											],
+											"additionalProperties": false
 										}
 									}
 								},
@@ -644,8 +2130,7 @@
 									"array"
 								],
 								"items": {
-									"type": "object",
-									"additionalProperties": true
+									"$ref": "#/$defs/component"
 								}
 							}
 						},
@@ -709,7 +2194,81 @@
 					],
 					"items": {
 						"type": "object",
-						"additionalProperties": true
+						"properties": {
+							"action": {
+								"type": "string"
+							},
+							"url": {
+								"type": "string"
+							},
+							"type": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							},
+							"disabled": {
+								"type": "boolean"
+							},
+							"default": {
+								"type": "boolean"
+							},
+							"hint": {
+								"type": "string"
+							},
+							"target": {
+								"type": "string"
+							},
+							"tabIndex": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"icon": {
+								"type": "string"
+							},
+							"text": {
+								"type": "string"
+							},
+							"filename": {
+								"type": "string"
+							},
+							"data": {
+								"type": "object",
+								"description": "Nutzdaten aus WithData",
+								"additionalProperties": true
+							},
+							"hide": {
+								"type": "boolean"
+							},
+							"autoLoad": {
+								"type": "boolean"
+							},
+							"selectMin": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"selectMax": {
+								"type": [
+									"null",
+									"integer"
+								]
+							}
+						},
+						"required": [
+							"action",
+							"url",
+							"type",
+							"color",
+							"disabled",
+							"default",
+							"hint",
+							"target"
+						],
+						"additionalProperties": false
 					}
 				}
 			},
@@ -1147,7 +2706,81 @@
 					],
 					"items": {
 						"type": "object",
-						"additionalProperties": true
+						"properties": {
+							"action": {
+								"type": "string"
+							},
+							"url": {
+								"type": "string"
+							},
+							"type": {
+								"type": "string"
+							},
+							"color": {
+								"type": "string"
+							},
+							"disabled": {
+								"type": "boolean"
+							},
+							"default": {
+								"type": "boolean"
+							},
+							"hint": {
+								"type": "string"
+							},
+							"target": {
+								"type": "string"
+							},
+							"tabIndex": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"icon": {
+								"type": "string"
+							},
+							"text": {
+								"type": "string"
+							},
+							"filename": {
+								"type": "string"
+							},
+							"data": {
+								"type": "object",
+								"description": "Nutzdaten aus WithData",
+								"additionalProperties": true
+							},
+							"hide": {
+								"type": "boolean"
+							},
+							"autoLoad": {
+								"type": "boolean"
+							},
+							"selectMin": {
+								"type": [
+									"null",
+									"integer"
+								]
+							},
+							"selectMax": {
+								"type": [
+									"null",
+									"integer"
+								]
+							}
+						},
+						"required": [
+							"action",
+							"url",
+							"type",
+							"color",
+							"disabled",
+							"default",
+							"hint",
+							"target"
+						],
+						"additionalProperties": false
 					}
 				},
 				"header": {
@@ -1441,7 +3074,81 @@
 							],
 							"items": {
 								"type": "object",
-								"additionalProperties": true
+								"properties": {
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"type": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"disabled": {
+										"type": "boolean"
+									},
+									"default": {
+										"type": "boolean"
+									},
+									"hint": {
+										"type": "string"
+									},
+									"target": {
+										"type": "string"
+									},
+									"tabIndex": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"icon": {
+										"type": "string"
+									},
+									"text": {
+										"type": "string"
+									},
+									"filename": {
+										"type": "string"
+									},
+									"data": {
+										"type": "object",
+										"description": "Nutzdaten aus WithData",
+										"additionalProperties": true
+									},
+									"hide": {
+										"type": "boolean"
+									},
+									"autoLoad": {
+										"type": "boolean"
+									},
+									"selectMin": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"selectMax": {
+										"type": [
+											"null",
+											"integer"
+										]
+									}
+								},
+								"required": [
+									"action",
+									"url",
+									"type",
+									"color",
+									"disabled",
+									"default",
+									"hint",
+									"target"
+								],
+								"additionalProperties": false
 							}
 						}
 					},
@@ -1555,8 +3262,7 @@
 						"array"
 					],
 					"items": {
-						"type": "object",
-						"additionalProperties": true
+						"$ref": "#/$defs/component"
 					}
 				},
 				"url": {
@@ -1566,12 +3272,14 @@
 					]
 				},
 				"buttonline": {
-					"type": [
-						"null",
-						"object"
-					],
-					"description": "buttonline-Komponente",
-					"additionalProperties": true
+					"anyOf": [
+						{
+							"type": "null"
+						},
+						{
+							"$ref": "#/$defs/component"
+						}
+					]
 				},
 				"saveState": {
 					"type": "boolean"
@@ -1849,7 +3557,81 @@
 							],
 							"items": {
 								"type": "object",
-								"additionalProperties": true
+								"properties": {
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"type": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"disabled": {
+										"type": "boolean"
+									},
+									"default": {
+										"type": "boolean"
+									},
+									"hint": {
+										"type": "string"
+									},
+									"target": {
+										"type": "string"
+									},
+									"tabIndex": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"icon": {
+										"type": "string"
+									},
+									"text": {
+										"type": "string"
+									},
+									"filename": {
+										"type": "string"
+									},
+									"data": {
+										"type": "object",
+										"description": "Nutzdaten aus WithData",
+										"additionalProperties": true
+									},
+									"hide": {
+										"type": "boolean"
+									},
+									"autoLoad": {
+										"type": "boolean"
+									},
+									"selectMin": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"selectMax": {
+										"type": [
+											"null",
+											"integer"
+										]
+									}
+								},
+								"required": [
+									"action",
+									"url",
+									"type",
+									"color",
+									"disabled",
+									"default",
+									"hint",
+									"target"
+								],
+								"additionalProperties": false
 							}
 						}
 					},
@@ -1865,8 +3647,7 @@
 						"array"
 					],
 					"items": {
-						"type": "object",
-						"additionalProperties": true
+						"$ref": "#/$defs/component"
 					}
 				}
 			},
@@ -2357,8 +4138,85 @@
 									"type": "string"
 								},
 								"button": {
-									"type": "object",
-									"additionalProperties": true
+									"type": [
+										"null",
+										"object"
+									],
+									"properties": {
+										"action": {
+											"type": "string"
+										},
+										"url": {
+											"type": "string"
+										},
+										"type": {
+											"type": "string"
+										},
+										"color": {
+											"type": "string"
+										},
+										"disabled": {
+											"type": "boolean"
+										},
+										"default": {
+											"type": "boolean"
+										},
+										"hint": {
+											"type": "string"
+										},
+										"target": {
+											"type": "string"
+										},
+										"tabIndex": {
+											"type": [
+												"null",
+												"integer"
+											]
+										},
+										"icon": {
+											"type": "string"
+										},
+										"text": {
+											"type": "string"
+										},
+										"filename": {
+											"type": "string"
+										},
+										"data": {
+											"type": "object",
+											"description": "Nutzdaten aus WithData",
+											"additionalProperties": true
+										},
+										"hide": {
+											"type": "boolean"
+										},
+										"autoLoad": {
+											"type": "boolean"
+										},
+										"selectMin": {
+											"type": [
+												"null",
+												"integer"
+											]
+										},
+										"selectMax": {
+											"type": [
+												"null",
+												"integer"
+											]
+										}
+									},
+									"required": [
+										"action",
+										"url",
+										"type",
+										"color",
+										"disabled",
+										"default",
+										"hint",
+										"target"
+									],
+									"additionalProperties": false
 								}
 							},
 							"required": [
@@ -2393,7 +4251,81 @@
 									],
 									"items": {
 										"type": "object",
-										"additionalProperties": true
+										"properties": {
+											"action": {
+												"type": "string"
+											},
+											"url": {
+												"type": "string"
+											},
+											"type": {
+												"type": "string"
+											},
+											"color": {
+												"type": "string"
+											},
+											"disabled": {
+												"type": "boolean"
+											},
+											"default": {
+												"type": "boolean"
+											},
+											"hint": {
+												"type": "string"
+											},
+											"target": {
+												"type": "string"
+											},
+											"tabIndex": {
+												"type": [
+													"null",
+													"integer"
+												]
+											},
+											"icon": {
+												"type": "string"
+											},
+											"text": {
+												"type": "string"
+											},
+											"filename": {
+												"type": "string"
+											},
+											"data": {
+												"type": "object",
+												"description": "Nutzdaten aus WithData",
+												"additionalProperties": true
+											},
+											"hide": {
+												"type": "boolean"
+											},
+											"autoLoad": {
+												"type": "boolean"
+											},
+											"selectMin": {
+												"type": [
+													"null",
+													"integer"
+												]
+											},
+											"selectMax": {
+												"type": [
+													"null",
+													"integer"
+												]
+											}
+										},
+										"required": [
+											"action",
+											"url",
+											"type",
+											"color",
+											"disabled",
+											"default",
+											"hint",
+											"target"
+										],
+										"additionalProperties": false
 									}
 								}
 							},
@@ -2458,7 +4390,81 @@
 							],
 							"items": {
 								"type": "object",
-								"additionalProperties": true
+								"properties": {
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"type": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"disabled": {
+										"type": "boolean"
+									},
+									"default": {
+										"type": "boolean"
+									},
+									"hint": {
+										"type": "string"
+									},
+									"target": {
+										"type": "string"
+									},
+									"tabIndex": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"icon": {
+										"type": "string"
+									},
+									"text": {
+										"type": "string"
+									},
+									"filename": {
+										"type": "string"
+									},
+									"data": {
+										"type": "object",
+										"description": "Nutzdaten aus WithData",
+										"additionalProperties": true
+									},
+									"hide": {
+										"type": "boolean"
+									},
+									"autoLoad": {
+										"type": "boolean"
+									},
+									"selectMin": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"selectMax": {
+										"type": [
+											"null",
+											"integer"
+										]
+									}
+								},
+								"required": [
+									"action",
+									"url",
+									"type",
+									"color",
+									"disabled",
+									"default",
+									"hint",
+									"target"
+								],
+								"additionalProperties": false
 							}
 						},
 						"bulkActions": {
@@ -2468,7 +4474,81 @@
 							],
 							"items": {
 								"type": "object",
-								"additionalProperties": true
+								"properties": {
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"type": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"disabled": {
+										"type": "boolean"
+									},
+									"default": {
+										"type": "boolean"
+									},
+									"hint": {
+										"type": "string"
+									},
+									"target": {
+										"type": "string"
+									},
+									"tabIndex": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"icon": {
+										"type": "string"
+									},
+									"text": {
+										"type": "string"
+									},
+									"filename": {
+										"type": "string"
+									},
+									"data": {
+										"type": "object",
+										"description": "Nutzdaten aus WithData",
+										"additionalProperties": true
+									},
+									"hide": {
+										"type": "boolean"
+									},
+									"autoLoad": {
+										"type": "boolean"
+									},
+									"selectMin": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"selectMax": {
+										"type": [
+											"null",
+											"integer"
+										]
+									}
+								},
+								"required": [
+									"action",
+									"url",
+									"type",
+									"color",
+									"disabled",
+									"default",
+									"hint",
+									"target"
+								],
+								"additionalProperties": false
 							}
 						},
 						"selectAllResults": {
@@ -2608,8 +4688,7 @@
 									"array"
 								],
 								"items": {
-									"type": "object",
-									"additionalProperties": true
+									"$ref": "#/$defs/component"
 								}
 							}
 						},
@@ -2835,7 +4914,81 @@
 							],
 							"items": {
 								"type": "object",
-								"additionalProperties": true
+								"properties": {
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"type": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"disabled": {
+										"type": "boolean"
+									},
+									"default": {
+										"type": "boolean"
+									},
+									"hint": {
+										"type": "string"
+									},
+									"target": {
+										"type": "string"
+									},
+									"tabIndex": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"icon": {
+										"type": "string"
+									},
+									"text": {
+										"type": "string"
+									},
+									"filename": {
+										"type": "string"
+									},
+									"data": {
+										"type": "object",
+										"description": "Nutzdaten aus WithData",
+										"additionalProperties": true
+									},
+									"hide": {
+										"type": "boolean"
+									},
+									"autoLoad": {
+										"type": "boolean"
+									},
+									"selectMin": {
+										"type": [
+											"null",
+											"integer"
+										]
+									},
+									"selectMax": {
+										"type": [
+											"null",
+											"integer"
+										]
+									}
+								},
+								"required": [
+									"action",
+									"url",
+									"type",
+									"color",
+									"disabled",
+									"default",
+									"hint",
+									"target"
+								],
+								"additionalProperties": false
 							}
 						}
 					},
@@ -2896,1005 +5049,5 @@
 			"additionalProperties": false
 		}
 	},
-	"title": "xiri component",
-	"oneOf": [
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/barchart"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "barchart"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/bulletchart"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "bulletchart"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/buttonline"
-				},
-				"type": {
-					"const": "buttonline"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/calendar"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "calendar"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/callout"
-				},
-				"type": {
-					"const": "callout"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/card"
-				},
-				"type": {
-					"const": "card"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/chat"
-				},
-				"type": {
-					"const": "chat"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/container"
-				},
-				"type": {
-					"const": "container"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/description-list"
-				},
-				"type": {
-					"const": "description-list"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/divider"
-				},
-				"type": {
-					"const": "divider"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/empty-state"
-				},
-				"type": {
-					"const": "empty-state"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/expansion"
-				},
-				"type": {
-					"const": "expansion"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/form"
-				},
-				"type": {
-					"const": "form"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/gantt"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "gantt"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/gaugechart"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "gaugechart"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/header"
-				},
-				"type": {
-					"const": "header"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/heatmap"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "heatmap"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/html"
-				},
-				"type": {
-					"const": "html"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/imagetext"
-				},
-				"type": {
-					"const": "imagetext"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/infopoint"
-				},
-				"type": {
-					"const": "infopoint"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/infotext"
-				},
-				"type": {
-					"const": "infotext"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/linechart"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "linechart"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/links"
-				},
-				"type": {
-					"const": "links"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/list"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "list"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/markdown"
-				},
-				"type": {
-					"const": "markdown"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/multi-stat"
-						},
-						{
-							"type": "object",
-							"properties": {
-								"url": {
-									"type": "string"
-								},
-								"reload": {
-									"type": [
-										"null",
-										"boolean"
-									]
-								},
-								"icon": {
-									"type": "string"
-								},
-								"iconColor": {
-									"type": "string"
-								},
-								"items": {
-									"type": [
-										"null",
-										"array"
-									],
-									"items": {
-										"type": "object",
-										"properties": {
-											"value": {
-												"description": "Kennzahl, string oder number"
-											},
-											"label": {
-												"type": "string"
-											},
-											"compact": {
-												"type": "boolean"
-											},
-											"icon": {
-												"type": "string"
-											},
-											"iconColor": {
-												"type": "string"
-											},
-											"trend": {
-												"type": [
-													"null",
-													"object"
-												],
-												"properties": {
-													"value": {
-														"type": "number"
-													},
-													"direction": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"value",
-													"direction"
-												],
-												"additionalProperties": false
-											},
-											"prefix": {
-												"type": "string"
-											},
-											"suffix": {
-												"type": "string"
-											},
-											"color": {
-												"type": "string"
-											},
-											"reference": {
-												"type": "string"
-											},
-											"link": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"value",
-											"label"
-										],
-										"additionalProperties": false
-									}
-								},
-								"title": {
-									"type": "string"
-								},
-								"verticalItems": {
-									"type": "boolean"
-								}
-							},
-							"required": [
-								"url"
-							],
-							"additionalProperties": false
-						}
-					]
-				},
-				"type": {
-					"const": "multi-stat"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/multiprogress"
-						},
-						{
-							"type": "object",
-							"properties": {
-								"url": {
-									"type": "string"
-								},
-								"reload": {
-									"type": [
-										"null",
-										"boolean"
-									]
-								},
-								"header": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"url"
-							],
-							"additionalProperties": false
-						}
-					]
-				},
-				"type": {
-					"const": "multiprogress"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/page-header"
-				},
-				"type": {
-					"const": "page-header"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/piechart"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "piechart"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/progress"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "progress"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/query"
-				},
-				"type": {
-					"const": "query"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/radarchart"
-				},
-				"type": {
-					"const": "radarchart"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/sankey"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "sankey"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/scatterchart"
-				},
-				"type": {
-					"const": "scatterchart"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/section"
-				},
-				"type": {
-					"const": "section"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/spacer"
-				},
-				"type": {
-					"const": "spacer"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/stat"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "stat"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/stat-grid"
-						},
-						{
-							"type": "object",
-							"properties": {
-								"url": {
-									"type": "string"
-								},
-								"reload": {
-									"type": [
-										"null",
-										"boolean"
-									]
-								},
-								"columns": {
-									"type": "integer"
-								},
-								"stats": {
-									"type": [
-										"null",
-										"array"
-									],
-									"items": {
-										"type": "object",
-										"properties": {
-											"value": {
-												"description": "Kennzahl, string oder number"
-											},
-											"label": {
-												"type": "string"
-											},
-											"compact": {
-												"type": "boolean"
-											},
-											"icon": {
-												"type": "string"
-											},
-											"iconColor": {
-												"type": "string"
-											},
-											"trend": {
-												"type": [
-													"null",
-													"object"
-												],
-												"properties": {
-													"value": {
-														"type": "number"
-													},
-													"direction": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"value",
-													"direction"
-												],
-												"additionalProperties": false
-											},
-											"prefix": {
-												"type": "string"
-											},
-											"suffix": {
-												"type": "string"
-											},
-											"color": {
-												"type": "string"
-											},
-											"reference": {
-												"type": "string"
-											},
-											"link": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"value",
-											"label"
-										],
-										"additionalProperties": false
-									}
-								},
-								"title": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"url"
-							],
-							"additionalProperties": false
-						}
-					]
-				},
-				"type": {
-					"const": "stat-grid"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/status"
-				},
-				"type": {
-					"const": "status"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/stepper"
-				},
-				"type": {
-					"const": "stepper"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/table"
-				},
-				"type": {
-					"const": "table"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/tabs"
-				},
-				"type": {
-					"const": "tabs"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/tachotime"
-				},
-				"type": {
-					"const": "tachotime"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/timeline"
-				},
-				"type": {
-					"const": "timeline"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"$ref": "#/$defs/toolbar"
-				},
-				"type": {
-					"const": "toolbar"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		},
-		{
-			"type": "object",
-			"properties": {
-				"data": {
-					"anyOf": [
-						{
-							"$ref": "#/$defs/tree"
-						},
-						{
-							"$ref": "#/$defs/lazy"
-						}
-					]
-				},
-				"type": {
-					"const": "tree"
-				}
-			},
-			"required": [
-				"type",
-				"data"
-			]
-		}
-	]
+	"title": "xiri component"
 }
