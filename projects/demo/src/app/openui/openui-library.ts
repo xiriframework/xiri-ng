@@ -8,6 +8,9 @@ import { XiriRadarChartComponent, XiriRadarChartSettings } from 'projects/xiri-n
 import { XiriScatterChartComponent, XiriScatterChartSettings } from 'projects/xiri-ng/src/lib/scatterchart/scatterchart.component';
 import { XiriMarkdownComponent } from 'projects/xiri-ng/src/lib/markdown/markdown.component';
 import { XiriTableComponent, XiriTableRow, XiriTableSettings } from 'projects/xiri-ng/src/lib/table/table.component';
+import {
+	XiriBarchartData, XiriRadarchartData, XiriScatterchartData, XiriSectionData, XiriStatData,
+} from 'projects/xiri-ng/src/lib/generated/xiri-data';
 
 // OpenUI Lang → xiri: pro Komponente ein zod-Schema (Key-Reihenfolge = positionelle Reihenfolge) und ein
 // Wrapper, der die props in xiri-Settings übersetzt. angular-lang setzt props, renderNode und statementId
@@ -37,7 +40,7 @@ class OpenUiStatComponent {
 
 	settings = computed<XiriStatSettings>( () => {
 		const p = this.props();
-		return { label: p?.label ?? '', value: p?.value ?? '', suffix: p?.suffix, icon: p?.icon, color: p?.color };
+		return { label: p?.label ?? '', value: p?.value ?? '', suffix: p?.suffix, icon: p?.icon, color: p?.color } satisfies XiriStatData;
 	} );
 }
 
@@ -63,7 +66,7 @@ class OpenUiBarChartComponent {
 		const p = this.props();
 		const values = p?.values ?? [];
 		// Nur vollständige Paare: beim Streamen oder bei ungleich langen Listen fehlt sonst der Wert.
-		return { title: p?.title, horizontal: p?.horizontal, bars: ( p?.labels ?? [] ).slice( 0, values.length ).map( ( label, i ) => ( { label, value: values[ i ] } ) ) };
+		return { title: p?.title, horizontal: p?.horizontal, bars: ( p?.labels ?? [] ).slice( 0, values.length ).map( ( label, i ) => ( { label, value: values[ i ] } ) ) } satisfies XiriBarchartData;
 	} );
 }
 
@@ -117,7 +120,7 @@ class OpenUiRadarChartComponent {
 			title: p?.title, area: true,
 			indicators: ( p?.indicators ?? [] ).map( name => ( { name, max: p?.max } ) ),
 			series: childProps<z.infer<typeof seriesProps>>( p?.series ).map( s => ( { name: s.name, values: s.values ?? [] } ) ),
-		};
+		} satisfies XiriRadarchartData;
 	} );
 }
 
@@ -161,7 +164,7 @@ class OpenUiScatterChartComponent {
 			series: childProps<z.infer<typeof scatterSeriesProps>>( p?.series ).map( s => ( {
 				name: s.name, points: ( s.points ?? [] ).filter( pt => pt.length >= 2 ).map( ( [ x, y ] ) => ( { x, y } ) ),
 			} ) ),
-		};
+		} satisfies XiriScatterchartData;
 	} );
 }
 
@@ -217,6 +220,7 @@ class OpenUiTableComponent {
 		// Fehlende Zellen (Stream, kurze Zeile) werden null, überzählige fallen weg.
 		const rows = ( this.props()?.rows ?? [] ).map( r => columns.map( ( _, i ) => r[ i ] ?? null ) );
 		const numeric = columns.map( ( _, i ) => rows.some( r => typeof r[ i ] === 'number' ) && rows.every( r => typeof r[ i ] !== 'string' ) );
+		// Gegen die Settings, nicht XiriTableData: clientExport und sort gibt es nur in xiri-ng (xiri-go setzt sie nicht).
 		return {
 			fields: columns.map( ( name, i ) => ( { id: 'c' + i, name, sort: true, ...( numeric[ i ] ? { format: 'number' } : {} ) } ) ),
 			data: rows.map( ( r, id ) => {
@@ -228,7 +232,7 @@ class OpenUiTableComponent {
 				title: this.props()?.title, clientExport: true, sort: true,
 				search: rows.length > 10, pagination: rows.length > 25, itemsPerPage: 25,
 			},
-		};
+		} satisfies XiriTableSettings;
 	} );
 }
 
@@ -269,7 +273,7 @@ class OpenUiCardComponent {
 
 	settings = computed<XiriSectionSettings>( () => {
 		const p = this.props();
-		return { title: p?.title, subtitle: p?.subtitle, icon: p?.icon, iconColor: 'primary' };
+		return { title: p?.title, subtitle: p?.subtitle, icon: p?.icon, iconColor: 'primary' } satisfies XiriSectionData;
 	} );
 
 	colClass( child: unknown ): string {
