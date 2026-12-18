@@ -219,7 +219,6 @@
 				50
 			],
 			"pagination": true,
-			"query": true,
 			"reload": true,
 			"reorderUrl": "/api/Knoten/Reihenfolge",
 			"saveInput": "suche",

@@ -114,9 +114,9 @@ const parity: Record<string, true> = {
 
 // Verschachtelte Objekte: SameKeys auf dem Typ prüft nur die oberste Ebene, deshalb hier eigene Abgleiche.
 const nestedParity: Record<string, true> = {
-	// Fund: Go sendet 'csv' und 'query', xiri-ng ignoriert beide (den CSV-Button baut Go selbst in buttons ein)
+	// Fund: Go sendet 'csv', xiri-ng ignoriert es (den CSV-Button baut Go selbst in buttons ein)
 	// Fund: xiri-ng liest sort (Default true) und clientExport, xiri-go kann beide nicht setzen
-	'table.options': true satisfies SameKeys<Omit<NonNullable<XiriTableData['options']>, 'csv' | 'query'>,
+	'table.options': true satisfies SameKeys<Omit<NonNullable<XiriTableData['options']>, 'csv'>,
 		Omit<XiriTableOptions, 'sort' | 'clientExport'>>,
 	'tabs.tabs[]': true satisfies SameKeys<NonNullable<XiriTabsData['tabs']>[number], XiriTabSettings>,
 	// nur xiri-ng: Zustand (loading), interne Verwendung (send/check, inline, menuItems) und Icon-Varianten, die Button.Print nicht ausgibt

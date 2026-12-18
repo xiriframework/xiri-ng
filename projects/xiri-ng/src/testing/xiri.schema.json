@@ -4353,9 +4353,6 @@
 						"minWidth": {
 							"type": "string"
 						},
-						"query": {
-							"type": "boolean"
-						},
 						"csv": {
 							"type": "boolean"
 						},
