@@ -11,22 +11,56 @@ export declare class XiriFoo {
   // Zeilenkommentar
   load(url: string): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<XiriFoo, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<XiriFoo, "xiri-foo", never, {
+    "label": {
+      "alias": "label";
+      "required": true;
+      "isSignal": true;
+    };
+    "hint": {
+      "alias": "hint";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {
+    "changed": "changed";
+  }, never, never, true, never>;
 }
 export declare class XiriBar {
   load(url: string): void;
 }
+export declare function xiriFn(a: string): number;
+export type XiriMode = "a" | "b";
+interface XiriA {
+  x: string;
+}
 export type { XiriA, XiriB };
 //# sourceMappingURL=x.d.ts.map`;
 
-test( 'Member tragen ihre Deklaration, Rauschen fällt weg', () => {
+const gone = ( before, after ) => missing( normalize( before ), normalize( after ) );
+
+test( 'Member tragen Art und Name ihrer Deklaration, Rauschen fällt weg', () => {
 	assert.deepEqual( normalize( dts ), [
-		'export declare class XiriBar {',
-		'export declare class XiriBar { :: load(url: string): void;',
-		'export declare class XiriFoo {',
-		'export declare class XiriFoo { :: load(url: string): void;',
-		'export declare class XiriFoo { :: readonly label: i0.InputSignal<string>;',
-		'export type { XiriA }',
-		'export type { XiriB }',
+		'class XiriBar',
+		'class XiriBar :: load(url: string): void;',
+		'class XiriFoo',
+		'class XiriFoo :: input "hint" alias "hint"',
+		'class XiriFoo :: input "label" alias "label"',
+		'class XiriFoo :: load(url: string): void;',
+		'class XiriFoo :: output "changed"',
+		'class XiriFoo :: readonly label: i0.InputSignal<string>;',
+		'class XiriFoo :: required inputs [label]',
+		'class XiriFoo :: selector "xiri-foo"',
+		'export XiriA',
+		'export XiriB',
+		'export XiriBar',
+		'export XiriFoo',
+		'export XiriMode',
+		'export xiriFn',
+		'function xiriFn(a: string): number;',
+		'interface XiriA',
+		'interface XiriA :: x: string;',
+		'type XiriMode = "a" | "b";',
 	] );
 } );
 
@@ -36,12 +70,34 @@ test( 'Kommentare und Reihenfolge ändern nichts', () => {
 } );
 
 test( 'fehlende Zeilen: entfernter Member, nicht hinzugefügter', () => {
-	const alt = normalize( dts );
-	const neu = normalize( dts.replace( '  load(url: string): void;\n  static', '  static' ).replace( '}\nexport type', '  extra(): void;\n}\nexport type' ) );
-	assert.deepEqual( missing( alt, neu ), [ 'export declare class XiriFoo { :: load(url: string): void;' ] );
+	const neu = dts.replace( '  load(url: string): void;\n  static', '  static' ).replace( '}\nexport declare function', '  extra(): void;\n}\nexport declare function' );
+	assert.deepEqual( gone( dts, neu ), [ 'class XiriFoo :: load(url: string): void;' ] );
 } );
 
 test( 'Reihenfolge abgeleiteter String-Unions ändert nichts', () => {
 	const a = 'export declare class X {\n  mode: Signal<"vertical" | "horizontal">;\n}';
 	assert.deepEqual( normalize( a ), normalize( a.replace( '"vertical" | "horizontal"', '"horizontal" | "vertical"' ) ) );
+} );
+
+test( 'geänderter Selector, Alias oder entfernter Output fällt auf', () => {
+	assert.deepEqual( gone( dts, dts.replace( '"xiri-foo"', '"xiri-bar"' ) ), [ 'class XiriFoo :: selector "xiri-foo"' ] );
+	assert.deepEqual( gone( dts, dts.replace( '"alias": "hint"', '"alias": "tip"' ) ), [ 'class XiriFoo :: input "hint" alias "hint"' ] );
+	assert.deepEqual( gone( dts, dts.replace( '    "changed": "changed";\n', '' ) ), [ 'class XiriFoo :: output "changed"' ] );
+} );
+
+test( 'neues Pflicht-Input fällt auf', () => {
+	const neu = dts.replace( '"required": false', '"required": true' );
+	assert.deepEqual( gone( dts, neu ), [ 'class XiriFoo :: required inputs [label]' ] );
+} );
+
+test( 'kompatible Kopfänderungen schlagen nicht an', () => {
+	const neu = dts
+		.replace( 'export declare class XiriBar {', 'export declare class XiriBar implements OnDestroy {' )
+		.replace( 'interface XiriA {', 'export interface XiriA {' )
+		.replace( 'XiriA, XiriB', 'XiriB' );
+	assert.deepEqual( gone( dts, neu ), [] );
+} );
+
+test( 'geänderter Typ-Alias fällt auf', () => {
+	assert.deepEqual( gone( dts, dts.replace( '"a" | "b"', '"a"' ) ), [ 'type XiriMode = "a" | "b";' ] );
 } );
