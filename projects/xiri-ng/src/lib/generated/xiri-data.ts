@@ -245,6 +245,21 @@ export interface XiriExpansionData {
 	unload?: boolean;
 }
 
+export interface XiriFormData {
+	header: null | string;
+	url: string;
+	fields:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+	buttons:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+}
+
 export interface XiriGanttData {
 	title?: string;
 	compact?: boolean;
@@ -481,6 +496,34 @@ export interface XiriProgressData {
 	indeterminate?: boolean;
 }
 
+export interface XiriQueryData {
+	fields:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+	dyn:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+	url: null | string;
+	/**
+	 * buttonline-Komponente
+	 */
+	buttonline: null | {
+		[k: string]: unknown;
+	};
+	saveState: boolean;
+	saveStateId: null | string;
+	extra: null | {
+		[k: string]: unknown;
+	};
+	collapsed?: boolean;
+	showActiveFilters?: boolean;
+	showResultCount?: boolean;
+}
+
 export interface XiriRadarchartData {
 	title?: string;
 	compact?: boolean;
@@ -620,6 +663,185 @@ export interface XiriStatusData {
 	ariaLabel?: string;
 }
 
+export interface XiriStepperData {
+	url: string;
+	steps:
+		| null
+		| {
+				title: string;
+				extra: {
+					step: number;
+				};
+				fields:
+					| null
+					| {
+							[k: string]: unknown;
+					  }[];
+				buttons:
+					| null
+					| {
+							[k: string]: unknown;
+					  }[];
+		  }[];
+}
+
+export interface XiriTableData {
+	hasFilter: boolean;
+	fields:
+		| null
+		| {
+				id: string;
+				name: string;
+				format: string;
+				width?: string;
+				minWidth?: string;
+				hint?: string;
+				display?: string;
+				align?: string;
+				header?: string;
+				headerSpan?: number;
+				search?: boolean;
+				sort?: boolean;
+				sticky?: boolean;
+				footer?: string;
+				editable?: boolean;
+				editableOptions?:
+					| null
+					| {
+							value: string;
+							label: string;
+							color?: string;
+					  }[];
+				editableOptionsUrl?: string;
+				editableOptionsSearch?: boolean;
+				editableSearchUrl?: string;
+				cellObject?: string;
+				/**
+				 * bei format input auch null
+				 */
+				inputType?: null | string;
+				inputRequired?: null | boolean;
+				inputLang?: null | string;
+				inputPaste?: null | boolean;
+				textPrefix?: string;
+				textSuffix?: string;
+				/**
+				 * Index = Button-Key, Lücken sind null
+				 */
+				buttons?:
+					| null
+					| (null | {
+							icon: string;
+							color: string;
+							hint: string;
+							action: string;
+							target?: string;
+							menuItems?:
+								| null
+								| {
+										action: string;
+										icon: string;
+										color: string;
+										text: string;
+								  }[];
+					  })[];
+				/**
+				 * Wert → {icon, color, hint, …Optionen}
+				 */
+				icons?: {
+					[k: string]: {
+						[k: string]: unknown;
+					};
+				};
+		  }[];
+	options: {
+		class?: string;
+		title?: string;
+		textNoData?: string;
+		emptyState?: null | {
+			icon: string;
+			iconColor: string;
+			title: string;
+			description?: string;
+			button?: {
+				[k: string]: unknown;
+			};
+		};
+		itemsPerPage?: number;
+		pageSizes?: null | number[];
+		/**
+		 * ButtonsTop samt CSV-/Excel-Button
+		 */
+		buttons?: null | {
+			buttons:
+				| null
+				| {
+						[k: string]: unknown;
+				  }[];
+		};
+		reload?: boolean;
+		dense?: boolean;
+		density?: string;
+		pagination?: boolean;
+		search?: boolean;
+		minWidth?: string;
+		query?: boolean;
+		csv?: boolean;
+		saveState?: boolean;
+		saveStateId?: string;
+		saveInput?: string;
+		saveInputUrl?: string;
+		borders?: boolean;
+		bordersHeader?: boolean;
+		flat?: boolean;
+		select?: boolean;
+		selectButtons?:
+			| null
+			| {
+					[k: string]: unknown;
+			  }[];
+		bulkActions?:
+			| null
+			| {
+					[k: string]: unknown;
+			  }[];
+		selectAllResults?: boolean;
+		stickyBulkBar?: boolean;
+		footer?: boolean;
+		serverSide?: boolean;
+		scrollHeight?: string;
+		editUrl?: string;
+		reorderUrl?: string;
+		tree?: null | {
+			idField: string;
+			parentIdField: string;
+			collapseAllByDefault: boolean;
+			showCounts: boolean;
+			treeColumn?: string;
+			persistStateKey?: string;
+			addSubUrl?: string;
+			addSubField?: string;
+		};
+	};
+	url: null | string;
+	/**
+	 * Zeilen; null mit SetURL
+	 */
+	data:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+	/**
+	 * immer null
+	 */
+	components:
+		| null
+		| {
+				[k: string]: unknown;
+		  }[];
+}
+
 export interface XiriTabsData {
 	tabs:
 		| null
@@ -644,6 +866,34 @@ export interface XiriTabsData {
 	headerPosition?: string;
 	alignTabs?: string;
 	stretchTabs?: boolean;
+}
+
+export interface XiriTachotimeData {
+	header: string;
+	data:
+		| null
+		| {
+				date: string;
+				minDate: number;
+				maxDate: number;
+				/**
+				 * [start, end, activity, duration]
+				 */
+				data: null | (null | unknown[])[];
+				/**
+				 * [start, end, length, {driving, duration, start, end}]
+				 */
+				driveblocks: null | (null | unknown[])[];
+				/**
+				 * [start, end, unknown, {duration, start, end}]
+				 */
+				drivedays: null | (null | unknown[])[];
+				durationDriving: number;
+				durationWorking: number;
+				durationBreak: number;
+				durationAvailable: number;
+				durationTotal: number;
+		  }[];
 }
 
 export interface XiriTimelineData {
@@ -676,6 +926,26 @@ export interface XiriToolbarData {
 	};
 }
 
+export interface XiriTreeData {
+	title?: string;
+	compact?: boolean;
+	root?: {
+		name: string;
+		value?: number;
+		collapsed?: boolean;
+		/**
+		 * NodeData
+		 */
+		children?:
+			| null
+			| {
+					[k: string]: unknown;
+			  }[];
+	};
+	orient?: string;
+	layout?: string;
+}
+
 /** Bekannte data-Keys je Komponententyp; Basis der Dev-Warnung bei unbekannten Feldern. */
 export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
 	barchart: [ 'title', 'compact', 'color', 'xLabelRotate', 'yMin', 'yMax', 'showValues', 'labelPosition', 'horizontal', 'bars', 'points' ],
@@ -690,6 +960,7 @@ export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
 	divider: [ 'text', 'icon', 'spacing' ],
 	'empty-state': [ 'icon', 'iconColor', 'title', 'description', 'button' ],
 	expansion: [ 'panels', 'multi', 'displayMode', 'togglePosition', 'hideToggle', 'lazy', 'unload' ],
+	form: [ 'header', 'url', 'fields', 'buttons' ],
 	gantt: [ 'title', 'compact', 'rows', 'tasks', 'rangeStart', 'rangeEnd' ],
 	gaugechart: [ 'title', 'compact', 'color', 'value', 'min', 'max', 'label' ],
 	header: [ 'text', 'color', 'size' ],
@@ -707,6 +978,7 @@ export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
 	'page-header': [ 'title', 'subtitle', 'icon', 'iconColor', 'buttons' ],
 	piechart: [ 'title', 'compact', 'donut', 'nightingale', 'nightingaleType', 'slices' ],
 	progress: [ 'label', 'current', 'total', 'value', 'color', 'indeterminate' ],
+	query: [ 'fields', 'dyn', 'url', 'buttonline', 'saveState', 'saveStateId', 'extra', 'collapsed', 'showActiveFilters', 'showResultCount' ],
 	radarchart: [ 'title', 'compact', 'area', 'indicators', 'series' ],
 	sankey: [ 'title', 'compact', 'nodes', 'links', 'orient' ],
 	scatterchart: [ 'title', 'compact', 'xLabel', 'yLabel', 'series' ],
@@ -715,9 +987,13 @@ export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
 	stat: [ 'value', 'label', 'compact', 'icon', 'iconColor', 'trend', 'prefix', 'suffix', 'color', 'reference', 'link' ],
 	'stat-grid': [ 'stats', 'columns', 'title' ],
 	status: [ 'label', 'tone', 'variant', 'icon', 'hint', 'ariaLabel' ],
+	stepper: [ 'url', 'steps' ],
+	table: [ 'hasFilter', 'fields', 'options', 'url', 'data', 'components' ],
 	tabs: [ 'tabs', 'selectedIndex', 'dynamicHeight', 'animationDuration', 'lazy', 'unload', 'headerPosition', 'alignTabs', 'stretchTabs' ],
+	tachotime: [ 'header', 'data' ],
 	timeline: [ 'items', 'orientation' ],
 	toolbar: [ 'title', 'icon', 'search', 'buttons' ],
+	tree: [ 'title', 'compact', 'root', 'orient', 'layout' ],
 };
 
 /** data-Keys einer Komponente mit SetURL (Daten werden nachgeladen). */

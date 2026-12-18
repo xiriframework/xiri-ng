@@ -1,0 +1,274 @@
+{
+	"data": {
+		"components": null,
+		"data": [
+			{
+				"_addSub": true,
+				"aktionen": {
+					"0": "/Knoten/1",
+					"1": [
+						"/Knoten/1/Edit"
+					]
+				},
+				"datum": {
+					"d": "18.12.2026",
+					"v": "2026-12-18"
+				},
+				"id": 1,
+				"menge": [
+					"3",
+					3
+				],
+				"name": "Wurzel",
+				"notiz": "",
+				"parentId": 0,
+				"status": "online"
+			},
+			{
+				"_addSub": false,
+				"aktionen": {
+					"0": "/Knoten/1",
+					"1": [
+						"/Knoten/1/Edit"
+					]
+				},
+				"datum": {
+					"d": "19.12.2026",
+					"v": "2026-12-19"
+				},
+				"id": 2,
+				"menge": [
+					"4",
+					4
+				],
+				"name": "Kind",
+				"notiz": "",
+				"parentId": 1,
+				"status": ""
+			}
+		],
+		"fields": [
+			{
+				"align": "right",
+				"display": "xcol-1",
+				"format": "id",
+				"header": "Stamm",
+				"headerSpan": 2,
+				"hint": "Schlüssel",
+				"id": "id",
+				"minWidth": "40px",
+				"name": "ID",
+				"sticky": true,
+				"width": "60px"
+			},
+			{
+				"align": "right",
+				"format": "id",
+				"id": "parentId",
+				"name": "Eltern"
+			},
+			{
+				"align": "left",
+				"editable": true,
+				"editableOptions": [
+					{
+						"color": "primary",
+						"label": "A",
+						"value": "a"
+					},
+					{
+						"label": "B",
+						"value": "b"
+					}
+				],
+				"editableOptionsSearch": true,
+				"editableOptionsUrl": "/api/Optionen",
+				"editableSearchUrl": "/api/Suche",
+				"format": "text",
+				"id": "name",
+				"name": "Name",
+				"search": false,
+				"sort": false,
+				"textPrefix": "»",
+				"textSuffix": "«"
+			},
+			{
+				"align": "left",
+				"cellObject": "string",
+				"format": "text",
+				"id": "datum",
+				"inputType": "date",
+				"name": "Datum"
+			},
+			{
+				"align": "right",
+				"footer": "sum",
+				"format": "number",
+				"id": "menge",
+				"name": "Menge"
+			},
+			{
+				"align": "left",
+				"format": "input",
+				"id": "notiz",
+				"inputLang": "de",
+				"inputPaste": true,
+				"inputRequired": true,
+				"inputType": "text",
+				"name": "Notiz",
+				"search": false,
+				"sort": false
+			},
+			{
+				"align": "center",
+				"format": "icon",
+				"icons": {
+					"online": {
+						"blink": true,
+						"color": "success",
+						"hint": "Online",
+						"icon": "check_circle"
+					}
+				},
+				"id": "status",
+				"name": "Status",
+				"search": false
+			},
+			{
+				"align": "center",
+				"buttons": [
+					{
+						"action": "download",
+						"color": "primary",
+						"hint": "PDF",
+						"icon": "picture_as_pdf",
+						"target": "_blank"
+					},
+					{
+						"action": "menu",
+						"color": "primary",
+						"hint": "Mehr",
+						"icon": "more_vert",
+						"menuItems": [
+							{
+								"action": "link",
+								"color": "primary",
+								"icon": "edit",
+								"text": "Bearbeiten"
+							}
+						]
+					}
+				],
+				"format": "buttons",
+				"id": "aktionen",
+				"name": "Aktionen",
+				"search": false,
+				"sort": false
+			}
+		],
+		"hasFilter": true,
+		"options": {
+			"borders": true,
+			"bordersHeader": true,
+			"bulkActions": [
+				{
+					"action": "api",
+					"color": "primary",
+					"default": false,
+					"disabled": false,
+					"hint": "Archivieren",
+					"icon": "archive",
+					"target": "_self",
+					"type": "icon",
+					"url": "/api/Knoten/Archiv"
+				}
+			],
+			"buttons": {
+				"buttons": [
+					{
+						"action": "link",
+						"color": "primary",
+						"default": false,
+						"disabled": false,
+						"hint": "Neu",
+						"icon": "add",
+						"target": "_self",
+						"type": "icon",
+						"url": "/Knoten/Neu"
+					}
+				]
+			},
+			"class": "knoten",
+			"csv": true,
+			"dense": true,
+			"density": "compact",
+			"editUrl": "/api/Knoten/Edit",
+			"emptyState": {
+				"icon": "inbox",
+				"iconColor": "primary",
+				"title": "Leer"
+			},
+			"flat": true,
+			"footer": true,
+			"itemsPerPage": 25,
+			"minWidth": "800px",
+			"pageSizes": [
+				25,
+				50
+			],
+			"pagination": true,
+			"query": true,
+			"reload": true,
+			"reorderUrl": "/api/Knoten/Reihenfolge",
+			"saveInput": "suche",
+			"saveInputUrl": "/api/Suche/Speichern",
+			"saveState": true,
+			"saveStateId": "knoten",
+			"scrollHeight": "400px",
+			"search": true,
+			"select": true,
+			"selectAllResults": true,
+			"selectButtons": [
+				{
+					"action": "dialog",
+					"color": "primary",
+					"default": false,
+					"disabled": false,
+					"hint": "BEARBEITEN",
+					"icon": "edit",
+					"target": "_self",
+					"type": "icon",
+					"url": "/api/Knoten/Multi"
+				},
+				{
+					"action": "dialog",
+					"color": "warn",
+					"default": false,
+					"disabled": false,
+					"hint": "LOESCHEN",
+					"icon": "delete",
+					"target": "_self",
+					"type": "icon",
+					"url": "/api/Knoten/MultiDelete"
+				}
+			],
+			"serverSide": true,
+			"stickyBulkBar": true,
+			"textNoData": "Keine Knoten",
+			"title": "Knoten",
+			"tree": {
+				"addSubField": "_addSub",
+				"addSubUrl": "/Knoten/Neu?parent={id}",
+				"collapseAllByDefault": true,
+				"idField": "id",
+				"parentIdField": "parentId",
+				"persistStateKey": "knoten",
+				"showCounts": false,
+				"treeColumn": "name"
+			}
+		},
+		"url": null
+	},
+	"display": "xcol-12",
+	"type": "table"
+}

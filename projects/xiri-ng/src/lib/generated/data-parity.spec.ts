@@ -5,7 +5,7 @@ import {
 	XiriMarkdownData, XiriMultiprogressData, XiriMultiStatData, XiriPageHeaderData, XiriProgressData, XiriSectionData, XiriStatData,
 	XiriStatGridData, XiriStatusData, XiriTabsData, XiriTimelineData, XiriToolbarData, XiriBarchartData, XiriLinechartData,
 	XiriPiechartData, XiriGaugechartData, XiriBulletchartData, XiriHeatmapData, XiriCalendarData, XiriSankeyData, XiriGanttData,
-	XiriRadarchartData, XiriScatterchartData,
+	XiriRadarchartData, XiriScatterchartData, XiriTreeData, XiriFormData, XiriQueryData, XiriStepperData, XiriTableData,
 } from './xiri-data';
 import { XiriStatSettings } from '../stat/stat.component';
 import { XiriStatusSettings } from '../status/status.component';
@@ -43,6 +43,11 @@ import { XiriSankeySettings } from '../sankey/sankey.component';
 import { XiriGanttSettings } from '../gantt/gantt.component';
 import { XiriRadarChartSettings } from '../radarchart/radarchart.component';
 import { XiriScatterChartSettings } from '../scatterchart/scatterchart.component';
+import { XiriTreeSettings } from '../tree/tree.component';
+import { XiriFormSettings } from '../form/form.component';
+import { XiriQuerySettings } from '../query/query.component';
+import { XiriStepperSettings } from '../stepper/stepper.component';
+import { XiriTableOptions, XiriTableSettings } from '../table/table.component';
 
 // Key-Abgleich zwischen dem Datenstruct aus xiri-go (generiert) und den handgeschriebenen Settings.
 // Weichen die Keys ab, meldet `npm run typecheck` hier, welche Keys nur in Go bzw. nur in xiri-ng stehen.
@@ -95,7 +100,22 @@ const parity: Record<string, true> = {
 	gantt: true satisfies SameKeys<XiriGanttData, XiriGanttSettings>,
 	radarchart: true satisfies SameKeys<XiriRadarchartData, XiriRadarChartSettings>,
 	scatterchart: true satisfies SameKeys<XiriScatterchartData, XiriScatterChartSettings>,
+	tree: true satisfies SameKeys<XiriTreeData, XiriTreeSettings>,
+	// Fund: xiri-ng liest load (form.component.ts:64, Felder per POST nachladen), xiri-go kann es nicht setzen
+	form: true satisfies SameKeys<XiriFormData, Omit<XiriFormSettings, 'load'>>,
+	query: true satisfies SameKeys<XiriQueryData, XiriQuerySettings>,
+	stepper: true satisfies SameKeys<XiriStepperData, XiriStepperSettings>,
+	// Fund: Go sendet 'components' (immer null), xiri-ng ignoriert ihn (liest components nur aus der Lade-Antwort)
+	// nur xiri-ng: tree für direkte Angular-Konsumenten; Go sendet den Baum-Modus als options.tree
+	table: true satisfies SameKeys<Omit<XiriTableData, 'components'>, Omit<XiriTableSettings, 'tree'>>,
+	tachotime: true, // kein Settings-Interface: Host-Apps rendern tachotime per Template
 };
+
+// table.options ist ein eigenes Objekt mit vielen bedingten Keys; deshalb auch hier der Key-Abgleich.
+// Fund: Go sendet 'csv' und 'query', xiri-ng ignoriert beide (den CSV-Button baut Go selbst in buttons ein)
+// Fund: xiri-ng liest sort (Default true) und clientExport, xiri-go kann beide nicht setzen
+const tableOptions: true = true satisfies SameKeys<Omit<NonNullable<XiriTableData['options']>, 'csv' | 'query'>,
+	Omit<XiriTableOptions, 'sort' | 'clientExport'>>;
 
 describe( 'Datenstructs aus xiri-go', () => {
 	it( 'jeder generierte Typ hat einen Key-Abgleich', () => {

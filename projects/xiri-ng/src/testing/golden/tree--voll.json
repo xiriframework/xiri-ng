@@ -1,0 +1,26 @@
+{
+	"data": {
+		"compact": true,
+		"layout": "radial",
+		"orient": "TB",
+		"root": {
+			"children": [
+				{
+					"children": [
+						{
+							"name": "Halle"
+						}
+					],
+					"collapsed": true,
+					"name": "Werk"
+				}
+			],
+			"name": "Firma",
+			"value": 3
+		},
+		"title": "Organisation"
+	},
+	"display": "xcol-6",
+	"id": "org",
+	"type": "tree"
+}

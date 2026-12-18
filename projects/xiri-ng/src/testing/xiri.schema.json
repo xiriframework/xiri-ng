@@ -680,6 +680,47 @@
 			],
 			"additionalProperties": false
 		},
+		"form": {
+			"type": "object",
+			"properties": {
+				"header": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"url": {
+					"type": "string"
+				},
+				"fields": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				},
+				"buttons": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				}
+			},
+			"required": [
+				"header",
+				"url",
+				"fields",
+				"buttons"
+			],
+			"additionalProperties": false
+		},
 		"gantt": {
 			"type": "object",
 			"properties": {
@@ -1495,6 +1536,80 @@
 			],
 			"additionalProperties": false
 		},
+		"query": {
+			"type": "object",
+			"properties": {
+				"fields": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				},
+				"dyn": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				},
+				"url": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"buttonline": {
+					"type": [
+						"null",
+						"object"
+					],
+					"description": "buttonline-Komponente",
+					"additionalProperties": true
+				},
+				"saveState": {
+					"type": "boolean"
+				},
+				"saveStateId": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"extra": {
+					"type": [
+						"null",
+						"object"
+					],
+					"additionalProperties": true
+				},
+				"collapsed": {
+					"type": "boolean"
+				},
+				"showActiveFilters": {
+					"type": "boolean"
+				},
+				"showResultCount": {
+					"type": "boolean"
+				}
+			},
+			"required": [
+				"fields",
+				"dyn",
+				"url",
+				"buttonline",
+				"saveState",
+				"saveStateId",
+				"extra"
+			],
+			"additionalProperties": false
+		},
 		"radarchart": {
 			"type": "object",
 			"properties": {
@@ -1934,6 +2049,530 @@
 			],
 			"additionalProperties": false
 		},
+		"stepper": {
+			"type": "object",
+			"properties": {
+				"url": {
+					"type": "string"
+				},
+				"steps": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"title": {
+								"type": "string"
+							},
+							"extra": {
+								"type": "object",
+								"properties": {
+									"step": {
+										"type": "integer"
+									}
+								},
+								"required": [
+									"step"
+								],
+								"additionalProperties": false
+							},
+							"fields": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							},
+							"buttons": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							}
+						},
+						"required": [
+							"title",
+							"extra",
+							"fields",
+							"buttons"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"url",
+				"steps"
+			],
+			"additionalProperties": false
+		},
+		"table": {
+			"type": "object",
+			"properties": {
+				"hasFilter": {
+					"type": "boolean"
+				},
+				"fields": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"format": {
+								"type": "string"
+							},
+							"width": {
+								"type": "string"
+							},
+							"minWidth": {
+								"type": "string"
+							},
+							"hint": {
+								"type": "string"
+							},
+							"display": {
+								"type": "string"
+							},
+							"align": {
+								"type": "string"
+							},
+							"header": {
+								"type": "string"
+							},
+							"headerSpan": {
+								"type": "integer"
+							},
+							"search": {
+								"type": "boolean"
+							},
+							"sort": {
+								"type": "boolean"
+							},
+							"sticky": {
+								"type": "boolean"
+							},
+							"footer": {
+								"type": "string"
+							},
+							"editable": {
+								"type": "boolean"
+							},
+							"editableOptions": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": "object",
+									"properties": {
+										"value": {
+											"type": "string"
+										},
+										"label": {
+											"type": "string"
+										},
+										"color": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"value",
+										"label"
+									],
+									"additionalProperties": false
+								}
+							},
+							"editableOptionsUrl": {
+								"type": "string"
+							},
+							"editableOptionsSearch": {
+								"type": "boolean"
+							},
+							"editableSearchUrl": {
+								"type": "string"
+							},
+							"cellObject": {
+								"type": "string"
+							},
+							"inputType": {
+								"type": [
+									"null",
+									"string"
+								],
+								"description": "bei format input auch null"
+							},
+							"inputRequired": {
+								"type": [
+									"null",
+									"boolean"
+								]
+							},
+							"inputLang": {
+								"type": [
+									"null",
+									"string"
+								]
+							},
+							"inputPaste": {
+								"type": [
+									"null",
+									"boolean"
+								]
+							},
+							"textPrefix": {
+								"type": "string"
+							},
+							"textSuffix": {
+								"type": "string"
+							},
+							"buttons": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": [
+										"null",
+										"object"
+									],
+									"properties": {
+										"icon": {
+											"type": "string"
+										},
+										"color": {
+											"type": "string"
+										},
+										"hint": {
+											"type": "string"
+										},
+										"action": {
+											"type": "string"
+										},
+										"target": {
+											"type": "string"
+										},
+										"menuItems": {
+											"type": [
+												"null",
+												"array"
+											],
+											"items": {
+												"type": "object",
+												"properties": {
+													"action": {
+														"type": "string"
+													},
+													"icon": {
+														"type": "string"
+													},
+													"color": {
+														"type": "string"
+													},
+													"text": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"action",
+													"icon",
+													"color",
+													"text"
+												],
+												"additionalProperties": false
+											}
+										}
+									},
+									"required": [
+										"icon",
+										"color",
+										"hint",
+										"action"
+									],
+									"additionalProperties": false
+								},
+								"description": "Index = Button-Key, Lücken sind null"
+							},
+							"icons": {
+								"type": "object",
+								"description": "Wert → {icon, color, hint, …Optionen}",
+								"additionalProperties": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							}
+						},
+						"required": [
+							"id",
+							"name",
+							"format"
+						],
+						"additionalProperties": false
+					}
+				},
+				"options": {
+					"type": "object",
+					"properties": {
+						"class": {
+							"type": "string"
+						},
+						"title": {
+							"type": "string"
+						},
+						"textNoData": {
+							"type": "string"
+						},
+						"emptyState": {
+							"type": [
+								"null",
+								"object"
+							],
+							"properties": {
+								"icon": {
+									"type": "string"
+								},
+								"iconColor": {
+									"type": "string"
+								},
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"button": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							},
+							"required": [
+								"icon",
+								"iconColor",
+								"title"
+							],
+							"additionalProperties": false
+						},
+						"itemsPerPage": {
+							"type": "integer"
+						},
+						"pageSizes": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "integer"
+							}
+						},
+						"buttons": {
+							"type": [
+								"null",
+								"object"
+							],
+							"properties": {
+								"buttons": {
+									"type": [
+										"null",
+										"array"
+									],
+									"items": {
+										"type": "object",
+										"additionalProperties": true
+									}
+								}
+							},
+							"description": "ButtonsTop samt CSV-/Excel-Button",
+							"required": [
+								"buttons"
+							],
+							"additionalProperties": false
+						},
+						"reload": {
+							"type": "boolean"
+						},
+						"dense": {
+							"type": "boolean"
+						},
+						"density": {
+							"type": "string"
+						},
+						"pagination": {
+							"type": "boolean"
+						},
+						"search": {
+							"type": "boolean"
+						},
+						"minWidth": {
+							"type": "string"
+						},
+						"query": {
+							"type": "boolean"
+						},
+						"csv": {
+							"type": "boolean"
+						},
+						"saveState": {
+							"type": "boolean"
+						},
+						"saveStateId": {
+							"type": "string"
+						},
+						"saveInput": {
+							"type": "string"
+						},
+						"saveInputUrl": {
+							"type": "string"
+						},
+						"borders": {
+							"type": "boolean"
+						},
+						"bordersHeader": {
+							"type": "boolean"
+						},
+						"flat": {
+							"type": "boolean"
+						},
+						"select": {
+							"type": "boolean"
+						},
+						"selectButtons": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"additionalProperties": true
+							}
+						},
+						"bulkActions": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"additionalProperties": true
+							}
+						},
+						"selectAllResults": {
+							"type": "boolean"
+						},
+						"stickyBulkBar": {
+							"type": "boolean"
+						},
+						"footer": {
+							"type": "boolean"
+						},
+						"serverSide": {
+							"type": "boolean"
+						},
+						"scrollHeight": {
+							"type": "string"
+						},
+						"editUrl": {
+							"type": "string"
+						},
+						"reorderUrl": {
+							"type": "string"
+						},
+						"tree": {
+							"type": [
+								"null",
+								"object"
+							],
+							"properties": {
+								"idField": {
+									"type": "string"
+								},
+								"parentIdField": {
+									"type": "string"
+								},
+								"collapseAllByDefault": {
+									"type": "boolean"
+								},
+								"showCounts": {
+									"type": "boolean"
+								},
+								"treeColumn": {
+									"type": "string"
+								},
+								"persistStateKey": {
+									"type": "string"
+								},
+								"addSubUrl": {
+									"type": "string"
+								},
+								"addSubField": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"idField",
+								"parentIdField",
+								"collapseAllByDefault",
+								"showCounts"
+							],
+							"additionalProperties": false
+						}
+					},
+					"additionalProperties": false
+				},
+				"url": {
+					"type": [
+						"null",
+						"string"
+					]
+				},
+				"data": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					},
+					"description": "Zeilen; null mit SetURL"
+				},
+				"components": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					},
+					"description": "immer null"
+				}
+			},
+			"required": [
+				"hasFilter",
+				"fields",
+				"options",
+				"url",
+				"data",
+				"components"
+			],
+			"additionalProperties": false
+		},
 		"tabs": {
 			"type": "object",
 			"properties": {
@@ -2008,6 +2647,120 @@
 			},
 			"required": [
 				"tabs"
+			],
+			"additionalProperties": false
+		},
+		"tachotime": {
+			"type": "object",
+			"properties": {
+				"header": {
+					"type": "string"
+				},
+				"data": {
+					"type": [
+						"null",
+						"array"
+					],
+					"items": {
+						"type": "object",
+						"properties": {
+							"date": {
+								"type": "string"
+							},
+							"minDate": {
+								"type": "integer"
+							},
+							"maxDate": {
+								"type": "integer"
+							},
+							"data": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": [
+										"null",
+										"array"
+									],
+									"items": true
+								},
+								"description": "[start, end, activity, duration]"
+							},
+							"driveblocks": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": [
+										"null",
+										"array"
+									],
+									"items": true
+								},
+								"description": "[start, end, length, {driving, duration, start, end}]"
+							},
+							"drivedays": {
+								"type": [
+									"null",
+									"array"
+								],
+								"items": {
+									"type": [
+										"null",
+										"array"
+									],
+									"items": true
+								},
+								"description": "[start, end, unknown, {duration, start, end}]"
+							},
+							"durationDriving": {
+								"type": "integer",
+								"minimum": -2147483648,
+								"maximum": 2147483647
+							},
+							"durationWorking": {
+								"type": "integer",
+								"minimum": -2147483648,
+								"maximum": 2147483647
+							},
+							"durationBreak": {
+								"type": "integer",
+								"minimum": -2147483648,
+								"maximum": 2147483647
+							},
+							"durationAvailable": {
+								"type": "integer",
+								"minimum": -2147483648,
+								"maximum": 2147483647
+							},
+							"durationTotal": {
+								"type": "integer",
+								"minimum": -2147483648,
+								"maximum": 2147483647
+							}
+						},
+						"required": [
+							"date",
+							"minDate",
+							"maxDate",
+							"data",
+							"driveblocks",
+							"drivedays",
+							"durationDriving",
+							"durationWorking",
+							"durationBreak",
+							"durationAvailable",
+							"durationTotal"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"header",
+				"data"
 			],
 			"additionalProperties": false
 		},
@@ -2091,6 +2844,53 @@
 						"buttons"
 					],
 					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"tree": {
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string"
+				},
+				"compact": {
+					"type": "boolean"
+				},
+				"root": {
+					"type": "object",
+					"properties": {
+						"name": {
+							"type": "string"
+						},
+						"value": {
+							"type": "number"
+						},
+						"collapsed": {
+							"type": "boolean"
+						},
+						"children": {
+							"type": [
+								"null",
+								"array"
+							],
+							"items": {
+								"type": "object",
+								"additionalProperties": true
+							},
+							"description": "NodeData"
+						}
+					},
+					"required": [
+						"name"
+					],
+					"additionalProperties": false
+				},
+				"orient": {
+					"type": "string"
+				},
+				"layout": {
+					"type": "string"
 				}
 			},
 			"additionalProperties": false
@@ -2292,6 +3092,21 @@
 				},
 				"type": {
 					"const": "expansion"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/form"
+				},
+				"type": {
+					"const": "form"
 				}
 			},
 			"required": [
@@ -2731,6 +3546,21 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"$ref": "#/$defs/query"
+				},
+				"type": {
+					"const": "query"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/radarchart"
 				},
 				"type": {
@@ -2958,10 +3788,55 @@
 			"type": "object",
 			"properties": {
 				"data": {
+					"$ref": "#/$defs/stepper"
+				},
+				"type": {
+					"const": "stepper"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/table"
+				},
+				"type": {
+					"const": "table"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
 					"$ref": "#/$defs/tabs"
 				},
 				"type": {
 					"const": "tabs"
+				}
+			},
+			"required": [
+				"type",
+				"data"
+			]
+		},
+		{
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/$defs/tachotime"
+				},
+				"type": {
+					"const": "tachotime"
 				}
 			},
 			"required": [
@@ -3002,19 +3877,23 @@
 		{
 			"type": "object",
 			"properties": {
-				"type": {
-					"enum": [
-						"form",
-						"query",
-						"stepper",
-						"table",
-						"tachotime",
-						"tree"
+				"data": {
+					"anyOf": [
+						{
+							"$ref": "#/$defs/tree"
+						},
+						{
+							"$ref": "#/$defs/lazy"
+						}
 					]
+				},
+				"type": {
+					"const": "tree"
 				}
 			},
 			"required": [
-				"type"
+				"type",
+				"data"
 			]
 		}
 	]
