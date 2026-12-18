@@ -1,0 +1,10 @@
+{
+	"data": {
+		"description": "Lege ein Gerät an.",
+		"icon": "inbox",
+		"iconColor": "primary",
+		"title": "Keine Einträge"
+	},
+	"display": null,
+	"type": "empty-state"
+}

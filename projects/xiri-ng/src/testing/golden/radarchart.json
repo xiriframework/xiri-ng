@@ -1,0 +1,31 @@
+{
+	"data": {
+		"indicators": [
+			{
+				"max": 100,
+				"name": "Tempo"
+			},
+			{
+				"max": 100,
+				"name": "Kraft"
+			},
+			{
+				"max": 100,
+				"name": "Ausdauer"
+			}
+		],
+		"series": [
+			{
+				"color": "primary",
+				"name": "Team",
+				"values": [
+					60,
+					80,
+					70
+				]
+			}
+		]
+	},
+	"id": "profil",
+	"type": "radarchart"
+}

@@ -1,0 +1,10 @@
+{
+	"data": {
+		"label": "Auslastung",
+		"max": 100,
+		"min": 0,
+		"value": 42
+	},
+	"id": "auslastung",
+	"type": "gaugechart"
+}

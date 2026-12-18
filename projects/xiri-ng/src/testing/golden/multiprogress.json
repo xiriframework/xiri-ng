@@ -1,0 +1,22 @@
+{
+	"data": {
+		"data": [
+			{
+				"color": "warn",
+				"progress": 30,
+				"text": "Offen",
+				"value": "3"
+			},
+			{
+				"color": "success",
+				"progress": 70,
+				"text": "Erledigt",
+				"value": "7"
+			}
+		],
+		"header": "Status",
+		"show": 3
+	},
+	"display": null,
+	"type": "multiprogress"
+}

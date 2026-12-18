@@ -1,0 +1,16 @@
+{
+	"data": {
+		"items": [
+			{
+				"label": "Fahrzeuge",
+				"value": 40
+			},
+			{
+				"label": "Verfügbar",
+				"value": "98 %"
+			}
+		],
+		"title": "Flotte"
+	},
+	"type": "multi-stat"
+}

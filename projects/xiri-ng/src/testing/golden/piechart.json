@@ -1,0 +1,18 @@
+{
+	"data": {
+		"slices": [
+			{
+				"color": "primary",
+				"name": "A",
+				"value": 3
+			},
+			{
+				"color": "success",
+				"name": "B",
+				"value": 1
+			}
+		]
+	},
+	"id": "anteil",
+	"type": "piechart"
+}

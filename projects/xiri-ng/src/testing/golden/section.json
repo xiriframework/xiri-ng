@@ -1,0 +1,15 @@
+{
+	"data": {
+		"components": [
+			{
+				"data": {
+					"label": "Vier",
+					"value": 4
+				},
+				"type": "stat"
+			}
+		],
+		"title": "Abschnitt"
+	},
+	"type": "section"
+}

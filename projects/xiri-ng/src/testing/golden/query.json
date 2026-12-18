@@ -1,0 +1,43 @@
+{
+	"data": {
+		"buttonline": null,
+		"dyn": [],
+		"extra": null,
+		"fields": [
+			{
+				"class": "",
+				"disabled": false,
+				"form": true,
+				"hide": false,
+				"hint": null,
+				"id": "name",
+				"name": "Name",
+				"required": true,
+				"step": 0,
+				"subtype": "",
+				"type": "text",
+				"value": "Gerät 1"
+			},
+			{
+				"class": "",
+				"disabled": false,
+				"form": true,
+				"hide": false,
+				"hint": null,
+				"id": "anzahl",
+				"locale": "de-DE",
+				"name": "Anzahl",
+				"required": false,
+				"step": 0,
+				"subtype": "number",
+				"type": "number",
+				"value": 2
+			}
+		],
+		"saveState": false,
+		"saveStateId": null,
+		"url": "/api/Geraet/Liste"
+	},
+	"display": null,
+	"type": "query"
+}

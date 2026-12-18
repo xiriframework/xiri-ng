@@ -1,0 +1,20 @@
+{
+	"data": {
+		"panels": [
+			{
+				"data": [
+					{
+						"data": {
+							"label": "Drei",
+							"value": 3
+						},
+						"type": "stat"
+					}
+				],
+				"title": "Details"
+			}
+		]
+	},
+	"display": null,
+	"type": "expansion"
+}

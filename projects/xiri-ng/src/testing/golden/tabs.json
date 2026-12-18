@@ -1,0 +1,32 @@
+{
+	"data": {
+		"tabs": [
+			{
+				"data": [
+					{
+						"data": {
+							"label": "Eins",
+							"value": 1
+						},
+						"type": "stat"
+					}
+				],
+				"label": "Allgemein"
+			},
+			{
+				"data": [
+					{
+						"data": {
+							"label": "Zwei",
+							"value": 2
+						},
+						"type": "stat"
+					}
+				],
+				"label": "Details"
+			}
+		]
+	},
+	"display": null,
+	"type": "tabs"
+}

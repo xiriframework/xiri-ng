@@ -1,0 +1,25 @@
+{
+	"data": {
+		"sections": [
+			{
+				"data": [
+					{
+						"favoriteHint": null,
+						"favoriteUrl": null,
+						"hasFavorite": false,
+						"icon": "devices",
+						"iconColor": "success",
+						"iconSet": null,
+						"info": "online",
+						"isFavorite": false,
+						"name": "Gerät 1",
+						"url": "/Geraet/1"
+					}
+				],
+				"name": null
+			}
+		]
+	},
+	"display": null,
+	"type": "list"
+}

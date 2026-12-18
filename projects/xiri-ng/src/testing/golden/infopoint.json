@@ -1,0 +1,14 @@
+{
+	"data": {
+		"dense": null,
+		"icon": "tag",
+		"iconColor": "primary",
+		"iconSet": null,
+		"info": "Seriennummer",
+		"text": "SN-4711",
+		"url": null,
+		"urlParams": null
+	},
+	"display": null,
+	"type": "infopoint"
+}

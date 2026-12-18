@@ -1,0 +1,52 @@
+{
+	"data": {
+		"buttons": [
+			{
+				"action": "form",
+				"color": "primary",
+				"default": true,
+				"disabled": false,
+				"hint": "",
+				"target": "_self",
+				"text": "Speichern",
+				"type": "raised",
+				"url": "/api/Geraet/Save"
+			}
+		],
+		"fields": [
+			{
+				"class": "",
+				"disabled": false,
+				"form": true,
+				"hide": false,
+				"hint": null,
+				"id": "name",
+				"name": "Name",
+				"required": true,
+				"step": 0,
+				"subtype": "",
+				"type": "text",
+				"value": "Gerät 1"
+			},
+			{
+				"class": "",
+				"disabled": false,
+				"form": true,
+				"hide": false,
+				"hint": null,
+				"id": "anzahl",
+				"locale": "de-DE",
+				"name": "Anzahl",
+				"required": false,
+				"step": 0,
+				"subtype": "number",
+				"type": "number",
+				"value": 2
+			}
+		],
+		"header": null,
+		"url": "/api/Geraet/Save"
+	},
+	"display": null,
+	"type": "form"
+}
