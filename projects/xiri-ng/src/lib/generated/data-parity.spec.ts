@@ -26,8 +26,8 @@ import { XiriTimelineSettings } from '../timeline/timeline.component';
 import { XiriChatSettings } from '../chat/chat.types';
 import { XiriHeaderSettings } from '../header/header.component';
 import { XiriButtonlineSettings } from '../buttonline/buttonline.component';
-import { XiriTabsSettings } from '../tabs/tabs.component';
-import { XiriExpansionSettings } from '../expansion/expansion.component';
+import { XiriTabSettings, XiriTabsSettings } from '../tabs/tabs.component';
+import { XiriExpansionPanelSettings, XiriExpansionSettings } from '../expansion/expansion.component';
 import { XiriToolbarSettings } from '../toolbar/toolbar.component';
 import { XiriSectionSettings } from '../section/section.component';
 import { XiriPageHeaderSettings } from '../page-header/page-header.component';
@@ -111,13 +111,21 @@ const parity: Record<string, true> = {
 	tachotime: true, // kein Settings-Interface: Host-Apps rendern tachotime per Template
 };
 
-// table.options ist ein eigenes Objekt mit vielen bedingten Keys; deshalb auch hier der Key-Abgleich.
-// Fund: Go sendet 'csv' und 'query', xiri-ng ignoriert beide (den CSV-Button baut Go selbst in buttons ein)
-// Fund: xiri-ng liest sort (Default true) und clientExport, xiri-go kann beide nicht setzen
-const tableOptions: true = true satisfies SameKeys<Omit<NonNullable<XiriTableData['options']>, 'csv' | 'query'>,
-	Omit<XiriTableOptions, 'sort' | 'clientExport'>>;
+// Verschachtelte Objekte: SameKeys auf dem Typ prüft nur die oberste Ebene, deshalb hier eigene Abgleiche.
+const nestedParity: Record<string, true> = {
+	// Fund: Go sendet 'csv' und 'query', xiri-ng ignoriert beide (den CSV-Button baut Go selbst in buttons ein)
+	// Fund: xiri-ng liest sort (Default true) und clientExport, xiri-go kann beide nicht setzen
+	'table.options': true satisfies SameKeys<Omit<NonNullable<XiriTableData['options']>, 'csv' | 'query'>,
+		Omit<XiriTableOptions, 'sort' | 'clientExport'>>,
+	'tabs.tabs[]': true satisfies SameKeys<NonNullable<XiriTabsData['tabs']>[number], XiriTabSettings>,
+	'expansion.panels[]': true satisfies SameKeys<NonNullable<XiriExpansionData['panels']>[number], XiriExpansionPanelSettings>,
+};
 
 describe( 'Datenstructs aus xiri-go', () => {
+	it( 'verschachtelte Abgleiche sind eingetragen', () => {
+		expect( Object.keys( nestedParity ) ).toEqual( [ 'table.options', 'tabs.tabs[]', 'expansion.panels[]' ] );
+	} );
+
 	it( 'jeder generierte Typ hat einen Key-Abgleich', () => {
 		expect( Object.keys( parity ).sort() ).toEqual( Object.keys( XIRI_DATA_KEYS ).sort() );
 	} );
