@@ -1,0 +1,17 @@
+{
+	"data": {
+		"columns": 2,
+		"items": [
+			{
+				"color": "primary",
+				"icon": "menu_book",
+				"label": "Handbuch",
+				"type": "link",
+				"value": "/Doku/Handbuch"
+			}
+		],
+		"layout": "stacked"
+	},
+	"display": "xcol-6",
+	"type": "description-list"
+}

@@ -1,0 +1,20 @@
+{
+	"data": {
+		"buttons": [
+			{
+				"action": "close",
+				"color": "primary",
+				"default": false,
+				"disabled": false,
+				"hint": "",
+				"target": "_self",
+				"text": "Schließen",
+				"type": "stroked",
+				"url": ""
+			}
+		],
+		"class": "left"
+	},
+	"display": "xcol-6",
+	"type": "buttonline"
+}

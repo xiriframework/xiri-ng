@@ -1,0 +1,11 @@
+{
+	"data": {
+		"color": "success",
+		"compact": true,
+		"title": "Ziel",
+		"value": 70
+	},
+	"display": "xcol-6",
+	"id": "ziel",
+	"type": "bulletchart"
+}

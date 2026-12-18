@@ -1,0 +1,30 @@
+{
+	"data": {
+		"color": "secondary",
+		"compact": true,
+		"lines": [
+			{
+				"area": true,
+				"color": "primary",
+				"dashed": true,
+				"name": "Ist",
+				"values": [
+					1,
+					2
+				]
+			}
+		],
+		"smooth": true,
+		"title": "Verlauf",
+		"xLabelRotate": 45,
+		"xLabels": [
+			"Jan",
+			"Feb"
+		],
+		"yMax": 5,
+		"yMin": 0
+	},
+	"display": "xcol-6",
+	"id": "verlauf",
+	"type": "linechart"
+}

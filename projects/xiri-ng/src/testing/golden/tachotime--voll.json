@@ -1,0 +1,52 @@
+{
+	"data": {
+		"data": [
+			{
+				"data": [
+					[
+						1765692000,
+						1765699200,
+						3,
+						"02:00"
+					]
+				],
+				"date": "2026-12-14",
+				"driveblocks": [
+					[
+						1765692000,
+						1765699200,
+						7200,
+						{
+							"driving": 7200,
+							"duration": "02:00",
+							"end": "08:00",
+							"start": "06:00"
+						}
+					]
+				],
+				"drivedays": [
+					[
+						1765692000,
+						1765699200,
+						0,
+						{
+							"duration": "02:00",
+							"end": "08:00",
+							"start": "06:00"
+						}
+					]
+				],
+				"durationAvailable": 0,
+				"durationBreak": 2700,
+				"durationDriving": 7200,
+				"durationTotal": 11700,
+				"durationWorking": 1800,
+				"maxDate": 1765756800,
+				"minDate": 1765670400
+			}
+		],
+		"header": "Woche"
+	},
+	"display": "xcol-6",
+	"type": "tachotime"
+}

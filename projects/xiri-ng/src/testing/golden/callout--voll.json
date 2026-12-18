@@ -1,0 +1,24 @@
+{
+	"data": {
+		"actions": [
+			{
+				"action": "link",
+				"color": "primary",
+				"default": false,
+				"disabled": false,
+				"hint": "",
+				"target": "_self",
+				"text": "Erneuern",
+				"type": "stroked",
+				"url": "/Zertifikat"
+			}
+		],
+		"compact": true,
+		"dismissible": true,
+		"icon": "warning",
+		"text": "Zertifikat läuft ab.",
+		"title": "Achtung",
+		"tone": "warning"
+	},
+	"type": "callout"
+}

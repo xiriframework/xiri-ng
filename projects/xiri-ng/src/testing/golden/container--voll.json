@@ -1,0 +1,20 @@
+{
+	"data": {
+		"components": [
+			{
+				"data": {
+					"label": "Fünf",
+					"value": 5
+				},
+				"type": "stat"
+			},
+			{
+				"data": null,
+				"display": null,
+				"type": "spacer"
+			}
+		]
+	},
+	"display": "xcol-6",
+	"type": "container"
+}

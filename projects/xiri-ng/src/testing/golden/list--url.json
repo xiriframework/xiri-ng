@@ -1,0 +1,8 @@
+{
+	"data": {
+		"reload": true,
+		"url": "/api/Liste"
+	},
+	"display": null,
+	"type": "list"
+}

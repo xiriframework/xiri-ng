@@ -1,0 +1,37 @@
+{
+	"data": {
+		"buttons": {
+			"buttons": [
+				{
+					"action": "link",
+					"color": "primary",
+					"default": false,
+					"disabled": false,
+					"hint": "",
+					"target": "_self",
+					"text": "Mehr",
+					"type": "stroked",
+					"url": "/Mehr"
+				}
+			],
+			"class": "right"
+		},
+		"collapsed": false,
+		"collapsible": true,
+		"components": [
+			{
+				"data": {
+					"label": "Vier",
+					"value": 4
+				},
+				"type": "stat"
+			}
+		],
+		"icon": "folder",
+		"iconColor": "primary",
+		"subtitle": "Unterzeile",
+		"title": "Abschnitt"
+	},
+	"display": "xcol-6",
+	"type": "section"
+}

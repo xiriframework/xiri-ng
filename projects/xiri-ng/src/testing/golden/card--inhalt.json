@@ -1,0 +1,14 @@
+{
+	"data": {
+		"buttonsBottom": null,
+		"buttonsTop": null,
+		"content": "Freier Inhalt",
+		"header": "Notiz",
+		"headerIcon": null,
+		"headerIconColor": null,
+		"headerSub": null,
+		"type": "text"
+	},
+	"display": null,
+	"type": "card"
+}

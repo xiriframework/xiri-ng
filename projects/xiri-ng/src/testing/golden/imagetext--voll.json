@@ -1,0 +1,13 @@
+{
+	"data": {
+		"compact": true,
+		"header": "Bericht",
+		"headerIcon": "image",
+		"headerIconColor": "primary",
+		"headerSub": "Mai",
+		"info": "Vorschau des Berichts",
+		"url": "/assets/sample-preview.svg"
+	},
+	"display": "xcol-6",
+	"type": "imagetext"
+}

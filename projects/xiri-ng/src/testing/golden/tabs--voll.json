@@ -1,0 +1,37 @@
+{
+	"data": {
+		"alignTabs": "center",
+		"animationDuration": "200ms",
+		"dynamicHeight": true,
+		"headerPosition": "below",
+		"lazy": true,
+		"selectedIndex": 1,
+		"stretchTabs": true,
+		"tabs": [
+			{
+				"data": [
+					{
+						"data": {
+							"label": "Eins",
+							"value": 1
+						},
+						"type": "stat"
+					}
+				],
+				"disabled": false,
+				"icon": "info",
+				"label": "Allgemein",
+				"lazy": true,
+				"noPadding": true,
+				"unload": true
+			},
+			{
+				"data": [],
+				"label": "Leer"
+			}
+		],
+		"unload": true
+	},
+	"display": "xcol-6",
+	"type": "tabs"
+}

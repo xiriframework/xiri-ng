@@ -1,0 +1,75 @@
+{
+	"data": {
+		"buttonline": {
+			"data": {
+				"buttons": [
+					{
+						"action": "link",
+						"color": "primary",
+						"default": false,
+						"disabled": false,
+						"hint": "",
+						"target": "_self",
+						"text": "Neu",
+						"type": "stroked",
+						"url": "/Geraet/Neu"
+					}
+				],
+				"class": "right"
+			},
+			"display": null,
+			"type": "buttonline"
+		},
+		"collapsed": true,
+		"dyn": [
+			{
+				"data": {
+					"label": "Sechs",
+					"value": 6
+				},
+				"type": "stat"
+			}
+		],
+		"extra": {
+			"mandant": 1
+		},
+		"fields": [
+			{
+				"class": "",
+				"disabled": false,
+				"form": true,
+				"hide": false,
+				"hint": null,
+				"id": "name",
+				"name": "Name",
+				"required": true,
+				"step": 0,
+				"subtype": "",
+				"type": "text",
+				"value": "Gerät 1"
+			},
+			{
+				"class": "",
+				"disabled": false,
+				"form": true,
+				"hide": false,
+				"hint": null,
+				"id": "anzahl",
+				"locale": "de-DE",
+				"name": "Anzahl",
+				"required": false,
+				"step": 0,
+				"subtype": "number",
+				"type": "number",
+				"value": 2
+			}
+		],
+		"saveState": true,
+		"saveStateId": "geraete",
+		"showActiveFilters": true,
+		"showResultCount": true,
+		"url": "/api/Geraet/Liste"
+	},
+	"display": "xcol-6",
+	"type": "query"
+}

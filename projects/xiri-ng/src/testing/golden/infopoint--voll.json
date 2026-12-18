@@ -1,0 +1,18 @@
+{
+	"data": {
+		"compact": true,
+		"dense": true,
+		"html": true,
+		"icon": "tag",
+		"iconColor": "primary",
+		"iconSet": "material",
+		"info": "Seriennummer",
+		"text": "SN-4711",
+		"url": "/Geraet/1",
+		"urlParams": {
+			"tab": "info"
+		}
+	},
+	"display": "xcol-6",
+	"type": "infopoint"
+}

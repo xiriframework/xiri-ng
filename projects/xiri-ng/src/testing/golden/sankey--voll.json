@@ -1,0 +1,25 @@
+{
+	"data": {
+		"compact": true,
+		"links": [
+			{
+				"source": "Quelle",
+				"target": "Ziel",
+				"value": 5
+			}
+		],
+		"nodes": [
+			{
+				"name": "Quelle"
+			},
+			{
+				"name": "Ziel"
+			}
+		],
+		"orient": "vertical",
+		"title": "Fluss"
+	},
+	"display": "xcol-6",
+	"id": "fluss",
+	"type": "sankey"
+}

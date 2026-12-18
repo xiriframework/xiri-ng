@@ -1,0 +1,26 @@
+{
+	"data": {
+		"bars": [
+			{
+				"label": "Mo",
+				"name": "Montag",
+				"segments": [
+					{
+						"color": "success",
+						"name": "Grün",
+						"value": 3
+					},
+					{
+						"color": "error",
+						"value": 1
+					}
+				],
+				"text": "4h",
+				"url": "/Last/Mo"
+			}
+		]
+	},
+	"id": "last",
+	"mode": "stacked",
+	"type": "barchart"
+}

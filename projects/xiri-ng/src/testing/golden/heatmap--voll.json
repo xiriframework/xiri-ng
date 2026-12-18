@@ -1,0 +1,30 @@
+{
+	"data": {
+		"cells": [
+			{
+				"value": 1,
+				"x": 0,
+				"y": 0
+			}
+		],
+		"colorRange": [
+			"#eee",
+			"#609"
+		],
+		"compact": true,
+		"max": 10,
+		"min": 0,
+		"showValues": true,
+		"title": "Last",
+		"xLabelRotate": 45,
+		"xLabels": [
+			"Mo"
+		],
+		"yLabels": [
+			"Früh"
+		]
+	},
+	"display": "xcol-6",
+	"id": "last",
+	"type": "heatmap"
+}

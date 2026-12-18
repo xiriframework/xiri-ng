@@ -1,0 +1,10 @@
+{
+	"data": {
+		"columns": 2,
+		"reload": true,
+		"stats": null,
+		"title": "Kennzahlen",
+		"url": "/api/Kennzahlen"
+	},
+	"type": "stat-grid"
+}

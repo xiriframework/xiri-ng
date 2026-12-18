@@ -1,0 +1,19 @@
+{
+	"data": {
+		"points": [
+			{
+				"name": "Start",
+				"time": 1767225600000,
+				"url": "/Motor/1",
+				"value": 2
+			},
+			{
+				"time": 1767229200000,
+				"value": 1
+			}
+		]
+	},
+	"id": "motor",
+	"mode": "heatmap",
+	"type": "barchart"
+}

@@ -1,0 +1,26 @@
+{
+	"data": {
+		"cellSize": 12,
+		"cells": [
+			{
+				"date": "2026-01-05",
+				"value": 3
+			}
+		],
+		"colorRange": [
+			"#eee",
+			"#060"
+		],
+		"compact": true,
+		"max": 10,
+		"min": 0,
+		"range": [
+			"2026-01-01",
+			"2026-03-31"
+		],
+		"title": "Tage"
+	},
+	"display": "xcol-6",
+	"id": "tage",
+	"type": "calendar"
+}

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterAll, afterEach } from 'vitest';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { Component, signal, viewChild } from '@angular/core';
 import { XiriDynComponentComponent } from './dyncomponent.component';
@@ -236,6 +236,34 @@ describe( 'XiriDynComponentComponent', () => {
 			expect( component.resolveClass( { type: 'stat' }, 'xcol xcol-md-6 xcol-xl-4' ) ).toBe( 'xcol xcol-md-6 xcol-xl-4' );
 		} );
 	} );
+	describe( 'Dev-Warnung bei unbekannten data-Feldern', () => {
+		let warn: ReturnType<typeof vi.spyOn>;
+		beforeEach( () => warn = vi.spyOn( console, 'warn' ).mockImplementation( () => undefined ) );
+		afterEach( () => warn.mockRestore() );
+
+		const render = ( data: XiriDynData[] ) => {
+			host.data.set( data );
+			fixture.detectChanges();
+		};
+
+		it( 'warnt einmal je Typ und Feld', () => {
+			render( [ { type: 'stat', data: { value: 1, label: 'x', fooUnbekannt: 1 } } ] );
+			render( [ { type: 'stat', data: { value: 2, label: 'y', fooUnbekannt: 2 } } ] );
+
+			expect( warn ).toHaveBeenCalledTimes( 1 );
+			expect( warn ).toHaveBeenCalledWith( 'xiri: stat.data.fooUnbekannt ist unbekannt (xiri-go und xiri-ng passen nicht zusammen?)' );
+		} );
+
+		it( 'still bei bekannten Feldern, bei {url, reload} und bei Typen ohne Schema (eigene Typen der Host-App)', () => {
+			render( [
+				{ type: 'stat', data: { value: 1, label: 'x', icon: 'speed' } },
+				{ type: 'stat', data: { url: '/api/Stat', reload: true } },
+				{ type: 'eigener-typ', data: { irgendwas: 1 } },
+			] );
+
+			expect( warn ).not.toHaveBeenCalled();
+		} );
+	} );
 } );
 
 // Integrationspunkt Expansion/Tabs → Dyncomponent: xiri-dyncomponent hat kein Außen-Margin, im Panel- bzw. Tab-Body
@@ -287,4 +315,5 @@ describe( 'XiriDynComponentComponent in Expansion/Tabs', () => {
 		expect( marginBottom( '.mat-mdc-tab-body-content > xiri-dyncomponent' ) ).toBe( '0' );
 		expect( marginBottom( '.mat-mdc-tab-body-content mat-card.xiritablecard' ) ).toBe( '0px' );
 	} );
+
 } );

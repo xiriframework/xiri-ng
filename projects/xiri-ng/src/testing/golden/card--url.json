@@ -1,0 +1,16 @@
+{
+	"data": {
+		"buttonsBottom": null,
+		"buttonsTop": null,
+		"collapsible": true,
+		"header": "Übersicht",
+		"headerIcon": null,
+		"headerIconColor": null,
+		"headerSub": null,
+		"reload": true,
+		"type": "table",
+		"url": "/api/Card/Uebersicht"
+	},
+	"display": null,
+	"type": "card"
+}

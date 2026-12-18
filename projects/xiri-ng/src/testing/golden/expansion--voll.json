@@ -1,0 +1,53 @@
+{
+	"data": {
+		"displayMode": "flat",
+		"hideToggle": true,
+		"lazy": true,
+		"multi": true,
+		"panels": [
+			{
+				"buttons": {
+					"buttons": [
+						{
+							"action": "link",
+							"color": "primary",
+							"default": false,
+							"disabled": false,
+							"hint": "",
+							"target": "_self",
+							"text": "Bearbeiten",
+							"type": "stroked",
+							"url": "/Geraet/1/Edit"
+						}
+					],
+					"class": "right"
+				},
+				"data": [
+					{
+						"data": {
+							"label": "Drei",
+							"value": 3
+						},
+						"type": "stat"
+					}
+				],
+				"description": "Gerät 1",
+				"disabled": false,
+				"expanded": true,
+				"icon": "info",
+				"lazy": true,
+				"title": "Details",
+				"unload": true
+			},
+			{
+				"data": [],
+				"title": "Verlauf",
+				"url": "/api/Geraet/1/Verlauf"
+			}
+		],
+		"togglePosition": "before",
+		"unload": true
+	},
+	"display": "xcol-6",
+	"type": "expansion"
+}

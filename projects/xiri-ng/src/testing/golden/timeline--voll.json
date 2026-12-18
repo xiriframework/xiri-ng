@@ -1,0 +1,16 @@
+{
+	"data": {
+		"items": [
+			{
+				"datetime": "2026-12-01 09:00",
+				"description": "Gerät registriert",
+				"icon": "add",
+				"iconColor": "primary",
+				"title": "Angelegt"
+			}
+		],
+		"orientation": "horizontal"
+	},
+	"display": "xcol-6",
+	"type": "timeline"
+}

@@ -1,0 +1,11 @@
+{
+	"data": {
+		"color": "warn",
+		"compact": true,
+		"title": "Auslastung",
+		"value": 42
+	},
+	"display": "xcol-6",
+	"id": "auslastung",
+	"type": "gaugechart"
+}

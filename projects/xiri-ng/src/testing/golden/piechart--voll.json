@@ -1,0 +1,18 @@
+{
+	"data": {
+		"compact": true,
+		"donut": true,
+		"nightingale": true,
+		"nightingaleType": "area",
+		"slices": [
+			{
+				"name": "A",
+				"value": 3
+			}
+		],
+		"title": "Anteil"
+	},
+	"display": "xcol-6",
+	"id": "anteil",
+	"type": "piechart"
+}

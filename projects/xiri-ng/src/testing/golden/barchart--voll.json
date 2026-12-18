@@ -1,0 +1,30 @@
+{
+	"data": {
+		"bars": [
+			{
+				"label": "Jan",
+				"name": "Jänner",
+				"text": "10 €",
+				"url": "/Umsatz/1",
+				"value": 10
+			},
+			{
+				"label": "Feb",
+				"value": 12
+			}
+		],
+		"color": "primary",
+		"compact": true,
+		"horizontal": true,
+		"labelPosition": "inside",
+		"showValues": true,
+		"title": "Umsatz",
+		"xLabelRotate": 45,
+		"yMax": 20,
+		"yMin": 0
+	},
+	"display": "xcol-6",
+	"id": "umsatz",
+	"mode": "simple",
+	"type": "barchart"
+}

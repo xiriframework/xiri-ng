@@ -1,0 +1,12 @@
+{
+	"data": {
+		"color": "success",
+		"current": 0,
+		"indeterminate": true,
+		"label": "Import",
+		"total": 0,
+		"value": 0
+	},
+	"display": "xcol-6",
+	"type": "progress"
+}

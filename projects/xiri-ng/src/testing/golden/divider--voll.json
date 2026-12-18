@@ -1,0 +1,9 @@
+{
+	"data": {
+		"icon": "info",
+		"spacing": "large",
+		"text": "Details"
+	},
+	"display": "xcol-6",
+	"type": "divider"
+}

@@ -1,0 +1,56 @@
+{
+	"data": {
+		"components": null,
+		"data": null,
+		"fields": [
+			{
+				"align": "left",
+				"format": "text",
+				"id": "name",
+				"name": "Name"
+			}
+		],
+		"hasFilter": false,
+		"options": {
+			"buttons": {
+				"buttons": [
+					{
+						"action": "download",
+						"color": "accent",
+						"data": {
+							"_csv": true
+						},
+						"default": false,
+						"disabled": false,
+						"hint": "CSV",
+						"icon": "csv",
+						"target": "_self",
+						"type": "icon",
+						"url": "/api/Geraet/Liste"
+					},
+					{
+						"action": "download",
+						"color": "accent",
+						"data": {
+							"_excel": true
+						},
+						"default": false,
+						"disabled": false,
+						"hint": "Excel",
+						"icon": "explicit",
+						"target": "_self",
+						"type": "icon",
+						"url": "/api/Geraet/Liste"
+					}
+				]
+			},
+			"csv": true,
+			"pagination": true,
+			"reload": true,
+			"search": true,
+			"textNoData": "KEINEDATEN"
+		},
+		"url": "/api/Geraet/Liste"
+	},
+	"type": "table"
+}
