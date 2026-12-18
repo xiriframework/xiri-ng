@@ -20,4 +20,5 @@ test( 'Interface und Keys je Typ aus $defs', async () => {
 	assert.match( out, /export interface XiriLazyData \{/ );
 	assert.match( out, /'stat-grid': \[ 'title', 'columns' \]/ );
 	assert.doesNotMatch( out, /lazy: \[/, 'lazy ist kein Komponententyp' );
+	assert.match( out, /export const XIRI_LAZY_KEYS: readonly string\[\] = \[ 'url' \];/ );
 } );

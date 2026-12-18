@@ -36,6 +36,9 @@ export async function generate( schema ) {
 export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
 ${ keys.join( '\n' ) }
 };` );
+	const lazyKeys = Object.keys( schema.$defs?.lazy?.properties ?? {} ).map( k => `'${ k }'` ).join( ', ' );
+	parts.push( `/** data-Keys einer Komponente mit SetURL (Daten werden nachgeladen). */
+export const XIRI_LAZY_KEYS: readonly string[] = [ ${ lazyKeys } ];` );
 	return parts.join( '\n\n' ) + '\n';
 }
 

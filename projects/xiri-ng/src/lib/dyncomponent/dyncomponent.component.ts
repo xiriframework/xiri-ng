@@ -1,5 +1,6 @@
-import { Component, computed, forwardRef, input, TemplateRef } from '@angular/core';
+import { Component, computed, forwardRef, input, isDevMode, TemplateRef } from '@angular/core';
 import { XiriDynData } from "./dyndata.interface";
+import { XIRI_DATA_KEYS, XIRI_LAZY_KEYS } from '../generated/xiri-data';
 import { colsToClasses } from '../layout/cols.directive';
 import { SafehtmlPipe } from '../pipes/safehtml.pipe';
 import { XiriImagetextComponent } from '../imagetext/imagetext.component';
@@ -48,6 +49,23 @@ import { XiriSkeletonComponent } from '../skeleton/skeleton.component';
 import { XiriStatusComponent } from '../status/status.component';
 import { XiriCalloutComponent } from '../callout/callout.component';
 
+
+const warnedKeys = new Set<string>();
+
+// Dev-Modus: meldet data-Keys, die das Schema aus xiri-go für diesen Typ nicht kennt (einmal je Typ und Key).
+// Typen ohne Schema (XIRI_DATA_KEYS) bleiben still; {url, reload} einer Komponente mit SetURL ist erlaubt.
+function warnUnknownDataKeys( d: XiriDynData ): void {
+	const known = XIRI_DATA_KEYS[ d.type ];
+	if ( !known || !d.data || typeof d.data !== 'object' )
+		return;
+	for ( const key of Object.keys( d.data ) ) {
+		const id = `${ d.type }.data.${ key }`;
+		if ( known.includes( key ) || XIRI_LAZY_KEYS.includes( key ) || warnedKeys.has( id ) )
+			continue;
+		warnedKeys.add( id );
+		console.warn( `xiri: ${ id } ist unbekannt (xiri-go und xiri-ng passen nicht zusammen?)` );
+	}
+}
 
 @Component( {
 	            selector: 'xiri-dyncomponent',
@@ -122,6 +140,8 @@ export class XiriDynComponentComponent {
 			
 			if ( d.id === undefined )
 				d.id = Math.floor( Math.random() * 1000000 );
+			if ( isDevMode() )
+				warnUnknownDataKeys( d );
 			
 			return d;
 		} );

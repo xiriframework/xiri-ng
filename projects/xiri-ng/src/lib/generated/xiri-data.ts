@@ -29,3 +29,6 @@ export interface XiriStatData {
 export const XIRI_DATA_KEYS: Readonly<Record<string, readonly string[]>> = {
 	stat: [ 'value', 'label', 'compact', 'icon', 'iconColor', 'trend', 'prefix', 'suffix', 'color', 'reference', 'link' ],
 };
+
+/** data-Keys einer Komponente mit SetURL (Daten werden nachgeladen). */
+export const XIRI_LAZY_KEYS: readonly string[] = [ 'url', 'reload' ];
