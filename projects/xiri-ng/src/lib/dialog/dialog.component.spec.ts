@@ -38,7 +38,7 @@ describe( 'XiriDialogComponent', () => {
 		getConfigApi: ReturnType<typeof vi.fn>;
 	};
 	let mockSnackbar: { error: ReturnType<typeof vi.fn> };
-	let mockRouter: { navigate: ReturnType<typeof vi.fn> };
+	let mockRouter: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
 	let mockBreakpointObserver: { observe: ReturnType<typeof vi.fn>; isMatched: ReturnType<typeof vi.fn> };
 	let mockDownloadService: { download: ReturnType<typeof vi.fn>; openTab: ReturnType<typeof vi.fn> };
 
@@ -56,7 +56,7 @@ describe( 'XiriDialogComponent', () => {
 			getConfigApi: vi.fn().mockReturnValue( '/api/' ),
 		};
 		mockSnackbar = { error: vi.fn() };
-		mockRouter = { navigate: vi.fn().mockReturnValue( Promise.resolve() ) };
+		mockRouter = { navigate: vi.fn().mockReturnValue( Promise.resolve() ), navigateByUrl: vi.fn().mockReturnValue( Promise.resolve() ) };
 		mockBreakpointObserver = {
 			observe: vi.fn().mockReturnValue( of( { matches: false } ) ),
 			isMatched: vi.fn().mockReturnValue( false ),
@@ -359,8 +359,8 @@ describe( 'XiriDialogComponent', () => {
 		} );
 
 		it( 'should navigate on link action', () => {
-			component.clickButton( { text: 'Link', action: 'link', type: 'flat', url: '/page' } );
-			expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/page' ] );
+			component.clickButton( { text: 'Link', action: 'link', type: 'flat', url: '/page?a=1#x' } );
+			expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith( '/page?a=1#x' );
 		} );
 
 		it( 'führt javascript:-URLs eines href-Buttons nicht aus', async () => {

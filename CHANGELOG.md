@@ -7,6 +7,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`goto` and `refresh: "page"` keep query and fragment.** The response handler (also the `refresh: "table"` fallback
+  without a table), form `goto`, stepper `goto` and the dialog `link` action navigated with `router.navigate( [ url ] )`,
+  which encodes `?a=1#x` into the path segment (`/page%3Fa%3D1%23x`). They now use `router.navigateByUrl( url )`.
+
 ### Changed
 
 - **Stability policy from 1.0** (README "Stability"). `release.sh` stops when the public API loses lines from

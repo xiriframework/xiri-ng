@@ -88,8 +88,8 @@ handle(result: unknown, callbacks?: {
 ```
 
 Verhalten je nach Response:
-- `goto: url` → `router.navigate([url])`; hat Vorrang vor jedem `refresh` (eine InlineEdit-Antwort kann beides tragen)
-- `refresh: "page"` → `router.navigate([router.url])` — braucht `onSameUrlNavigation: 'reload'` (siehe dyncomponent.md)
+- `goto: url` → `router.navigateByUrl(url)` (Query und Fragment bleiben erhalten); hat Vorrang vor jedem `refresh` (eine InlineEdit-Antwort kann beides tragen)
+- `refresh: "page"` → `router.navigateByUrl(router.url)` — braucht `onSameUrlNavigation: 'reload'` (siehe dyncomponent.md)
 - `refresh: "table"` → `onTableRefresh()` wenn gesetzt, sonst wie `refresh: "page"`
 - `refresh: "panel"` → `onPanelRefresh()` wenn gesetzt, sonst nichts (kein Router-Fallback im Handler; `xiri-button`,
   `xiri-table` und `xiri-links` liefern ohne Panel-Host selbst `{ refresh: "page" }` nach, siehe unten)
