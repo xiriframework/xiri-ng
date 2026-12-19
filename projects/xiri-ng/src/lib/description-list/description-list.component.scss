@@ -39,7 +39,7 @@
 	.dl-badge {
 		display: inline-block;
 		padding: 0.125rem 0.5rem;
-		border-radius: var(--xiri-radius-xs);
+		border-radius: var(--xiri-radius-full, 999px);
 		font-size: var(--xiri-font-size-label);
 	}
 }

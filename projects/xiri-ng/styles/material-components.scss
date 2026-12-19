@@ -65,7 +65,7 @@
 	}
 }
 
-// Chip color variant - form chips and display chips
+// Chip color variant - form chips (Anzeige-Chips: siehe Status-Tags unten)
 // Tonal wie die Status-Badge: getönte Fläche über --surface, Text in Theme-Farbe — trägt hell wie dunkel.
 // inherit/white/black haben keinen Farbton zum Abtönen und bleiben wie definiert.
 @mixin chip-color-variant($name, $bg-color, $text-color) {
@@ -83,14 +83,6 @@
 		--mat-chip-with-icon-icon-color:                       #{$ink};
 		--mat-chip-with-trailing-icon-trailing-icon-color:     #{$ink};
 		--mat-chip-trailing-action-state-layer-color:          #{$ink};
-	}
-
-	.xiri-chip-display.#{$name} {
-		background-color: #{$fill};
-		color:            #{$ink};
-		@if not $plain {
-			box-shadow: inset 0 0 0 1px color-mix(in srgb, #{$bg-color} 40%, transparent);
-		}
 	}
 }
 
@@ -168,6 +160,50 @@ $all-color-variants: map.merge($theme-color-variants, $color-variants);
 
 	.#{$name} {
 		color: #{$bg-color};
+	}
+}
+
+// ============================================
+// Status-Tags: Tabellen-Chips und Description-List-Badge
+// Dieselben Tokens und Mischungen wie xiri-status (status.component.scss). Farbnamen mit Status-Bedeutung
+// laufen auf den Status-Token; die übrigen behalten ihren Farbton. inherit/white/black bleiben wie definiert.
+// ============================================
+$status-neutral: var(--on-surface-variant, #42474E);
+$status-tones: (
+	'neutral':   $status-neutral,
+	'gray':      $status-neutral,
+	'lightgray': $status-neutral,
+	'darkgray':  $status-neutral,
+	'info':      var(--color-info),
+	'blue':      var(--color-info),
+	'success':   var(--color-success),
+	'green':     var(--color-success),
+	'warning':   var(--color-warning),
+	'yellow':    var(--color-warning),
+	'orange':    var(--color-warning),
+	'error':     var(--error),
+	'warn':      var(--error),
+	'red':       var(--error),
+);
+
+@each $name in map.keys(map.merge($all-color-variants, $status-tones)) {
+	$colors: map.get($all-color-variants, $name);
+	$tone:   map.get($status-tones, $name) or list.nth($colors, 1);
+
+	.xiri-chip-display.#{$name},
+	.dl-badge.#{$name} {
+		@if $name == 'inherit' or $name == 'white' or $name == 'black' {
+			background-color: list.nth($colors, 1);
+			color:            list.nth($colors, 2);
+		} @else {
+			background-color: color-mix(in srgb, #{$tone} 14%, var(--surface));
+			box-shadow:       inset 0 0 0 1px color-mix(in srgb, #{$tone} 38%, transparent);
+			@if $tone == $status-neutral {
+				color: $status-neutral;
+			} @else {
+				color: var(--on-surface);
+			}
+		}
 	}
 }
 
