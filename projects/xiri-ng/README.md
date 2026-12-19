@@ -166,6 +166,16 @@ All services are `providedIn: 'root'` and are activated by `provideXiriServices(
 
 The main repository ships a [Claude Code](https://claude.com/claude-code) skill (`xiri-ng-expert`) that teaches Claude the full API, patterns, and conventions. See the [main README](https://github.com/xiriframework/xiri-ng#claude-code-integration) for installation.
 
+## Stability
+
+From 1.0 on, `@xiriframework/xiri-ng` follows [Semantic Versioning](https://semver.org/):
+
+- **Stable** is everything exported from the package entry point (`public-api.ts`) and the JSON protocol as
+  versioned by `X-Xiri-Protocol`.
+- **Patch** only fixes bugs. **Minor** only adds; old API is at most marked `@deprecated`. **Major** removes or
+  renames.
+- Deprecated API stays until the next major. The `@deprecated` comment names the replacement.
+
 ## Peer dependencies
 
 - Angular 22+

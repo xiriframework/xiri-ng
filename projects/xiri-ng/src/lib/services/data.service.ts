@@ -64,24 +64,6 @@ export class XiriDataService {
 		return this.http.post( this.config.api + url, data, { observe: 'response', responseType: 'blob' } ).pipe( parseBlobError() );
 	}
 
-	/** @deprecated Use postFileResponse() + XiriDownloadService.download() instead */
-	public postDownload( url: string, data: unknown ) {
-		console.warn( 'XiriDataService.postDownload() is deprecated. Use postFileResponse() + XiriDownloadService.download() instead.' );
-		const downForm = document.createElement( 'form' );
-		downForm.target = '_blank';
-		downForm.method = 'POST';
-		downForm.action = url;
-		
-		const input = document.createElement( 'input' );
-		input.type = 'hidden';
-		input.name = 'data';
-		input.setAttribute( 'value', JSON.stringify( data ) );
-		downForm.appendChild( input );
-		
-		document.body.appendChild( downForm );
-		downForm.submit();
-	}
-	
 	public getConfigApi(): string {
 		return this.config.api;
 	}

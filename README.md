@@ -526,6 +526,19 @@ The demo proxies `/api` requests to `http://localhost:8080`, so you can run a ba
 
 For a deep API reference (every component's inputs/outputs, services, pipes, types) use the bundled Claude Code skill — see [Claude Code Integration](#claude-code-integration) below. The skill has 7 reference files covering setup, dyncomponent, form fields, tables, components, and theming.
 
+## Stability
+
+From 1.0 on, `@xiriframework/xiri-ng` follows [Semantic Versioning](https://semver.org/):
+
+- **Stable** is everything exported from the package entry point (`public-api.ts`) and the JSON protocol as
+  versioned by `X-Xiri-Protocol`.
+- **Patch** only fixes bugs. **Minor** only adds; old API is at most marked `@deprecated`. **Major** removes or
+  renames.
+- Deprecated API stays until the next major. The `@deprecated` comment names the replacement.
+
+The release script compares the built typings with `api/xiri-ng.d.txt` and stops when lines are missing
+without a major bump. For an intended change without a major, run `npm run api:update` and commit the file.
+
 ## Requirements
 
 | Dependency | Version |

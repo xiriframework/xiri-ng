@@ -1022,7 +1022,6 @@ export interface XiriTableData {
 		pagination?: boolean;
 		search?: boolean;
 		minWidth?: string;
-		query?: boolean;
 		csv?: boolean;
 		saveState?: boolean;
 		saveStateId?: string;

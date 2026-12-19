@@ -110,7 +110,7 @@ describe( 'Abstände im Grid', () => {
 			providers: [
 				provideRouter( [] ),
 				{ provide: XiriDataService, useValue: {
-					get: vi.fn().mockReturnValue( of( {} ) ), post: vi.fn().mockReturnValue( of( {} ) ), postDownload: vi.fn(),
+					get: vi.fn().mockReturnValue( of( {} ) ), post: vi.fn().mockReturnValue( of( {} ) ),
 				} },
 				{ provide: XiriDownloadService, useValue: { download: vi.fn() } },
 				{ provide: XiriSnackbarService, useValue: { error: vi.fn(), success: vi.fn(), handleResponse: vi.fn() } },
