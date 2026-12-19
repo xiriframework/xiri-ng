@@ -46,7 +46,7 @@ describe('XiriExpansionComponent', () => {
 				{ provide: XiriDownloadService, useValue: { download: vi.fn() } },
 				{ provide: MatDialog, useValue: { open: vi.fn() } },
 				{ provide: Location, useValue: { back: vi.fn() } },
-				{ provide: Router, useValue: { navigate: vi.fn(), url: '/' } },
+				{ provide: Router, useValue: { navigateByUrl: vi.fn(), url: '/' } },
 				{ provide: ActivatedRoute, useValue: {} },
 			],
 		}).compileComponents();
@@ -351,7 +351,7 @@ describe('XiriExpansionComponent nachladbares Panel', () => {
 	let fixture: ComponentFixture<ContentHostComponent>;
 	let host: ContentHostComponent;
 	let post: ReturnType<typeof vi.fn>;
-	let router: { navigate: ReturnType<typeof vi.fn>; url: string };
+	let router: { navigateByUrl: ReturnType<typeof vi.fn>; url: string };
 
 	function panel(n: number, over: Record<string, unknown> = {}) {
 		return { panel: { title: 'Versicherung', description: `Stand ${n}`, icon: 'shield',
@@ -375,7 +375,7 @@ describe('XiriExpansionComponent nachladbares Panel', () => {
 
 	beforeEach(async () => {
 		post = vi.fn().mockReturnValue(of({}));
-		router = { navigate: vi.fn().mockResolvedValue(true), url: '/current' };
+		router = { navigateByUrl: vi.fn().mockResolvedValue(true), url: '/current' };
 		await TestBed.configureTestingModule({
 			imports: [ContentHostComponent, InCardHostComponent],
 			providers: [
@@ -428,7 +428,7 @@ describe('XiriExpansionComponent nachladbares Panel', () => {
 		expect(a).toBe(2);
 		expect(b).toBe(1);
 		expect(fixture.nativeElement.querySelectorAll('mat-panel-description')[0].textContent).toContain('Stand 2');
-		expect(router.navigate).not.toHaveBeenCalled();
+		expect(router.navigateByUrl).not.toHaveBeenCalled();
 	});
 
 	it('bleibt aufgeklappt, wenn die Reload-Antwort kein expanded enthält', async () => {
@@ -480,7 +480,7 @@ describe('XiriExpansionComponent nachladbares Panel', () => {
 		await settle();
 
 		expect(loads()).toBe(2);
-		expect(router.navigate).not.toHaveBeenCalled();
+		expect(router.navigateByUrl).not.toHaveBeenCalled();
 	});
 
 	it('zeigt bei Fehler beim ersten Laden Shell-Titel und Fehlermeldung, ohne zu werfen', async () => {
@@ -568,7 +568,7 @@ describe('XiriExpansionComponent nachladbares Panel', () => {
 		const panelHost = fixture.debugElement.query(d => d.name === 'mat-expansion-panel')
 			.injector.get(XIRI_PANEL_HOST) as { reloadPanel(): void };
 		panelHost.reloadPanel();
-		expect(router.navigate).toHaveBeenCalledWith(['/current']);
+		expect(router.navigateByUrl).toHaveBeenCalledWith( '/current' );
 		expect(post).not.toHaveBeenCalled();
 
 		let cardLoads = 0;
