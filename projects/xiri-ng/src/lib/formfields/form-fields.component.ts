@@ -10,11 +10,13 @@ import {
 	OnInit,
 	output,
 	signal,
-	untracked
+	untracked,
+	viewChildren
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
 	AbstractControl,
+	FormControlName,
 	FormsModule,
 	ReactiveFormsModule,
 	UntypedFormBuilder,
@@ -123,6 +125,9 @@ export class XiriFormFieldsComponent implements OnInit {
 	// Der lazy Import in openAdd() kann nach der Zerstörung auflösen; takeUntilDestroyed greift erst danach.
 	private destroyed = false;
 	private elementRef = inject<ElementRef<HTMLElement>>( ElementRef );
+	// Jedes Feld bindet sein Control per formControlName: beide Queries liefern die Felder in Template-Reihenfolge.
+	private controlNames = viewChildren( FormControlName );
+	private controlHosts = viewChildren( FormControlName, { read: ElementRef } );
 	private readonly localeService = inject( XiriLocaleService );
 	private dataService = inject( XiriDataService );
 	private snackbar = inject( XiriSnackbarService );
@@ -260,6 +265,7 @@ export class XiriFormFieldsComponent implements OnInit {
 				return;
 			for ( const [ id, message ] of Object.entries( errors ) )
 				this.applyServerError( id, message );
+			untracked( () => this.focusFirstInvalid() );
 		} );
 	}
 
@@ -735,6 +741,20 @@ export class XiriFormFieldsComponent implements OnInit {
 		this.formGroup.markAsUntouched( { emitEvent: false } );
 		this.formGroup.markAllAsTouched();
 		this.formGroup.updateValueAndValidity();
+		this.focusFirstInvalid();
+	}
+
+	// Nach dem Absenden bzw. Server-Fehlern: Fokus (und damit Scroll) aufs erste ungültige Feld. Eingeklappte und
+	// per showWhen versteckte Felder sind nicht im DOM, field.hide bleibt per [hidden] drin und wird übersprungen.
+	// Wrapper wie xiri-date sind selbst nicht fokussierbar, dann geht der Fokus auf ihr erstes Eingabe-Element.
+	private focusFirstInvalid(): void {
+		const hosts = this.controlHosts();
+		const index = this.controlNames().findIndex( ( dir, i ) => dir.invalid && !hosts[ i ].nativeElement.closest( '[hidden]' ) );
+		if ( index < 0 )
+			return;
+		const el: HTMLElement = hosts[ index ].nativeElement;
+		const targets = 'input, mat-select, textarea';
+		( el.matches( targets ) ? el : el.querySelector<HTMLElement>( targets ) )?.focus();
 	}
 	
 	isFieldVisible( field: XiriFormField ): boolean {
