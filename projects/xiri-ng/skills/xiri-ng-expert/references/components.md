@@ -768,6 +768,8 @@ interface XiriEmptyStateSettings {
 
 In einer `xiri-table` (`options.emptyState`, Typ `XiriTableEmptyState` mit demselben `button`) gilt der Button als
 Tabellen-Button: `refresh: 'table'` lädt die Tabelle (statisch: Panel bzw. Seite), nicht die Seite.
+Ist die Tabelle leer, während ihre Suche oder ein Filter der umschließenden `xiri-query` aktiv ist, zeigt sie statt
+`emptyState`/`textNoData` „Keine Treffer“ mit „Filter zurücksetzen“ (leert Suche und Query-Filter).
 
 ## Stats & Timeline & Description-List
 

@@ -331,6 +331,36 @@ describe( 'XiriTableComponent', () => {
 			component.searchDo( 'test' );
 			expect( firstPageSpy ).toHaveBeenCalled();
 		} );
+
+		it( 'zeigt bei aktiver Suche ohne Treffer „Keine Treffer“ und setzt die Suche zurück', async () => {
+			vi.useFakeTimers();
+			try {
+				component.searchDo( 'zzz' );
+				fixture.detectChanges();
+				const el = fixture.nativeElement as HTMLElement;
+				expect( el.querySelector( 'xiri-empty-state .title' )?.textContent ).toContain( 'Keine Treffer' );
+				expect( el.querySelector( '.nodata' ) ).toBeNull();
+
+				( el.querySelector( '[data-testid="table-reset-filters"]' ) as HTMLButtonElement ).click();
+				fixture.detectChanges();
+				await vi.advanceTimersByTimeAsync( 300 );
+				fixture.detectChanges();
+
+				expect( component.searchText ).toBe( '' );
+				expect( component.dataSource.filteredData.length ).toBe( 2 );
+				expect( el.querySelector( '[data-testid="table-reset-filters"]' ) ).toBeNull();
+			} finally {
+				vi.useRealTimers();
+			}
+		} );
+
+		it( 'zeigt ohne Filter weiter den normalen Leerzustand', () => {
+			host.settings.set( { fields: [ { id: 'name', name: 'Name' } ], data: [] } );
+			fixture.detectChanges();
+			const el = fixture.nativeElement as HTMLElement;
+			expect( el.querySelector( '.nodata' )?.textContent ).toContain( 'no data found' );
+			expect( el.querySelector( '[data-testid="table-reset-filters"]' ) ).toBeNull();
+		} );
 	} );
 
 	describe( 'saveState: gespeicherte Suche wiederherstellen', () => {

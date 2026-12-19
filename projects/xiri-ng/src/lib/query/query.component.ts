@@ -21,7 +21,7 @@ import { emptyValueForField } from '../formfields/helper/empty-value';
 import { XiriDataService } from "../services/data.service";
 import { XiriFormService } from "../services/form.service";
 import { XiriSessionStorageService } from "../services/sessionStorage.service";
-import { XiriPanelHost, XiriResponseHandlerService, XIRI_PANEL_HOST } from '../services/response-handler.service';
+import { XiriPanelHost, XiriQueryHost, XiriResponseHandlerService, XIRI_PANEL_HOST, XIRI_QUERY_HOST } from '../services/response-handler.service';
 import { XiriButtonlineComponent } from "../buttonline/buttonline.component";
 import { XiriButtonResult } from "../button/button.component";
 import { MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle } from "@angular/material/expansion";
@@ -77,7 +77,7 @@ export interface XiriQueryFormChangeEvent {
 	            styleUrl: './query.component.scss',
 	            imports: [ XiriFormFieldsComponent, NgTemplateOutlet, XiriButtonlineComponent, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle, MatIcon, MatButton, MatProgressSpinner, MatChipSet, MatChip, MatChipRemove ],
             } )
-export class XiriQueryComponent implements OnInit, XiriPanelHost {
+export class XiriQueryComponent implements OnInit, XiriPanelHost, XiriQueryHost {
 
 	private dataService: XiriDataService = inject( XiriDataService );
 	private formService = inject( XiriFormService );
@@ -90,7 +90,7 @@ export class XiriQueryComponent implements OnInit, XiriPanelHost {
 	// clickedButton() und würden ein neu geladenes Ergebnis überschreiben. Das Ergebnis-Template ist außerhalb
 	// deklariert und bekommt den Injector deshalb per ngTemplateOutlet.
 	protected readonly resultInjector = Injector.create( {
-		providers: [ { provide: XIRI_PANEL_HOST, useValue: this } ],
+		providers: [ { provide: XIRI_PANEL_HOST, useValue: this }, { provide: XIRI_QUERY_HOST, useValue: this } ],
 		parent:    inject( Injector ),
 	} );
 
@@ -156,6 +156,8 @@ export class XiriQueryComponent implements OnInit, XiriPanelHost {
 		}
 		return result;
 	} );
+
+	public hasActiveFilters = computed( () => this.activeFilters().length > 0 );
 
 	ngOnInit(): void {
 

@@ -40,7 +40,7 @@ import { XiriDialogComponent } from "../dialog/dialog.component";
 import { XiriDataService } from '../services/data.service';
 import { XiriButton, XiriButtonComponent } from "../button/button.component";
 import { XiriSnackbarService } from '../services/snackbar.service';
-import { XiriResponseHandlerService, XIRI_PANEL_HOST, XIRI_TABLE_HOST } from '../services/response-handler.service';
+import { XiriResponseHandlerService, XIRI_PANEL_HOST, XIRI_QUERY_HOST, XIRI_TABLE_HOST } from '../services/response-handler.service';
 import { XiriDownloadService } from '../services/download.service';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { exportSheet, toCsv, toXlsx, XiriExportCell } from './export';
@@ -76,7 +76,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatSelect, MatOption } from '@angular/material/select';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { MatCard } from '@angular/material/card';
-import { XiriEmptyStateComponent } from '../empty-state/empty-state.component';
+import { XiriEmptyStateComponent, XiriEmptyStateSettings } from '../empty-state/empty-state.component';
 import { XiriColor } from '../types/color.type';
 
 
@@ -239,6 +239,8 @@ export class XiriTableComponent implements OnInit, OnDestroy {
 	private responseHandler = inject( XiriResponseHandlerService );
 	// Nächstgelegene Card; null außerhalb einer Card. Ziel für refresh:'panel' aus eigenen Aktionspfaden.
 	private panelHost = inject( XIRI_PANEL_HOST, { optional: true } );
+	// Umschließende Query: ihre aktiven Filter machen aus einer leeren Tabelle „Keine Treffer“.
+	private queryHost = inject( XIRI_QUERY_HOST, { optional: true } );
 	private downloadService = inject( XiriDownloadService );
 	private commaDecimal = ( 1.5 ).toLocaleString( inject( LOCALE_ID ) ).includes( ',' );
 	inlineEdit = inject( XiriTableInlineEditService );
@@ -329,6 +331,24 @@ export class XiriTableComponent implements OnInit, OnDestroy {
 	private _firstData = true;
 	public searchText = '';
 	public searchTextInit = '';
+	// Zähler für xiri-search [reset]: leert das Suchfeld, der Such-Event setzt searchText dann zurück.
+	public searchReset = signal( -1 );
+	protected readonly noResultsState: XiriEmptyStateSettings = {
+		icon:        'search_off',
+		title:       'Keine Treffer',
+		description: 'Für die aktiven Filter gibt es keine Einträge.',
+	};
+
+	// Leer bei aktiver Suche oder aktivem Query-Filter heißt „keine Treffer“, nicht „keine Daten“.
+	hasActiveFilter(): boolean {
+		return !!this.searchText || !!this.queryHost?.hasActiveFilters();
+	}
+
+	resetFilters(): void {
+		if ( this.searchText )
+			this.searchReset.update( n => n + 1 );
+		this.queryHost?.resetFilters();
+	}
 
 	// Resolves the legacy dense:true alias to density:'compact' when density itself is not set explicitly.
 	public mergeOptions( incoming: XiriTableOptions ): XiriTableOptions {

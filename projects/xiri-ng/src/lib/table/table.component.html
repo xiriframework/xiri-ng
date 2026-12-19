@@ -81,7 +81,7 @@
 						<xiri-buttonstyle class="export-excel" [button]="excelButton" [disabled]="false" (click)="exportExcel()"></xiri-buttonstyle>
 					}
 					@if (options.search) {
-						<xiri-search (changed)="searchDo($event)" [placeholder]="''" [text]="searchTextInit"></xiri-search>
+						<xiri-search (changed)="searchDo($event)" [placeholder]="''" [text]="searchTextInit" [reset]="searchReset()"></xiri-search>
 					}
 					@if (options.saveInput) {
 						<div class="buttons saveInput">
@@ -439,7 +439,13 @@
 
 			@if (!loading()) {
 				@if (!errorMsg && dataSource.filteredData.length === 0) {
-					@if (options.emptyState) {
+					@if (hasActiveFilter()) {
+						<xiri-empty-state [settings]="noResultsState">
+							<button mat-button type="button" data-testid="table-reset-filters" (click)="resetFilters()">
+								<mat-icon>filter_list_off</mat-icon> Filter zurücksetzen
+							</button>
+						</xiri-empty-state>
+					} @else if (options.emptyState) {
 						<xiri-empty-state [settings]="options.emptyState"></xiri-empty-state>
 					} @else {
 						<div class="nodata">{{ options.textNoData }}</div>

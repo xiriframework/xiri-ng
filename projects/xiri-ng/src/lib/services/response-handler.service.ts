@@ -35,6 +35,17 @@ export interface XiriTableHost {
 
 export const XIRI_TABLE_HOST = new InjectionToken<XiriTableHost>( 'XIRI_TABLE_HOST' );
 
+/**
+ * Umschließende xiri-query eines Ergebnisses. Eine leere xiri-table zeigt damit bei aktivem Filter „Keine Treffer“
+ * mit „Filter zurücksetzen“ statt ihres normalen Leerzustands.
+ */
+export interface XiriQueryHost {
+	hasActiveFilters(): boolean;
+	resetFilters(): void;
+}
+
+export const XIRI_QUERY_HOST = new InjectionToken<XiriQueryHost>( 'XIRI_QUERY_HOST' );
+
 @Injectable( {
 	             providedIn: 'root',
              } )
