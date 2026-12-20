@@ -746,7 +746,8 @@ export class XiriFormFieldsComponent implements OnInit {
 
 	// Nach dem Absenden bzw. Server-Fehlern: Fokus (und damit Scroll) aufs erste ungültige Feld. Eingeklappte und
 	// per showWhen versteckte Felder sind nicht im DOM, field.hide bleibt per [hidden] drin und wird übersprungen.
-	// Wrapper wie xiri-date sind selbst nicht fokussierbar, dann geht der Fokus auf ihr erstes Eingabe-Element.
+	// Wrapper wie xiri-date sind selbst nicht fokussierbar, dann geht der Fokus auf ihr erstes Eingabe-Element, und hat
+	// das Feld keins (leere xiri-rows), auf den ersten bedienbaren Button.
 	private focusFirstInvalid(): void {
 		const hosts = this.controlHosts();
 		const index = this.controlNames().findIndex( ( dir, i ) => dir.invalid && !hosts[ i ].nativeElement.closest( '[hidden]' ) );
@@ -754,7 +755,8 @@ export class XiriFormFieldsComponent implements OnInit {
 			return;
 		const el: HTMLElement = hosts[ index ].nativeElement;
 		const targets = 'input, mat-select, textarea';
-		( el.matches( targets ) ? el : el.querySelector<HTMLElement>( targets ) )?.focus();
+		const target = el.matches( targets ) ? el : el.querySelector<HTMLElement>( targets );
+		( target ?? el.querySelector<HTMLElement>( 'button:not([disabled])' ) )?.focus();
 	}
 	
 	isFieldVisible( field: XiriFormField ): boolean {

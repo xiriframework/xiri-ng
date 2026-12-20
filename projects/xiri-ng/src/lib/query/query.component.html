@@ -48,7 +48,7 @@
 	}
 	@if (dynData.data) {
 		<div class="xcol">
-			<ng-container *ngTemplateOutlet="dyncomponent(); context: { $implicit: dynData }"></ng-container>
+			<ng-container *ngTemplateOutlet="dyncomponent(); context: { $implicit: dynData }; injector: dynInjector"></ng-container>
 		</div>
 	}
 	@if (data()) {

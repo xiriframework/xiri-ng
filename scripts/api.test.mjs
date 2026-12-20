@@ -101,3 +101,13 @@ test( 'kompatible Kopfänderungen schlagen nicht an', () => {
 test( 'geänderter Typ-Alias fällt auf', () => {
 	assert.deepEqual( gone( dts, dts.replace( '"a" | "b"', '"a"' ) ), [ 'type XiriMode = "a" | "b";' ] );
 } );
+
+test( 'umbenannter Output-Alias fällt auf', () => {
+	assert.deepEqual( gone( dts, dts.replace( '"changed": "changed"', '"changed": "change"' ) ), [ 'class XiriFoo :: output "changed"' ] );
+} );
+
+test( 'entferntes extends fällt auf, neues nicht', () => {
+	const mit = dts.replace( 'export declare class XiriBar {', 'export declare class XiriBar extends XiriBase implements OnDestroy {' );
+	assert.deepEqual( gone( mit, dts ), [ 'class XiriBar :: extends XiriBase' ] );
+	assert.deepEqual( gone( dts, mit ), [] );
+} );

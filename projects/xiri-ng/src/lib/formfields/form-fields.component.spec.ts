@@ -1668,6 +1668,20 @@ describe( 'XiriFormFieldsComponent', () => {
 			expect( document.activeElement ).toBe( fixture.nativeElement.querySelector( 'xiri-date input' ) );
 		} );
 
+		// Leere Pflicht-rows haben kein Eingabefeld, nur „hinzufügen“: dann dorthin.
+		it( 'fokussiert bei leeren Pflicht-rows den Button zum Hinzufügen', () => {
+			host.fields.set( [
+				{ id: 'ok', type: 'text', value: 'x' },
+				{ id: 'items', type: 'rows', name: 'Positionen', required: true, value: [], fields: [ { id: 'label', type: 'text', name: 'Bezeichnung' } ] },
+			] );
+			fixture.detectChanges();
+
+			host.checkSubject.next();
+			fixture.detectChanges();
+
+			expect( document.activeElement ).toBe( fixture.nativeElement.querySelector( 'xiri-rows button.add' ) );
+		} );
+
 		it( 'überspringt Felder mit hide', () => {
 			host.fields.set( [
 				{ id: 'ok', type: 'text', value: 'x' },
