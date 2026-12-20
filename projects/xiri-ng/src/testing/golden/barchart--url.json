@@ -1,9 +1,0 @@
-{
-	"data": {
-		"reload": true,
-		"url": "/api/Umsatz"
-	},
-	"id": "umsatz",
-	"mode": "simple",
-	"type": "barchart"
-}
