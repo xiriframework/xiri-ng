@@ -14,7 +14,7 @@ Renderer für `XiriFormField[]`. Baut intern eine `UntypedFormGroup` mit Reactiv
 @input form: XiriFormField[] | null = null
 @input display: XiriFormFieldDisplay = 'full'       // 'full' | 'line' | 'small'
 @input disabled: boolean = false
-@input check: Observable<void> = null                // Trigger für Revalidierung
+@input check: Observable<void> = null                // Trigger für Revalidierung, fokussiert danach das erste ungültige Feld
 @input serverErrors: Record<string, string> | null = null // Validierungsfehler pro Feld-ID vom Server
 ```
 

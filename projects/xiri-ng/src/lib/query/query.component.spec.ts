@@ -12,6 +12,7 @@ import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { XIRI_PANEL_HOST } from '../services/response-handler.service';
 import { XiriCardComponent } from '../card/card.component';
+import { XiriTableComponent } from '../table/table.component';
 
 function stubLocalStorage(): void {
 	const store: Record<string, string> = {};
@@ -975,5 +976,55 @@ describe( 'XiriQueryComponent als Panel-Host (echter xiri-button im Ergebnis)', 
 		fixture.nativeElement.querySelector( 'xiri-button xiri-buttonstyle' )?.click();
 
 		expect( navigate ).toHaveBeenCalledTimes( 1 );
+	} );
+} );
+
+// Integrationsebene: echte xiri-table im Ergebnis. Leer bei aktivem Filter heißt „keine Treffer“, nicht „keine Daten“.
+@Component( {
+	selector: 'xiri-query-table-host',
+	template: `<xiri-query [settings]="settings" [dyncomponent]="result" />
+		<ng-template #result><xiri-table [settings]="{ fields: [ { id: 'name', name: 'Name' } ], data: [] }" /></ng-template>`,
+	imports: [ XiriQueryComponent, XiriTableComponent ],
+} )
+class TableResultHostComponent {
+	settings: XiriQuerySettings = { fields: [ { id: 'status', type: 'text', name: 'Status', value: 'offen' } ], url: 'search/results' };
+	query = viewChild.required( XiriQueryComponent );
+}
+
+describe( 'XiriQueryComponent mit Tabelle im Ergebnis', () => {
+	let fixture: ComponentFixture<TableResultHostComponent>;
+
+	beforeEach( async () => {
+		TestBed.resetTestingModule();
+		stubLocalStorage();
+		TestBed.configureTestingModule( {
+			imports: [ TableResultHostComponent ],
+			providers: [
+				provideRouter( [] ),
+				{ provide: XiriDataService, useValue: { get: vi.fn(), post: vi.fn().mockReturnValue( of( { data: [ { type: 'table' } ] } ) ) } },
+				{ provide: XiriFormService, useValue: { loadState: ( _id: string | null, fields: unknown ) => fields, saveState: vi.fn() } },
+				{ provide: XiriSessionStorageService, useValue: { set: vi.fn(), getTimeout: vi.fn().mockReturnValue( null ) } },
+			],
+		} );
+		fixture = TestBed.createComponent( TableResultHostComponent );
+		fixture.detectChanges();
+		await fixture.whenStable();
+		fixture.detectChanges();
+	} );
+
+	afterEach( () => {
+		vi.unstubAllGlobals();
+	} );
+
+	it( 'zeigt „Keine Treffer“ und setzt per Button die Filter der Query zurück', () => {
+		const el = fixture.nativeElement as HTMLElement;
+		expect( el.querySelector( 'xiri-table xiri-empty-state .title' )?.textContent ).toContain( 'Keine Treffer' );
+
+		( el.querySelector( '[data-testid="table-reset-filters"]' ) as HTMLButtonElement ).click();
+		fixture.detectChanges();
+
+		expect( fixture.componentInstance.query().activeFilters() ).toEqual( [] );
+		expect( el.querySelector( '[data-testid="table-reset-filters"]' ) ).toBeNull();
+		expect( el.querySelector( 'xiri-table .nodata' ) ).toBeTruthy();
 	} );
 } );

@@ -1652,6 +1652,47 @@ describe( 'XiriFormFieldsComponent', () => {
 
 			expect( component.formGroup.dirty ).toBe( true );
 		} );
+
+		it( 'fokussiert nach dem Absenden das erste ungültige Feld', () => {
+			host.fields.set( [
+				{ id: 'ok', type: 'text', value: 'x' },
+				{ id: 'datum', type: 'date', required: true },
+				{ id: 'name', type: 'text', required: true, value: '' },
+			] );
+			fixture.detectChanges();
+
+			host.checkSubject.next();
+			fixture.detectChanges();
+
+			// xiri-date ist selbst nicht fokussierbar, der Fokus geht auf sein Input.
+			expect( document.activeElement ).toBe( fixture.nativeElement.querySelector( 'xiri-date input' ) );
+		} );
+
+		it( 'überspringt Felder mit hide', () => {
+			host.fields.set( [
+				{ id: 'ok', type: 'text', value: 'x' },
+				{ id: 'versteckt', type: 'text', required: true, value: '', hide: true },
+				{ id: 'name', type: 'text', required: true, value: '' },
+			] );
+			fixture.detectChanges();
+
+			host.checkSubject.next();
+			fixture.detectChanges();
+
+			const inputs = fixture.nativeElement.querySelectorAll( 'input' );
+			expect( document.activeElement ).toBe( inputs[ 2 ] );
+		} );
+
+		it( 'lässt den Fokus, wenn alles gültig ist', () => {
+			host.fields.set( [ { id: 'name', type: 'text', value: 'x' } ] );
+			fixture.detectChanges();
+			const before = document.activeElement;
+
+			host.checkSubject.next();
+			fixture.detectChanges();
+
+			expect( document.activeElement ).toBe( before );
+		} );
 	} );
 
 	describe( 'fields signal re-creation', () => {
@@ -2810,6 +2851,16 @@ describe( 'XiriFormFieldsComponent', () => {
 			fixture.detectChanges();
 			expect( control.hasError( 'server' ) ).toBe( false );
 			expect( fixture.nativeElement.querySelector( 'mat-error' ) ).toBeNull();
+		} );
+
+		it( 'fokussiert das erste Feld mit Server-Fehler', () => {
+			host.fields.set( [ { id: 'a', type: 'text', value: 'x' }, { id: 'b', type: 'textarea', value: 'y' } ] );
+			fixture.detectChanges();
+
+			host.serverErrors.set( { b: 'falsch' } );
+			fixture.detectChanges();
+
+			expect( document.activeElement ).toBe( fixture.nativeElement.querySelector( 'textarea' ) );
 		} );
 	} );
 } );
