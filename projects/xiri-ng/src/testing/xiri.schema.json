@@ -813,14 +813,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/barchart"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/barchart"
 						},
 						"type": {
 							"const": "barchart"
@@ -835,14 +828,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/bulletchart"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/bulletchart"
 						},
 						"type": {
 							"const": "bulletchart"
@@ -872,14 +858,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/calendar"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/calendar"
 						},
 						"type": {
 							"const": "calendar"
@@ -1029,14 +1008,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/gantt"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/gantt"
 						},
 						"type": {
 							"const": "gantt"
@@ -1051,14 +1023,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/gaugechart"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/gaugechart"
 						},
 						"type": {
 							"const": "gaugechart"
@@ -1088,14 +1053,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/heatmap"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/heatmap"
 						},
 						"type": {
 							"const": "heatmap"
@@ -1170,14 +1128,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/linechart"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/linechart"
 						},
 						"type": {
 							"const": "linechart"
@@ -1358,32 +1309,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/multiprogress"
-								},
-								{
-									"type": "object",
-									"properties": {
-										"url": {
-											"type": "string"
-										},
-										"reload": {
-											"type": [
-												"null",
-												"boolean"
-											]
-										},
-										"header": {
-											"type": "string"
-										}
-									},
-									"required": [
-										"url"
-									],
-									"additionalProperties": false
-								}
-							]
+							"$ref": "#/$defs/multiprogress"
 						},
 						"type": {
 							"const": "multiprogress"
@@ -1413,14 +1339,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/piechart"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/piechart"
 						},
 						"type": {
 							"const": "piechart"
@@ -1435,14 +1354,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/progress"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/progress"
 						},
 						"type": {
 							"const": "progress"
@@ -1487,14 +1399,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/sankey"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/sankey"
 						},
 						"type": {
 							"const": "sankey"
@@ -1554,14 +1459,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/stat"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/stat"
 						},
 						"type": {
 							"const": "stat"
@@ -1576,100 +1474,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/stat-grid"
-								},
-								{
-									"type": "object",
-									"properties": {
-										"url": {
-											"type": "string"
-										},
-										"reload": {
-											"type": [
-												"null",
-												"boolean"
-											]
-										},
-										"columns": {
-											"type": "integer"
-										},
-										"stats": {
-											"type": [
-												"null",
-												"array"
-											],
-											"items": {
-												"type": "object",
-												"properties": {
-													"value": {
-														"description": "Kennzahl, string oder number"
-													},
-													"label": {
-														"type": "string"
-													},
-													"compact": {
-														"type": "boolean"
-													},
-													"icon": {
-														"type": "string"
-													},
-													"iconColor": {
-														"type": "string"
-													},
-													"trend": {
-														"type": [
-															"null",
-															"object"
-														],
-														"properties": {
-															"value": {
-																"type": "number"
-															},
-															"direction": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"value",
-															"direction"
-														],
-														"additionalProperties": false
-													},
-													"prefix": {
-														"type": "string"
-													},
-													"suffix": {
-														"type": "string"
-													},
-													"color": {
-														"type": "string"
-													},
-													"reference": {
-														"type": "string"
-													},
-													"link": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"value",
-													"label"
-												],
-												"additionalProperties": false
-											}
-										},
-										"title": {
-											"type": "string"
-										}
-									},
-									"required": [
-										"url"
-									],
-									"additionalProperties": false
-								}
-							]
+							"$ref": "#/$defs/stat-grid"
 						},
 						"type": {
 							"const": "stat-grid"
@@ -1789,14 +1594,7 @@
 					"type": "object",
 					"properties": {
 						"data": {
-							"anyOf": [
-								{
-									"$ref": "#/$defs/tree"
-								},
-								{
-									"$ref": "#/$defs/lazy"
-								}
-							]
+							"$ref": "#/$defs/tree"
 						},
 						"type": {
 							"const": "tree"

@@ -9,6 +9,8 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **`xiri-linechart` uses `color` from its settings** for lines without their own colour (xiri-go `LineChart.Color`);
+  it was ignored before.
 - **`goto` and `refresh: "page"` keep query and fragment.** The response handler (also the `refresh: "table"` fallback
   without a table), form `goto`, stepper `goto` and the dialog `link` action navigated with `router.navigate( [ url ] )`,
   which encodes `?a=1#x` into the path segment (`/page%3Fa%3D1%23x`). They now use `router.navigateByUrl( url )`.

@@ -22,6 +22,7 @@ export interface XiriLineChartSettings {
 	smooth?: boolean;
 	compact?: boolean;
 	xLabelRotate?: number;   // rotate x-axis labels by degrees (-90..90), 90 = vertical
+	color?: XiriColor;       // default colour of lines without their own
 }
 
 @Component( {
@@ -57,7 +58,7 @@ export class XiriLineChartComponent {
 		const labels = s.xLabels ?? [];
 
 		const series = lines.map( ( line, i ) => {
-			const color = resolveColor( line.color, seriesColor( i ) );
+			const color = resolveColor( line.color ?? s.color, seriesColor( i ) );
 			return {
 				type: 'line',
 				name: line.name,

@@ -90,8 +90,7 @@ const parity: Record<string, true> = {
 	spacer: true, // kein Settings-Interface: Inline-Primitive im dyncomponent-Template, data ist null
 	container: true, // kein Settings-Interface: Inline-Primitive im dyncomponent-Template (rendert components)
 	barchart: true satisfies SameKeys<XiriBarchartData, XiriBarChartSettings>,
-	// Fund: Go sendet 'color' (LineChart.Color, Default-Farbe der Linien), xiri-ng ignoriert ihn
-	linechart: true satisfies SameKeys<Omit<XiriLinechartData, 'color'>, XiriLineChartSettings>,
+	linechart: true satisfies SameKeys<XiriLinechartData, XiriLineChartSettings>,
 	piechart: true satisfies SameKeys<XiriPiechartData, XiriPieChartSettings>,
 	gaugechart: true satisfies SameKeys<XiriGaugechartData, XiriGaugeChartSettings>,
 	bulletchart: true satisfies SameKeys<XiriBulletchartData, XiriBulletChartSettings>,

@@ -1,9 +1,0 @@
-{
-	"data": {
-		"header": "Status",
-		"reload": null,
-		"url": "/api/Status/Verteilung"
-	},
-	"display": null,
-	"type": "multiprogress"
-}

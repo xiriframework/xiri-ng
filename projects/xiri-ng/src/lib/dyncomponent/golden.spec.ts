@@ -25,8 +25,6 @@ const readGolden = ( file: string ): XiriDynData => JSON.parse( readFileSync( jo
 
 // Wie `rendererless` in xiri-go component/core/types_test.go: Go-Builder ohne @case, Host-Apps rendern per Template.
 const RENDERERLESS = [ 'tachotime' ];
-// Fund: Diese Charts laden nicht über url nach und stürzen mit data {url, reload} ab (Plan seturl-nachladen).
-const URL_CRASHES = [ 'calendar--url.json', 'gantt--url.json', 'heatmap--url.json', 'sankey--url.json' ];
 
 @Component( {
 	selector: 'xiri-golden-host',
@@ -62,7 +60,7 @@ describe( 'Golden-Files aus xiri-go', () => {
 		expect( missing, `Golden fehlt für: ${ missing.join( ', ' ) }` ).toEqual( [] );
 	} );
 
-	const rendered = goldenFiles.filter( f => !RENDERERLESS.includes( readGolden( f ).type ) && !URL_CRASHES.includes( f ) );
+	const rendered = goldenFiles.filter( f => !RENDERERLESS.includes( readGolden( f ).type ) );
 	it.each( rendered )( '%s rendert ohne Fehler', async file => {
 		const errors = vi.spyOn( console, 'error' );
 		TestBed.configureTestingModule( {
