@@ -140,11 +140,41 @@ describe( 'theming mixins', () => {
 		expect( block ).toContain( 'background-color: var(--xiri-surface-background, var(--surface))' );
 	} );
 
+	// The declaration block of the first rule whose selector list contains `selector`.
+	const rule = ( selector: string ) =>
+		[ ...css.matchAll( /([^{}]+)\{([^}]*)\}/g ) ]
+			.find( m => m[ 1 ].split( ',' ).some( s => s.trim() === selector ) )?.[ 2 ] ?? '';
+
 	// Tags tonal like the status badge: tinted surface, theme text colour, works in light and dark.
 	it( 'renders coloured display chips tonal instead of saturated', () => {
-		const block = css.match( /\.xiri-chip-display\.blue \{[^}]*\}/ )?.[ 0 ] ?? '';
+		const block = rule( '.xiri-chip-display.purple' );
 		expect( block ).toContain( 'color-mix(in srgb,' );
 		expect( block ).toContain( 'color: var(--on-surface)' );
+	} );
+
+	// Table chips and description-list badges share xiri-status' tokens; old colour names keep working.
+	it( 'maps status colour names of chips and badges onto the status tokens', () => {
+		const tones: Record<string, string> = {
+			error: 'var(--error)', warn: 'var(--error)', red: 'var(--error)',
+			warning: 'var(--color-warning)', yellow: 'var(--color-warning)', orange: 'var(--color-warning)',
+			success: 'var(--color-success)', green: 'var(--color-success)',
+			info: 'var(--color-info)', blue: 'var(--color-info)',
+			neutral: 'var(--on-surface-variant', gray: 'var(--on-surface-variant'
+		};
+		for ( const [ name, token ] of Object.entries( tones ) )
+			for ( const tag of [ '.xiri-chip-display', '.dl-badge' ] ) {
+				const block = rule( `${ tag }.${ name }` );
+				expect( block, `${ tag }.${ name }` ).toContain( `color-mix(in srgb, ${ token }` );
+				expect( block, `${ tag }.${ name }` ).not.toMatch( /#[0-9a-f]{6}\s+14%/i );
+			}
+		expect( rule( '.dl-badge.gray' ) ).toContain( 'color: var(--on-surface-variant' );
+		expect( rule( '.dl-badge.red' ) ).toContain( 'color: var(--on-surface)' );
+	} );
+
+	// Colours without status meaning keep their hue, tinted the same way.
+	it( 'tints non-status colours of badges with their own hue', () => {
+		expect( rule( '.dl-badge.primary' ) ).toContain( 'color-mix(in srgb, var(--primary) 14%, var(--surface))' );
+		expect( rule( '.dl-badge.white' ) ).not.toContain( 'color-mix' );
 	} );
 
 	// Material 22 reads --mat-chip-*; the old --mdc-chip-* names silently did nothing.

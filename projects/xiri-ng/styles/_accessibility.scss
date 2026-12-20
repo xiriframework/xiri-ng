@@ -52,7 +52,8 @@ h1, h2, h3, h4, h5, h6 {
 
 	// State conveyed only via background-color would otherwise disappear;
 	// keep it legible with an explicit border.
-	.xiri-chip-display {
+	.xiri-chip-display,
+	.dl-badge {
 		border: 1px solid;
 	}
 }
