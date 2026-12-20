@@ -109,9 +109,10 @@ export class XiriFormService {
 			} as XiriFormServiceData;
 
 		} else if ( res.goto ) {
+			const goto = res.goto;
 			return {
 				done: timer( res.done ? 1000 : 0 ).pipe( map( () => {
-					this.router.navigate( [res.goto] ).then();
+					this.router.navigateByUrl( goto ).then();
 				} ) )
 			} as XiriFormServiceData;
 		} else {

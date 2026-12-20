@@ -58,7 +58,7 @@ describe( 'XiriStepperComponent', () => {
 		post: ReturnType<typeof vi.fn>;
 	};
 	let mockLocation: { back: ReturnType<typeof vi.fn> };
-	let mockRouter: { navigate: ReturnType<typeof vi.fn> };
+	let mockRouter: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
 
 	function initMocks() {
 		mockDataService = {
@@ -66,7 +66,7 @@ describe( 'XiriStepperComponent', () => {
 			post: vi.fn().mockReturnValue( of( {} ) ),
 		};
 		mockLocation = { back: vi.fn() };
-		mockRouter = { navigate: vi.fn().mockReturnValue( Promise.resolve() ) };
+		mockRouter = { navigate: vi.fn().mockReturnValue( Promise.resolve() ), navigateByUrl: vi.fn().mockReturnValue( Promise.resolve() ) };
 	}
 
 	function createFixture( settings?: XiriStepperSettings ) {
@@ -407,14 +407,14 @@ describe( 'XiriStepperComponent', () => {
 			steps[ 0 ].valid.set( true );
 
 			mockDataService.post.mockReturnValue( of( {
-				goto: '/success',
+				goto: '/success?id=5#top',
 			} ) );
 
 			( component as unknown as { checkStep( i: number ): void } ).checkStep( 0 );
 			vi.advanceTimersByTime( 1000 );
 
 			expect( component.done() ).toBe( true );
-			expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/success' ] );
+			expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith( '/success?id=5#top' );
 		} );
 
 		it( 'should show error on null response', () => {

@@ -38,13 +38,13 @@ describe('XiriCardComponent', () => {
 	let fixture: ComponentFixture<TestHostComponent>;
 	let host: TestHostComponent;
 	let mockDataService: { post: ReturnType<typeof vi.fn> };
-	let router: { navigate: ReturnType<typeof vi.fn>; url: string };
+	let router: { navigateByUrl: ReturnType<typeof vi.fn>; url: string };
 
 	beforeEach(async () => {
 		mockDataService = {
 			post: vi.fn().mockReturnValue(of({})),
 		};
-		router = { navigate: vi.fn().mockResolvedValue(true), url: '/current' };
+		router = { navigateByUrl: vi.fn().mockResolvedValue(true), url: '/current' };
 
 		await TestBed.configureTestingModule({
 			imports: [TestHostComponent],
@@ -426,7 +426,7 @@ describe('XiriCardComponent', () => {
 			expect(loads()).toBe(2);
 			expect(fixture.nativeElement.querySelector('mat-card-subtitle').textContent).toContain('Stand 2');
 			expect(fixture.nativeElement.querySelector('xiri-skeleton')).toBeNull();
-			expect(router.navigate).not.toHaveBeenCalled();
+			expect(router.navigateByUrl).not.toHaveBeenCalled();
 		});
 
 		it('funktioniert auch über einen Bottom-Button', async () => {
@@ -509,7 +509,7 @@ describe('XiriCardComponent', () => {
 			await settle();
 
 			expect(loads).toBe(2);
-			expect(router.navigate).not.toHaveBeenCalled();
+			expect(router.navigateByUrl).not.toHaveBeenCalled();
 		});
 
 		it('lädt die Seite neu, wenn keine Card mit url über ihr liegt', () => {
@@ -518,7 +518,7 @@ describe('XiriCardComponent', () => {
 
 			comp().reloadPanel();
 
-			expect(router.navigate).toHaveBeenCalledWith(['/current']);
+			expect(router.navigateByUrl).toHaveBeenCalledWith( '/current' );
 			expect(mockDataService.post).not.toHaveBeenCalled();
 		});
 

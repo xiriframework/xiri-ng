@@ -135,8 +135,8 @@
 	}
 
 	&.up {
-		color: var(--color-success, #2ECC71);
-		background-color: color-mix(in srgb, var(--color-success, #2ECC71) 10%, transparent);
+		color: var(--color-success, #1C7D45);
+		background-color: color-mix(in srgb, var(--color-success, #1C7D45) 10%, transparent);
 	}
 
 	&.down {

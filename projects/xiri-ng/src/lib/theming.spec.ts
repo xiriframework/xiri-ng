@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import * as sass from 'sass';
+// @ts-expect-error - node:fs ist zur Laufzeit vorhanden, aber nicht typisiert (spec-tsconfig setzt `types: []`)
+import { readdirSync, readFileSync } from 'node:fs';
 
 // WCAG contrast ratio of two CSS colours given as #rgb, #rrggbb or a few keywords.
 function contrast( a: string, b: string ): number {
@@ -173,5 +175,28 @@ describe( 'theming mixins', () => {
 	it( 'hides the snackbar icon ligature from screen readers', () => {
 		for ( const name of [ 'check_circle', 'error', 'info', 'warning' ] )
 			expect( css, name ).toMatch( new RegExp( `content: "${ name }"\\s*/\\s*""` ) );
+	} );
+
+	// Success steht als Text auf hellen Flächen (Done, Dialog, Stat-Trend auf 10 % Tönung) und als Fläche unter --on-success.
+	it( 'gives success at least 4.5:1 as text on white and under --on-success in light mode', () => {
+		const success = root.match( /--color-success:\s*([^;]+);/ )![ 1 ];
+		const onSuccess = root.match( /--on-success:\s*([^;]+);/ )![ 1 ];
+		expect( contrast( success, 'white' ) ).toBeGreaterThanOrEqual( 4.5 );
+		expect( contrast( success, onSuccess ) ).toBeGreaterThanOrEqual( 4.5 );
+	} );
+
+	it( 'gives the darkgray variant at least 4.5:1 against white', () => {
+		const darkgray = css.match( /\.darkgray \{\s*color:\s*([^;]+);/ )![ 1 ];
+		expect( contrast( darkgray, 'white' ) ).toBeGreaterThanOrEqual( 4.5 );
+	} );
+
+	// Die Fallbacks greifen ohne Theme; sie dürfen nicht hinter den Theme-Wert zurückfallen.
+	it( 'uses an AA success colour as fallback in every component stylesheet', () => {
+		const files = readdirSync( 'projects/xiri-ng/src/lib', { recursive: true, encoding: 'utf8' } ).filter( ( f: string ) => f.endsWith( '.scss' ) );
+		const fallbacks = files.flatMap( ( f: string ) => [ ...readFileSync( `projects/xiri-ng/src/lib/${ f }`, 'utf8' )
+			.matchAll( /var\(--color-success,\s*(#[0-9a-f]{3,6})\)/gi ) ].map( m => [ f, m[ 1 ] ] ) );
+		expect( fallbacks.length ).toBeGreaterThan( 0 );
+		for ( const [ file, color ] of fallbacks )
+			expect( contrast( color, 'white' ), file ).toBeGreaterThanOrEqual( 4.5 );
 	} );
 } );

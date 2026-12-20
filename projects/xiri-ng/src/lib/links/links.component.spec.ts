@@ -32,11 +32,11 @@ describe('XiriLinksComponent', () => {
 	let fixture: ComponentFixture<TestHostComponent>;
 	let host: TestHostComponent;
 	let mockDialog: { open: ReturnType<typeof vi.fn> };
-	let mockRouter: { navigate: ReturnType<typeof vi.fn>; url: string };
+	let mockRouter: { navigateByUrl: ReturnType<typeof vi.fn>; url: string };
 
 	beforeEach(async () => {
 		mockDialog = { open: vi.fn() };
-		mockRouter = { navigate: vi.fn().mockReturnValue(Promise.resolve(true)), url: '/current' };
+		mockRouter = { navigateByUrl: vi.fn().mockReturnValue(Promise.resolve(true)), url: '/current' };
 
 		await TestBed.configureTestingModule({
 			imports: [TestHostComponent],
@@ -134,7 +134,7 @@ describe('XiriLinksComponent', () => {
 		afterClosedSubject.next({ page: 'refresh' });
 		afterClosedSubject.complete();
 
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/current']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/current' );
 	});
 
 	it('should navigate on dialog close with refresh page', () => {
@@ -148,7 +148,7 @@ describe('XiriLinksComponent', () => {
 		afterClosedSubject.next({ refresh: 'page' });
 		afterClosedSubject.complete();
 
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/current']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/current' );
 	});
 
 	// Dialog-Antworten laufen wie beim Button durch den ResponseHandler, nicht nur refresh page.
@@ -163,7 +163,7 @@ describe('XiriLinksComponent', () => {
 		afterClosedSubject.next({ goto: '/neu/42' });
 		afterClosedSubject.complete();
 
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/neu/42']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/neu/42' );
 	});
 
 	it('should reload the page on dialog close with refresh table', () => {
@@ -177,7 +177,7 @@ describe('XiriLinksComponent', () => {
 		afterClosedSubject.next({ refresh: 'table' });
 		afterClosedSubject.complete();
 
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/current']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/current' );
 	});
 
 	it('should reload the surrounding panel on dialog close with refresh panel', () => {
@@ -202,7 +202,7 @@ describe('XiriLinksComponent', () => {
 		afterClosedSubject.next({ refresh: 'panel' });
 
 		expect(panelHost.reloadPanel).toHaveBeenCalledTimes(1);
-		expect(mockRouter.navigate).not.toHaveBeenCalled();
+		expect(mockRouter.navigateByUrl).not.toHaveBeenCalled();
 	});
 
 	it('should not navigate on dialog close with null result', () => {
@@ -216,7 +216,7 @@ describe('XiriLinksComponent', () => {
 		afterClosedSubject.next(null);
 		afterClosedSubject.complete();
 
-		expect(mockRouter.navigate).not.toHaveBeenCalled();
+		expect(mockRouter.navigateByUrl).not.toHaveBeenCalled();
 	});
 
 	it('should close dialog on destroy', () => {

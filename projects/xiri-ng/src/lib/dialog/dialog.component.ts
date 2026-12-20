@@ -393,7 +393,7 @@ export class XiriDialogComponent implements OnDestroy {
 			// opens its own tab. openTab() must run here, inside the click.
 			this.download( data, data !== null && button.target === '_blank' ? this.downloadService.openTab() : null );
 		} else if ( button.action == 'link' ) {
-			this.router.navigate( [ button.url ] ).then();
+			this.router.navigateByUrl( button.url ?? '' ).then();
 		} else if ( button.action == 'href' ) {
 			const url = button.url ?? '';
 			if ( isSafeHref( url ) )

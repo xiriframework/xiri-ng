@@ -7,6 +7,15 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`goto` and `refresh: "page"` keep query and fragment.** The response handler (also the `refresh: "table"` fallback
+  without a table), form `goto`, stepper `goto` and the dialog `link` action navigated with `router.navigate( [ url ] )`,
+  which encodes `?a=1#x` into the path segment (`/page%3Fa%3D1%23x`). They now use `router.navigateByUrl( url )`.
+- **Contrast of `success` and `darkgray` (WCAG AA).** `$color-success` `#2ECC71` → `#1C7D45` (2.1:1 → 5.2:1 on white;
+  also the fallback in done, dialog, stat and multi-stat), light `--on-success` `#002110` → `white`, `$color-darkgray`
+  `#7F8C8D` → `#6B7778` (3.5:1 → 4.6:1 with white text). Same hue, darker. `$color-green` keeps `#2ECC71`.
+
 ### Changed
 
 - **Stability policy from 1.0** (README "Stability"). `release.sh` stops when the public API loses lines from

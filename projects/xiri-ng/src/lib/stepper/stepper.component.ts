@@ -258,9 +258,10 @@ export class XiriStepperComponent implements OnInit {
 							this.stepper().selectedIndex = nextIndex;
 						}, 0 )
 					} else if ( res.goto ) {
+						const goto = res.goto;
 						this.done.set( true );
 						setTimeout( () => {
-							this.router.navigate( [ res.goto ] ).then();
+							this.router.navigateByUrl( goto ).then();
 						}, 1000 );
 					}
 				},

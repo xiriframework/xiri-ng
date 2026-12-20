@@ -881,7 +881,7 @@ describe( 'XiriQueryComponent als Panel-Host (echter xiri-button im Ergebnis)', 
 		} );
 		if ( outer )
 			TestBed.overrideComponent( ResultHostComponent, { set: { providers: [ { provide: XIRI_PANEL_HOST, useValue: outer } ] } } );
-		navigate = vi.spyOn( TestBed.inject( Router ), 'navigate' ).mockResolvedValue( true );
+		navigate = vi.spyOn( TestBed.inject( Router ), 'navigateByUrl' ).mockResolvedValue( true );
 		fixture = TestBed.createComponent( ResultHostComponent );
 		if ( settings )
 			fixture.componentInstance.settings.set( settings );

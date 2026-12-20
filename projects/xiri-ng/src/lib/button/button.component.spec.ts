@@ -46,7 +46,7 @@ describe('XiriButtonComponent', () => {
 	let mockDataService: { post: ReturnType<typeof vi.fn>; get: ReturnType<typeof vi.fn>; postFileResponse: ReturnType<typeof vi.fn> };
 	let mockDownloadService: { download: ReturnType<typeof vi.fn>; openTab: ReturnType<typeof vi.fn> };
 	let mockDialog: { open: ReturnType<typeof vi.fn> };
-	let mockRouter: { navigate: ReturnType<typeof vi.fn>; url: string };
+	let mockRouter: { navigateByUrl: ReturnType<typeof vi.fn>; url: string };
 	let mockLocation: { back: ReturnType<typeof vi.fn> };
 	let mockSnackbar: { error: ReturnType<typeof vi.fn> };
 
@@ -58,7 +58,7 @@ describe('XiriButtonComponent', () => {
 		};
 		mockDownloadService = { download: vi.fn(), openTab: vi.fn().mockReturnValue(null) };
 		mockDialog = { open: vi.fn() };
-		mockRouter = { navigate: vi.fn().mockReturnValue(Promise.resolve(true)), url: '/current' };
+		mockRouter = { navigateByUrl: vi.fn().mockReturnValue(Promise.resolve(true)), url: '/current' };
 		mockLocation = { back: vi.fn() };
 		mockSnackbar = { error: vi.fn() };
 
@@ -229,7 +229,7 @@ describe('XiriButtonComponent', () => {
 		const buttonEl = fixture.nativeElement.querySelector('xiri-buttonstyle');
 		buttonEl?.click();
 
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/new-page']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/new-page' );
 	});
 
 	it('should open dialog for dialog action', () => {
@@ -604,7 +604,7 @@ describe('XiriButtonComponent', () => {
 			fixture.nativeElement.querySelector('xiri-buttonstyle')?.click();
 			vi.advanceTimersByTime(2000);
 
-			expect(mockRouter.navigate).toHaveBeenCalledWith(['/done-page']);
+			expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/done-page' );
 			expect(host.lastResult!.done).toBe(true);
 
 			const calls = mockDataService.get.mock.calls.length;
@@ -760,8 +760,8 @@ describe('XiriButtonComponent', () => {
 
 		fixture.nativeElement.querySelector('xiri-buttonstyle')?.click();
 
-		expect(mockRouter.navigate).toHaveBeenCalledTimes(1);
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/current']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledTimes(1);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/current' );
 		expect(warn).not.toHaveBeenCalled();
 		warn.mockRestore();
 	});
@@ -776,8 +776,8 @@ describe('XiriButtonComponent', () => {
 		afterClosedSubject.next({ done: true, refresh: 'panel' });
 		afterClosedSubject.complete();
 
-		expect(mockRouter.navigate).toHaveBeenCalledTimes(1);
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/current']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledTimes(1);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/current' );
 	});
 
 	it('lädt bei refresh:table ohne umschließende Tabelle die Seite genau einmal neu', () => {
@@ -787,8 +787,8 @@ describe('XiriButtonComponent', () => {
 
 		fixture.nativeElement.querySelector('xiri-buttonstyle')?.click();
 
-		expect(mockRouter.navigate).toHaveBeenCalledTimes(1);
-		expect(mockRouter.navigate).toHaveBeenCalledWith(['/current']);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledTimes(1);
+		expect(mockRouter.navigateByUrl).toHaveBeenCalledWith( '/current' );
 	});
 
 	it('navigiert nicht, wenn der Dialog ohne Ergebnis geschlossen wird', () => {
@@ -802,7 +802,7 @@ describe('XiriButtonComponent', () => {
 		afterClosedSubject.complete();
 
 		expect(mockDialog.open).toHaveBeenCalledTimes(1);
-		expect(mockRouter.navigate).not.toHaveBeenCalled();
+		expect(mockRouter.navigateByUrl).not.toHaveBeenCalled();
 	});
 });
 
@@ -811,13 +811,13 @@ describe('XiriButtonComponent im Panel', () => {
 	let host: TestHostComponent;
 	let mockDataService: { post: ReturnType<typeof vi.fn>; get: ReturnType<typeof vi.fn>; postFileResponse: ReturnType<typeof vi.fn> };
 	let mockDialog: { open: ReturnType<typeof vi.fn> };
-	let mockRouter: { navigate: ReturnType<typeof vi.fn>; url: string };
+	let mockRouter: { navigateByUrl: ReturnType<typeof vi.fn>; url: string };
 	let panelHost: { reloadPanel: ReturnType<typeof vi.fn> };
 
 	beforeEach(async () => {
 		mockDataService = { post: vi.fn(), get: vi.fn(), postFileResponse: vi.fn() };
 		mockDialog = { open: vi.fn() };
-		mockRouter = { navigate: vi.fn().mockReturnValue(Promise.resolve(true)), url: '/current' };
+		mockRouter = { navigateByUrl: vi.fn().mockReturnValue(Promise.resolve(true)), url: '/current' };
 		panelHost = { reloadPanel: vi.fn() };
 		await TestBed.configureTestingModule({
 			imports: [TestHostComponent],
@@ -847,7 +847,7 @@ describe('XiriButtonComponent im Panel', () => {
 		fixture.nativeElement.querySelector('xiri-buttonstyle')?.click();
 
 		expect(panelHost.reloadPanel).toHaveBeenCalledTimes(1);
-		expect(mockRouter.navigate).not.toHaveBeenCalled();
+		expect(mockRouter.navigateByUrl).not.toHaveBeenCalled();
 	});
 
 	it('ruft reloadPanel, wenn ein Dialog mit refresh:panel schließt', () => {

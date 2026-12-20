@@ -11,7 +11,7 @@ $color-gray-900: #212529;
 
 // Semantic colors
 $color-danger:  #E74C3C;
-$color-success: #2ECC71;
+$color-success: #1C7D45; // Farbton von #2ECC71, auf WCAG AA (5,2:1 auf Weiß) abgedunkelt
 $color-info:    #17A2B8;
 $color-warning: #B07700;
 
@@ -24,7 +24,7 @@ $color-blue:      #3498DB;
 $color-purple:    #9B59B6;
 $color-gray:      #95A5A6;
 $color-lightgray: #BDC3C7;
-$color-darkgray:  #7F8C8D;
+$color-darkgray:  #6B7778; // Farbton von #7F8C8D, auf WCAG AA (4,6:1 mit Weiß) abgedunkelt
 $color-orange:    #E67E22;
 
 // Color variants map: (name: (bg-color, text-color))

@@ -12,7 +12,7 @@ import { XiriButton } from '../button/button.component';
 describe( 'XiriFormService', () => {
 	let service: XiriFormService;
 	let dataService: { get: ReturnType<typeof vi.fn>; post: ReturnType<typeof vi.fn> };
-	let router: { navigate: ReturnType<typeof vi.fn> };
+	let router: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
 	let sessionStorage: { get: ReturnType<typeof vi.fn>; set: ReturnType<typeof vi.fn>; getTimeout: ReturnType<typeof vi.fn> };
 
 	beforeEach( () => {
@@ -22,6 +22,7 @@ describe( 'XiriFormService', () => {
 		};
 		router = {
 			navigate: vi.fn().mockReturnValue( Promise.resolve( true ) ),
+			navigateByUrl: vi.fn().mockReturnValue( Promise.resolve( true ) ),
 		};
 		sessionStorage = {
 			get: vi.fn().mockReturnValue( null ),
@@ -273,7 +274,7 @@ describe( 'XiriFormService', () => {
 		it( 'should return done observable with goto navigation', () => {
 			return new Promise<void>( ( resolve ) => {
 				const res = {
-					goto: '/dashboard',
+					goto: '/dashboard?tab=2#top',
 					done: false,
 				};
 
@@ -281,7 +282,7 @@ describe( 'XiriFormService', () => {
 
 				expect( result.done ).toBeTruthy();
 				result.done!.subscribe( () => {
-					expect( router.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
+					expect( router.navigateByUrl ).toHaveBeenCalledWith( '/dashboard?tab=2#top' );
 					resolve();
 				} );
 			} );
@@ -290,7 +291,7 @@ describe( 'XiriFormService', () => {
 		it( 'should return done observable with delay when done is true and goto', () => {
 			return new Promise<void>( ( resolve ) => {
 				const res = {
-					goto: '/dashboard',
+					goto: '/dashboard?tab=2#top',
 					done: true,
 				};
 
@@ -298,7 +299,7 @@ describe( 'XiriFormService', () => {
 
 				expect( result.done ).toBeTruthy();
 				result.done!.subscribe( () => {
-					expect( router.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
+					expect( router.navigateByUrl ).toHaveBeenCalledWith( '/dashboard?tab=2#top' );
 					resolve();
 				} );
 			} );
@@ -315,6 +316,7 @@ describe( 'XiriFormService', () => {
 				expect( result.done ).toBeTruthy();
 				result.done!.subscribe( () => {
 					expect( router.navigate ).not.toHaveBeenCalled();
+					expect( router.navigateByUrl ).not.toHaveBeenCalled();
 					resolve();
 				} );
 			} );

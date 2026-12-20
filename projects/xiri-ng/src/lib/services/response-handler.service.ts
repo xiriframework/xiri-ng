@@ -50,16 +50,17 @@ export class XiriResponseHandlerService {
 		if ( !result )
 			return;
 		const res = result as XiriHandlerResponse;
+		// navigateByUrl statt navigate( [ url ] ): navigate kodiert Query und Fragment als Teil eines Pfadsegments.
 		// goto zuerst: Eine InlineEdit-Antwort kann refresh und goto tragen, ein Refresh vor dem Verlassen wäre verschwendet.
 		if ( res.goto )
-			this.router.navigate( [ res.goto ] ).then();
+			this.router.navigateByUrl( res.goto ).then();
 		else if ( res.page == 'refresh' || res.refresh == 'page' )
-			this.router.navigate( [ this.router.url ] ).then();
+			this.router.navigateByUrl( this.router.url ).then();
 		else if ( res.table == 'refresh' || res.refresh == 'table' ) {
 			if ( callbacks?.onTableRefresh )
 				callbacks.onTableRefresh();
 			else
-				this.router.navigate( [ this.router.url ] ).then();
+				this.router.navigateByUrl( this.router.url ).then();
 		}
 		else if ( res.refresh == 'panel' )
 			callbacks?.onPanelRefresh?.();

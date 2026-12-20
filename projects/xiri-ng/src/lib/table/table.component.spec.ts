@@ -1700,7 +1700,7 @@ describe( 'XiriTableComponent', () => {
 						...( panelHost ? [ { provide: XIRI_PANEL_HOST, useValue: panelHost } ] : [] ),
 					],
 				} );
-				navigate = vi.spyOn( TestBed.inject( Router ), 'navigate' ).mockResolvedValue( true );
+				navigate = vi.spyOn( TestBed.inject( Router ), 'navigateByUrl' ).mockResolvedValue( true );
 				mockDataService.post.mockReturnValue( of( { done: true, refresh: 'panel' } ) );
 				fixture = TestBed.createComponent( TestHostComponent );
 				host = fixture.componentInstance;
@@ -1757,7 +1757,7 @@ describe( 'XiriTableComponent', () => {
 						...( panelHost ? [ { provide: XIRI_PANEL_HOST, useValue: panelHost } ] : [] ),
 					],
 				} );
-				navigate = vi.spyOn( TestBed.inject( Router ), 'navigate' ).mockResolvedValue( true );
+				navigate = vi.spyOn( TestBed.inject( Router ), 'navigateByUrl' ).mockResolvedValue( true );
 				mockDataService.post.mockImplementation( ( url: string ) => of( url === '/rows' ? { data: tableRows } : response ) );
 				mockDialog.open.mockReturnValue( { afterClosed: () => of( response ), close: vi.fn() } );
 				fixture = TestBed.createComponent( TestHostComponent );
@@ -1868,7 +1868,7 @@ describe( 'XiriTableComponent', () => {
 			it( 'navigiert bei goto genau einmal', () => {
 				clickHeaderButton( 'api', { done: true, goto: '/next' } );
 				expect( navigate ).toHaveBeenCalledTimes( 1 );
-				expect( navigate ).toHaveBeenCalledWith( [ '/next' ] );
+				expect( navigate ).toHaveBeenCalledWith( '/next' );
 			} );
 
 			it( 'lädt bei refresh:table aus einer Zeilen-Aktion einer statischen Tabelle genau einmal die Seite', () => {
