@@ -38,7 +38,7 @@ describe( 'XiriDialogComponent', () => {
 		getConfigApi: ReturnType<typeof vi.fn>;
 	};
 	let mockSnackbar: { error: ReturnType<typeof vi.fn> };
-	let mockRouter: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
+	let mockRouter: { navigateByUrl: ReturnType<typeof vi.fn> };
 	let mockBreakpointObserver: { observe: ReturnType<typeof vi.fn>; isMatched: ReturnType<typeof vi.fn> };
 	let mockDownloadService: { download: ReturnType<typeof vi.fn>; openTab: ReturnType<typeof vi.fn> };
 
@@ -56,7 +56,7 @@ describe( 'XiriDialogComponent', () => {
 			getConfigApi: vi.fn().mockReturnValue( '/api/' ),
 		};
 		mockSnackbar = { error: vi.fn() };
-		mockRouter = { navigate: vi.fn().mockReturnValue( Promise.resolve() ), navigateByUrl: vi.fn().mockReturnValue( Promise.resolve() ) };
+		mockRouter = { navigateByUrl: vi.fn().mockReturnValue( Promise.resolve() ) };
 		mockBreakpointObserver = {
 			observe: vi.fn().mockReturnValue( of( { matches: false } ) ),
 			isMatched: vi.fn().mockReturnValue( false ),

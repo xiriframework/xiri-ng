@@ -88,10 +88,15 @@ export class XiriQueryComponent implements OnInit, XiriPanelHost, XiriQueryHost 
 	private parentPanel = inject( XIRI_PANEL_HOST, { optional: true } );
 	// Panel-Host nur für das Ergebnis, nicht für die eigene View: Antworten der Filterleiste gehen zusätzlich an
 	// clickedButton() und würden ein neu geladenes Ergebnis überschreiben. Das Ergebnis-Template ist außerhalb
-	// deklariert und bekommt den Injector deshalb per ngTemplateOutlet.
-	protected readonly resultInjector = Injector.create( {
-		providers: [ { provide: XIRI_PANEL_HOST, useValue: this }, { provide: XIRI_QUERY_HOST, useValue: this } ],
+	// deklariert und bekommt den Injector deshalb per ngTemplateOutlet. Den Query-Host (Filterzustand) bekommen auch
+	// die festen dyn-Inhalte, denn sie erhalten den Filter genauso.
+	protected readonly dynInjector = Injector.create( {
+		providers: [ { provide: XIRI_QUERY_HOST, useValue: this } ],
 		parent:    inject( Injector ),
+	} );
+	protected readonly resultInjector = Injector.create( {
+		providers: [ { provide: XIRI_PANEL_HOST, useValue: this } ],
+		parent:    this.dynInjector,
 	} );
 
 	settings = input.required<XiriQuerySettings>();

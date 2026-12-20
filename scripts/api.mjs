@@ -26,7 +26,8 @@ export function normalize( dts ) {
 		if ( ng ) {
 			const input = line.match( /^"([^"]+)": \{$/ );
 			const prop = line.match( /^"(alias|required)": (.+);$/ );
-			const output = line.match( /^"([^"]+)": "[^"]*";$/ );
+			// Outputs: "Property": "öffentlicher Name"; Templates binden den öffentlichen Namen.
+			const output = line.match( /^"[^"]+": "([^"]*)";$/ );
 			if ( input ) {
 				ng.input = input[ 1 ];
 			} else if ( prop?.[ 1 ] === 'alias' ) {
@@ -81,8 +82,13 @@ export function normalize( dts ) {
 		if ( line.startsWith( 'export ' ) ) {
 			lines.add( `export ${ m[ 2 ] }` );
 		}
-		// Klassen und Interfaces: Kopf ohne extends/implements, sonst schlägt jedes neue implements an.
+		// Klassen und Interfaces: Kopf ohne extends/implements, sonst schlägt jedes neue implements an. extends eigene
+		// Zeile: Entfernen verliert geerbte API, Hinzufügen nicht.
 		lines.add( /^(class|interface|enum|namespace)$/.test( m[ 1 ] ) ? decl : head );
+		const base = /^(class|interface)$/.test( m[ 1 ] ) && head.match( / extends (.+?)(?: implements .*)? \{$/ );
+		if ( base ) {
+			lines.add( `${ decl } :: extends ${ base[ 1 ] }` );
+		}
 	}
 	return [ ...lines ].sort();
 }

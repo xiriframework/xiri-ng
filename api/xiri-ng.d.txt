@@ -670,6 +670,7 @@ class XiriListComponent :: selector "xiri-list"
 class XiriListComponent :: settings: import("@angular/core").InputSignal<XiriListSettings>;
 class XiriLocalStorageService
 class XiriLocalStorageService :: constructor();
+class XiriLocalStorageService :: extends XiriStorageServiceBase
 class XiriLocaleService
 class XiriLocaleService :: chatLabels(): XiriChatLabels;
 class XiriLocaleService :: constructor();
@@ -761,6 +762,7 @@ class XiriQueryComponent :: filterData: import("@angular/core").WritableSignal<R
 class XiriQueryComponent :: formChanged(event: XiriQueryFormChangeEvent): void;
 class XiriQueryComponent :: formFields: import("@angular/core").WritableSignal<XiriFormField[] | null>;
 class XiriQueryComponent :: formValid: import("@angular/core").WritableSignal<boolean>;
+class XiriQueryComponent :: hasActiveFilters: import("@angular/core").Signal<boolean>;
 class XiriQueryComponent :: input "count" alias "count"
 class XiriQueryComponent :: input "dyncomponent" alias "dyncomponent"
 class XiriQueryComponent :: input "settings" alias "settings"
@@ -958,6 +960,7 @@ class XiriSelectDirective :: toggleSelectAll(selectAll: boolean, control: Abstra
 class XiriSelectDirective :: values: import("@angular/core").InputSignal<XiriFormFieldSelectOption[]>;
 class XiriSessionStorageService
 class XiriSessionStorageService :: constructor();
+class XiriSessionStorageService :: extends XiriStorageServiceBase
 class XiriSidenavComponent
 class XiriSidenavComponent :: constructor();
 class XiriSidenavComponent :: fields: XiriNavigationField[];
@@ -1120,6 +1123,7 @@ class XiriTableComponent :: get treeEnabled(): boolean;
 class XiriTableComponent :: get treeHasAddSub(): boolean;
 class XiriTableComponent :: get treeShowCounts(): boolean;
 class XiriTableComponent :: getEditableOptions(column: XiriTableField): {
+class XiriTableComponent :: hasActiveFilter(): boolean;
 class XiriTableComponent :: inlineEdit: XiriTableInlineEditService;
 class XiriTableComponent :: input "dyncomponent" alias "dyncomponent"
 class XiriTableComponent :: input "filterData" alias "filterData"
@@ -1152,18 +1156,21 @@ class XiriTableComponent :: protected _changeDetectorRef: ChangeDetectorRef;
 class XiriTableComponent :: protected _displayeddata: readonly XiriTableRow[];
 class XiriTableComponent :: protected readonly csvButton: XiriButton;
 class XiriTableComponent :: protected readonly excelButton: XiriButton;
+class XiriTableComponent :: protected readonly noResultsState: XiriEmptyStateSettings;
 class XiriTableComponent :: refreshTable(): void;
 class XiriTableComponent :: reload(): void;
 class XiriTableComponent :: reorderDrop(event: CdkDragDrop<unknown>): void;
 class XiriTableComponent :: reorderStarted(event: CdkDragStart): void;
 class XiriTableComponent :: reordering: import("@angular/core").WritableSignal<boolean>;
 class XiriTableComponent :: required inputs [settings]
+class XiriTableComponent :: resetFilters(): void;
 class XiriTableComponent :: row: XiriTableRow;
 class XiriTableComponent :: saveCall(event: MouseEvent, button: XiriButton, row: XiriTableRow, url: string): void;
 class XiriTableComponent :: saveCallCheck(button: XiriButton, row: XiriTableRow): boolean;
 class XiriTableComponent :: saveInlineEdit(row: XiriTableRow, column: XiriTableField): void;
 class XiriTableComponent :: saveInputData(): void;
 class XiriTableComponent :: searchDo($event: string): void;
+class XiriTableComponent :: searchReset: import("@angular/core").WritableSignal<number>;
 class XiriTableComponent :: searchText: string;
 class XiriTableComponent :: searchTextInit: string;
 class XiriTableComponent :: selectAllResults(): void;
@@ -1309,6 +1316,7 @@ const FALLBACK_COLORS: string[];
 const XIRI_COMPONENT_TYPES: readonly ["card", "buttonline", "table", "cardlink", "links", "form", "query", "stepper", "header", "list", "spacer", "container", "infopoint", "multiprogress", "progress", "imagetext", "tabs", "expansion", "infotext", "html", "stat", "empty-state", "timeline", "page-header", "section", "divider", "stat-grid", "multi-stat", "toolbar", "description-list", "barchart", "linechart", "piechart", "gaugechart", "bulletchart", "heatmap", "calendar", "tree", "sankey", "gantt", "radarchart", "scatterchart", "status", "callout", "chat", "markdown"];
 const XIRI_PANEL_HOST: InjectionToken<XiriPanelHost>;
 const XIRI_PROTOCOL_VERSION = 1;
+const XIRI_QUERY_HOST: InjectionToken<XiriQueryHost>;
 const XIRI_TABLE_HOST: InjectionToken<XiriTableHost>;
 const defaultXiriDataServiceConfig: XiriDataServiceConfig;
 const xiriProtocolInterceptor: HttpInterceptorFn;
@@ -1323,6 +1331,7 @@ export ThemeService
 export XIRI_COMPONENT_TYPES
 export XIRI_PANEL_HOST
 export XIRI_PROTOCOL_VERSION
+export XIRI_QUERY_HOST
 export XIRI_TABLE_HOST
 export XiriAlertComponent
 export XiriAlertConfig
@@ -1456,6 +1465,7 @@ export XiriProgressSettings
 export XiriQueryActiveFilter
 export XiriQueryComponent
 export XiriQueryFormChangeEvent
+export XiriQueryHost
 export XiriQueryResultCount
 export XiriQuerySettings
 export XiriRadarChartComponent
@@ -1779,6 +1789,7 @@ interface XiriChatPage :: cursor?: string;
 interface XiriChatPage :: hasOlder?: boolean;
 interface XiriChatPage :: messages?: XiriChatMessage[];
 interface XiriChatSettings
+interface XiriChatSettings :: extends XiriChatPage
 interface XiriChatSettings :: height?: string;
 interface XiriChatSettings :: maxLength?: number;
 interface XiriChatSettings :: placeholder?: string;
@@ -2160,6 +2171,9 @@ interface XiriQueryFormChangeEvent :: disabled?: boolean;
 interface XiriQueryFormChangeEvent :: pristine?: boolean;
 interface XiriQueryFormChangeEvent :: valid: boolean;
 interface XiriQueryFormChangeEvent :: value: Record<string, unknown> | null;
+interface XiriQueryHost
+interface XiriQueryHost :: hasActiveFilters(): boolean;
+interface XiriQueryHost :: resetFilters(): void;
 interface XiriQueryResultCount
 interface XiriQueryResultCount :: filtered: number;
 interface XiriQueryResultCount :: total?: number;

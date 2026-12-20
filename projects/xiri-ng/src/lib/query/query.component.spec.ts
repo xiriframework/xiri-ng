@@ -1006,17 +1006,30 @@ describe( 'XiriQueryComponent mit Tabelle im Ergebnis', () => {
 				{ provide: XiriSessionStorageService, useValue: { set: vi.fn(), getTimeout: vi.fn().mockReturnValue( null ) } },
 			],
 		} );
+	} );
+
+	async function create( settings?: XiriQuerySettings ) {
 		fixture = TestBed.createComponent( TableResultHostComponent );
+		if ( settings )
+			fixture.componentInstance.settings = settings;
 		fixture.detectChanges();
 		await fixture.whenStable();
 		fixture.detectChanges();
-	} );
+	}
 
 	afterEach( () => {
 		vi.unstubAllGlobals();
 	} );
 
-	it( 'zeigt „Keine Treffer“ und setzt per Button die Filter der Query zurück', () => {
+	// settings.dyn: feste Inhalte unter der Query, die den Filter bekommen - eine Tabelle dort filtert genauso.
+	it( 'zeigt „Keine Treffer“ auch für eine Tabelle aus settings.dyn', async () => {
+		await create( { fields: [ { id: 'status', type: 'text', name: 'Status', value: 'offen' } ], dyn: [ { type: 'table' } ] } );
+		const el = fixture.nativeElement as HTMLElement;
+		expect( el.querySelector( 'xiri-table xiri-empty-state .title' )?.textContent ).toContain( 'Keine Treffer' );
+	} );
+
+	it( 'zeigt „Keine Treffer“ und setzt per Button die Filter der Query zurück', async () => {
+		await create();
 		const el = fixture.nativeElement as HTMLElement;
 		expect( el.querySelector( 'xiri-table xiri-empty-state .title' )?.textContent ).toContain( 'Keine Treffer' );
 

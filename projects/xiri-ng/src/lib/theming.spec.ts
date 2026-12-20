@@ -174,7 +174,9 @@ describe( 'theming mixins', () => {
 	// Colours without status meaning keep their hue, tinted the same way.
 	it( 'tints non-status colours of badges with their own hue', () => {
 		expect( rule( '.dl-badge.primary' ) ).toContain( 'color-mix(in srgb, var(--primary) 14%, var(--surface))' );
-		expect( rule( '.dl-badge.white' ) ).not.toContain( 'color-mix' );
+		const white = rule( '.dl-badge.white' );
+		expect( white ).toMatch( /background-color: (#fff|white)/i );
+		expect( white ).not.toContain( 'color-mix' );
 	} );
 
 	// Material 22 reads --mat-chip-*; the old --mdc-chip-* names silently did nothing.

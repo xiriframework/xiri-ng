@@ -58,7 +58,7 @@ describe( 'XiriStepperComponent', () => {
 		post: ReturnType<typeof vi.fn>;
 	};
 	let mockLocation: { back: ReturnType<typeof vi.fn> };
-	let mockRouter: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
+	let mockRouter: { navigateByUrl: ReturnType<typeof vi.fn> };
 
 	function initMocks() {
 		mockDataService = {
@@ -66,7 +66,7 @@ describe( 'XiriStepperComponent', () => {
 			post: vi.fn().mockReturnValue( of( {} ) ),
 		};
 		mockLocation = { back: vi.fn() };
-		mockRouter = { navigate: vi.fn().mockReturnValue( Promise.resolve() ), navigateByUrl: vi.fn().mockReturnValue( Promise.resolve() ) };
+		mockRouter = { navigateByUrl: vi.fn().mockReturnValue( Promise.resolve() ) };
 	}
 
 	function createFixture( settings?: XiriStepperSettings ) {
