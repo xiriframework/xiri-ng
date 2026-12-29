@@ -1,4 +1,5 @@
-import { afterNextRender, inject, Injectable, Injector, signal } from '@angular/core';
+import { afterNextRender, DestroyRef, inject, Injectable, Injector, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subject, Subscription } from 'rxjs';
@@ -38,6 +39,7 @@ export class XiriTableInlineEditService {
 	private dataService = inject( XiriDataService );
 	private snackbar = inject( XiriSnackbarService );
 	private injector = inject( Injector );
+	private destroyRef = inject( DestroyRef );
 
 	editingCell = signal<{ row: XiriTableRow; field: string } | null>( null );
 	editingChipsValues = signal<string[]>( [] );
@@ -100,6 +102,11 @@ export class XiriTableInlineEditService {
 		if ( !column.editable || !this.editUrl || ( !skipSavingCheck && this.savingCell() ) )
 			return;
 		this.editSeq++;
+		// Auch wenn die neue Zelle keine Optionen lädt: eine späte Antwort der alten Zelle darf sie nicht anfassen.
+		this.editableOptionsSub?.unsubscribe();
+		this.editableOptionsSub = null;
+		this.editableOptionsLoading.set( false );
+		this.loadedEditableOptions.set( [] );
 		if ( column.cellObject && !isCellObject( row[ column.id ] as XiriTableCellValue ) )
 			row[ column.id ] = asCellObject( row[ column.id ] as XiriTableCellValue );
 		const val = row[ column.id ] as XiriTableCellValue;
@@ -118,8 +125,6 @@ export class XiriTableInlineEditService {
 
 		if ( column.editableOptionsUrl ) {
 			this.editableOptionsLoading.set( true );
-			this.loadedEditableOptions.set( [] );
-			this.editableOptionsSub?.unsubscribe();
 			const separator = column.editableOptionsUrl.includes( '?' ) ? '&' : '?';
 			const optionsUrl = column.editableOptionsUrl + separator + 'id=' + encodeURIComponent( String( row.id ) ) + '&field=' + encodeURIComponent( column.id );
 			this.editableOptionsSub = this.dataService.get( optionsUrl ).subscribe( {
@@ -293,7 +298,8 @@ export class XiriTableInlineEditService {
 				: newValue;
 		const payload = { id: row.id, field: column.id, value };
 		this.savingCell.set( { row, field: column.id } );
-		this.dataService.post( this.editUrl, payload ).pipe( takeUntil( this.abort$ ) ).subscribe( {
+		// Nicht an abort$: ein Filterwechsel darf das Speichern nicht abbrechen, savingCell bliebe sonst stehen.
+		this.dataService.post( this.editUrl, payload ).pipe( takeUntilDestroyed( this.destroyRef ) ).subscribe( {
 			next: ( raw: unknown ) => {
 				const result = raw as InlineEditResult | null;
 				this.savingCell.set( null );
@@ -332,7 +338,9 @@ export class XiriTableInlineEditService {
 				// A refresh/navigation already replaces or leaves this table; a single-cell update for another
 				// row/field does not, so the url table still reloads to get d for this cell.
 				const acted = !!( result?.refresh || result?.goto || result?.page || result?.table === 'refresh' );
-				if ( column.cellObject && !patched && !hadOwnPatch && !acted && this.hasUrl() )
+				// Ersetzte Zeile: der Load dazwischen kann den Stand vor dem Speichern gelesen haben.
+				const stale = !this.isRowLive( row ) || ( column.cellObject && !patched && !hadOwnPatch );
+				if ( stale && !acted && this.hasUrl() )
 					this.onCallReturn( { done: true, refresh: 'table' } );
 			},
 			error: ( err: unknown ) => {
