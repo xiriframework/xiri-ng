@@ -7,6 +7,8 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.11.0]
+
 ### Fixed
 
 - **CSV export: a lone `-` (empty date) no longer gets a `'` prefix.** Same rule as xiri-go.

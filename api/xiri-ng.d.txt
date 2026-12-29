@@ -770,6 +770,7 @@ class XiriQueryComponent :: loading: import("@angular/core").WritableSignal<bool
 class XiriQueryComponent :: ngOnInit(): void;
 class XiriQueryComponent :: output "filterChange"
 class XiriQueryComponent :: panelToggled(expanded: boolean): void;
+class XiriQueryComponent :: protected readonly dynInjector: import("@angular/core").DestroyableInjector;
 class XiriQueryComponent :: protected readonly resultInjector: import("@angular/core").DestroyableInjector;
 class XiriQueryComponent :: reloadPanel(): void;
 class XiriQueryComponent :: removeFilter(id: string): void;
@@ -2067,6 +2068,7 @@ interface XiriLineChartLine :: dashed?: boolean;
 interface XiriLineChartLine :: name: string;
 interface XiriLineChartLine :: values: number[];
 interface XiriLineChartSettings
+interface XiriLineChartSettings :: color?: XiriColor;
 interface XiriLineChartSettings :: compact?: boolean;
 interface XiriLineChartSettings :: lines: XiriLineChartLine[];
 interface XiriLineChartSettings :: smooth?: boolean;
