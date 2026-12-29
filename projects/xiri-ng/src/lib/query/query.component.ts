@@ -106,6 +106,8 @@ export class XiriQueryComponent implements OnInit, XiriPanelHost, XiriQueryHost 
 	filterChange = output<Record<string, unknown> | null>();
 
 	private waiter: Subject<XiriQueryFormChangeEvent> = new Subject<XiriQueryFormChangeEvent>();
+	// Der erste gültige Stand geht am waiter vorbei: ein dort noch wartendes Ereignis ist dann überholt.
+	private lastEvent: XiriQueryFormChangeEvent | null = null;
 	// true startet einen Load, false bricht den laufenden ab (Filter ungültig geworden).
 	private loader: Subject<boolean> = new Subject<boolean>();
 
@@ -180,6 +182,9 @@ export class XiriQueryComponent implements OnInit, XiriPanelHost, XiriQueryHost 
 		
 		this.waiter.pipe( debounceTime( 300 ), takeUntilDestroyed( this.destroyRef ) ).subscribe( event => {
 
+			if ( event !== this.lastEvent )
+				return;
+
 			if ( event.valid ) {
 				this.dynData.filterData = this.filterData();
 				this.filterChange.emit( this.filterData() );
@@ -232,6 +237,7 @@ export class XiriQueryComponent implements OnInit, XiriPanelHost, XiriQueryHost 
 		// wandert der normalisierte Stand mit ins Ereignis für den Debounce.
 		const { valid, value } = formState( event );
 		event = { ...event, valid, value };
+		this.lastEvent = event;
 		this.formValid.set( valid );
 		this.rawValue.set( value );
 

@@ -539,6 +539,20 @@ describe( 'XiriQueryComponent', () => {
 		} );
 	} );
 
+	describe( 'gültiger Filter kurz nach einem ungültigen Start', () => {
+		it( 'behält das Ergebnis, das wartende „ungültig“ ist überholt', async () => {
+			vi.useFakeTimers();
+			createFixture( { url: 'q', fields: [ { id: 'a', type: 'text', value: '', required: true } ] } );
+			await vi.advanceTimersByTimeAsync( 100 );
+			expect( component.formValid() ).toBe( false );
+
+			component.formFields()![ 0 ].control!.setValue( 'ok' );
+			await vi.advanceTimersByTimeAsync( 1000 );
+			expect( host.changeEvents ).toEqual( [ { a: 'ok' } ] );
+			expect( mockDataService.post ).toHaveBeenCalledTimes( 1 );
+		} );
+	} );
+
 	describe( 'ungültiger Filter nach einem Fehler', () => {
 		it( 'blendet den Fehler aus und lädt per Retry nicht mit ungültigem Filter', () => {
 			vi.useFakeTimers();
