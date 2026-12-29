@@ -138,6 +138,7 @@ export class XiriTreeselectComponent extends XiriFieldMain<XiriTreeselectId[] | 
 					},
 					error: ( err ) => {
 						console.log( 'error database-tree', err );
+						this.loading.set( false );
 						this.snackbar.error( serverMessage( err ) ?? 'Unknown Error! Please try again later' );
 						this._changeDetectorRef.markForCheck();
 					}

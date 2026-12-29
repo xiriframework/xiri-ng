@@ -47,6 +47,16 @@ describe( 'XiriTreeselectComponent – writeValue / reset', () => {
 		expect( tree.overflowY ).toBe( 'auto' );
 	} );
 
+	it( 'zeigt nach einem Ladefehler keinen Spinner mehr', () => {
+		const get = TestBed.inject( XiriDataService ).get as ReturnType<typeof vi.fn>;
+		get.mockReturnValue( throwError( () => ( { status: 500 } ) ) );
+		const failing = TestBed.createComponent( TestHostComponent );
+		failing.componentInstance.field.set( { id: 'cat', type: 'treeselect', url: 'tree' } as XiriFormField );
+		failing.detectChanges();
+		failing.detectChanges();
+		expect( failing.nativeElement.querySelector( 'mat-spinner' ) ).toBeNull();
+	} );
+
 	it( 'übernimmt den initialen FormControl-Wert in die Baum-Auswahl', () => {
 		expect( host.cmp().value ).toEqual( [ 'A' ] );
 	} );
