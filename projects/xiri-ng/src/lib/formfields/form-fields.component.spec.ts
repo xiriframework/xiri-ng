@@ -2023,6 +2023,31 @@ describe( 'XiriFormFieldsComponent', () => {
 				expect( control.valid ).toBe( true );
 			} );
 
+			// Zwei Dateien, eine scheitert: weder eine halbe Auswahl noch ein gesperrtes Formular darf bleiben.
+			it( 'meldet einen Lesefehler, leert das Feld und gibt das Formular frei', async () => {
+				const { fixture: f, host: h, component: c } = createLocalizedFixture( 'en' );
+				h.fields.set( [ { id: 'f', type: 'file', multiple: true } as XiriFormField ] );
+				f.detectChanges();
+				const control = c.formGroup.get( 'f' )!;
+
+				let started = 0;
+				const read = vi.spyOn( FileReader.prototype, 'readAsDataURL' ).mockImplementation( function( this: FileReader ) {
+					const type = ++started === 1 ? 'error' : 'load';
+					setTimeout( () => this.dispatchEvent( new ProgressEvent( type ) ) );
+				} );
+				try {
+					selectFile( f, 1, 1 );
+					expect( control.invalid ).toBe( true );
+					await vi.waitFor( () => expect( control.valid ).toBe( true ) );
+					await new Promise( r => setTimeout( r, 10 ) );
+				} finally {
+					read.mockRestore();
+				}
+				expect( control.value ).toBeNull();
+				expect( f.nativeElement.querySelector( 'xiri-file input[readonly]' ).value ).toBe( '' );
+				expect( TestBed.inject( XiriSnackbarService ).error ).toHaveBeenCalledExactlyOnceWith( 'File could not be read' );
+			} );
+
 			it( 'formatiert die Grenze lesbar in der aktiven Sprache', () => {
 				const { fixture: f, host: h } = createLocalizedFixture( 'en' );
 				h.fields.set( [ { id: 'f', type: 'file', max: 1536 } as XiriFormField ] );
