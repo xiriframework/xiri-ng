@@ -172,6 +172,8 @@ export class XiriStepperComponent implements OnInit {
 		else if ( button.action == 'prev' ) {
 			this.calls.forEach( c => c.unsubscribe() );
 			this.calls = [];
+			// Der abgebrochene Request meldet sich nicht mehr, der Schritt bliebe sonst gesperrt.
+			this.steps().forEach( s => s.check.set( false ) );
 
 			if ( this.stepper().selectedIndex != 0 ) {
 				for ( let i = this.stepper().selectedIndex - 1; i != 0; i-- ) {
@@ -223,6 +225,13 @@ export class XiriStepperComponent implements OnInit {
 				next: ( res: XiriStepperResponse | null ) => {
 
 					if ( res == null ) {
+						this.showError( stepCurrent, null );
+						return;
+					}
+
+					// Nur vorwärts; steps.length heißt fertig (goto).
+					if ( res.step && ( res.step <= current || res.step > steps.length ) ) {
+						console.error( 'xiri-stepper: invalid step in response', res.step );
 						this.showError( stepCurrent, null );
 						return;
 					}

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { Component, signal, viewChild } from '@angular/core';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { XiriStepperComponent, XiriStepperSettings } from './stepper.component';
 import { XiriDataService } from '../services/data.service';
 import { Location } from '@angular/common';
@@ -642,6 +642,67 @@ describe( 'XiriStepperComponent', () => {
 			for ( let i = 1; i < 5; i++ ) {
 				expect( component.steps()[ i ].load() ).toBe( true );
 			}
+		} );
+	} );
+
+	describe( 'Zustandsübergänge der Prüfung', () => {
+		const settle = async () => {
+			for ( let i = 0; i < 3; i++ ) {
+				await vi.advanceTimersByTimeAsync( 20 );
+				fixture.detectChanges();
+			}
+		};
+		const next = { text: 'Next', action: 'next', type: 'raised', default: true } as const;
+		const prev = { text: 'Back', action: 'prev', type: 'flat' } as const;
+
+		beforeEach( async () => {
+			vi.useFakeTimers();
+			createFixture( { url: 'test', steps: [ 1, 2, 3, 4 ].map( i => ( {
+				title: 'S' + i, fields: [ { id: 'f' + i, type: 'text', value: 'x' } ], buttons: [ prev, next ],
+			} ) ) } );
+			await settle();
+			mockDataService.post.mockReturnValueOnce( of( { step: 1 } ) );
+			component.clickButton( next );
+			await settle();
+			expect( component.stepper().selectedIndex ).toBe( 1 );
+		} );
+
+		it( 'gibt den Schritt wieder frei, wenn „Zurück“ die laufende Prüfung abbricht', async () => {
+			const pending = new Subject();
+			mockDataService.post.mockReturnValueOnce( pending );
+			component.clickButton( next );
+			expect( component.steps()[ 1 ].check() ).toBe( true );
+
+			component.clickButton( prev );
+			await settle();
+			expect( pending.observed ).toBe( false );
+			expect( component.steps()[ 1 ].check() ).toBe( false );
+
+			// wieder vor und erneut prüfen: nichts bleibt gesperrt
+			component.clickButton( next );
+			await settle();
+			mockDataService.post.mockReturnValueOnce( of( { step: 2 } ) );
+			component.clickButton( next );
+			await settle();
+			expect( component.stepper().selectedIndex ).toBe( 2 );
+		} );
+
+		it.each( [ 1, 9 ] )( 'zeigt einen Fehler, wenn die Antwort auf Schritt %i zeigt', async step => {
+			vi.spyOn( console, 'error' ).mockImplementation( () => undefined );
+			mockDataService.post.mockReturnValueOnce( of( { step } ) );
+			component.clickButton( next );
+			await settle();
+			expect( component.steps()[ 1 ].check() ).toBe( false );
+			expect( component.steps()[ 1 ].errorMsg() ).toBe( 'Unknown error' );
+			expect( component.stepper().selectedIndex ).toBe( 1 );
+		} );
+
+		it( 'schließt ab, wenn step hinter den letzten Schritt zeigt und goto mitkommt', async () => {
+			mockDataService.post.mockReturnValueOnce( of( { step: 4, goto: '/fertig' } ) );
+			component.clickButton( next );
+			await vi.advanceTimersByTimeAsync( 1000 );
+			expect( component.done() ).toBe( true );
+			expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith( '/fertig' );
 		} );
 	} );
 } );
