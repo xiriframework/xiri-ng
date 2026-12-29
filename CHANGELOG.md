@@ -7,6 +7,33 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A second form from the server no longer submits the values of the first.** When a form or dialog response replaced the
+  fields, `xiri-form` and the dialog kept the old values and validity until the user edited something.
+  `xiri-form-fields` now emits `formChange` once per field list.
+- **Server-side tables no longer drop search, paging or sorting while a request is running.** They reload once it has
+  finished. With `saveState`, the restored page and sorting are now loaded, not just displayed (one extra request).
+- **A filter change while an inline edit is being saved no longer blocks further edits.** The save runs to completion and
+  the table reloads afterwards.
+- **Inline edit: a late options response of the previous cell no longer touches the cell being edited.**
+- **Stepper: "Back" during a running check no longer leaves the step locked.** A response whose `step` does not point
+  forward shows an error instead of an endless spinner.
+- **Query: a filter that becomes valid within 300 ms after the start keeps its result.**
+- **Endless spinners** after a failed `xiri-treeselect` request, for a broken image in `xiri-imagetext`, and on a form button
+  that was clicked while the form was invalid.
+- **Dialog: content of type `component` is removed** when the next response is a form or `done`.
+- **Menu button: cancelling a dialog no longer stops the polling** started by another menu item.
+- **File field: a file that cannot be read is reported and clears the field** instead of locking the form. New optional
+  validation message `fileRead`.
+- **Table tree: "expand all" and "collapse all" during a search are no longer persisted**, like single toggles.
+
+### Changed
+
+- **Table tree: a reload keeps what the user expanded or collapsed**, also without `persistStateKey`; before, every reload
+  and poll reset it to the default. Only new nodes get the default state. `persistStateKey` is still needed to keep the
+  state beyond the lifetime of the table. A reload during a search no longer hides matches.
+
 ## [0.11.0]
 
 ### Fixed

@@ -37,7 +37,7 @@ export interface XiriTableTreeSettings {
 	parentIdField: string                    // row field holding the parent ID; null/undefined/0 = root
 	treeColumn?: string                      // column that renders the indentation; default: first column
 	collapseAllByDefault?: boolean           // default: false → tree starts fully expanded
-	persistStateKey?: string                 // localStorage key; without it no persistence
+	persistStateKey?: string                 // localStorage key; without it the state only survives reloads
 	showCounts?: boolean                     // "(5)" badge when collapsed; default: true
 	addSubHandler?: ( parentRow: XiriTableRow ) => void // when set → "+ sub" button per row (Angular consumers)
 	addSubUrl?: string                       // when set → "+ sub" button that navigates here ({id} placeholder)
@@ -263,6 +263,8 @@ export class XiriTableTreeService {
 	private expanded = new Set<XiriTreeId>();
 	private savedExpanded: Set<XiriTreeId> | null = null; // expand-state snapshot taken when a search starts
 	private searchActive = false;
+	private known: Set<XiriTreeId> | null = null; // expandable nodes seen so far; null = not built yet
+	private openNew = false; // new nodes start expanded
 
 	/** Whether tree mode is active for this table. */
 	get enabled(): boolean { return this.config !== null; }
@@ -277,20 +279,30 @@ export class XiriTableTreeService {
 		this.treeColumnId = config.treeColumn || firstColumnId;
 	}
 
-	/** Builds the tree from flat rows and initialises the expand-state. keyOf defaults to the raw tree-column value. */
+	/** Builds the tree from flat rows; the first build initialises the expand-state, later ones keep it. keyOf defaults to the raw tree-column value. */
 	build( rows: XiriTableRow[], keyOf: XiriTreeSortKey = row => row[ this.treeColumnId ] as string | number ): void {
 		if ( !this.config )
 			return;
 
 		this.roots = buildTree( rows, this.config.idField, this.config.parentIdField, keyOf );
 
-		const persisted = this.loadPersisted();
-		if ( persisted )
-			this.expanded = new Set( persisted );           // persisted state wins
-		else if ( this.config.collapseAllByDefault )
-			this.expanded = new Set();                       // opt-in: start collapsed
-		else
-			this.expanded = collectExpandableIds( this.roots ); // default: start fully expanded
+		if ( !this.known ) {
+			const persisted = this.loadPersisted();
+			this.known = new Set();
+			this.expanded = new Set( persisted ?? [] );      // persisted state wins
+			this.openNew = !persisted && !this.config.collapseAllByDefault; // default: start fully expanded
+			this.searchActive = false; // search typed before the first load: applySearch snapshots the state now
+		}
+		// Later builds (reload, poll) keep what the user expanded or collapsed; only new nodes get a state.
+		for ( const id of collectExpandableIds( this.roots ) ) {
+			if ( this.known.has( id ) )
+				continue;
+			this.known.add( id );
+			if ( this.openNew || this.searchActive )
+				this.expanded.add( id );
+			if ( this.openNew )
+				this.savedExpanded?.add( id );
+		}
 	}
 
 	/** Returns the visible rows: search projection when searching, otherwise the expand-state flatten. */
@@ -331,10 +343,7 @@ export class XiriTableTreeService {
 			this.expanded.delete( id );
 		else
 			this.expanded.add( id );
-		// Don't persist transient expand changes made while searching — savedExpanded holds the
-		// real state and is restored on reset.
-		if ( !this.searchActive )
-			this.persist();
+		this.persist();
 	}
 
 	expandAll(): void {
@@ -381,6 +390,10 @@ export class XiriTableTreeService {
 	}
 
 	private persist(): void {
+		// Don't persist transient expand changes made while searching — savedExpanded holds the
+		// real state and is restored on reset.
+		if ( this.searchActive )
+			return;
 		const key = this.storageKey();
 		if ( key )
 			this.localStorage.set( key, Array.from( this.expanded ) );

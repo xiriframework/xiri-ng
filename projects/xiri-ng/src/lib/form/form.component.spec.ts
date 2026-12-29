@@ -427,4 +427,57 @@ describe( 'XiriFormComponent', () => {
 			vi.useRealTimers();
 		} );
 	} );
+
+	describe( 'Zustandsübergänge', () => {
+		const settle = async () => {
+			for ( let i = 0; i < 3; i++ ) {
+				await vi.advanceTimersByTimeAsync( 20 );
+				fixture.detectChanges();
+			}
+		};
+		beforeEach( () => vi.useFakeTimers() );
+		afterEach( () => vi.useRealTimers() );
+
+		it( 'sendet nach einem zweiten Formular vom Server dessen Werte, nicht die des ersten', async () => {
+			const save: XiriButton = { text: 'Save', action: 'save', type: 'raised', default: true };
+			mockFormService.parse.mockReturnValue( { url: 'f1', buttons: [ save ], extra: {}, fields: [ { id: 'a', type: 'text', value: 'eins' } ] } );
+			mockFormService.get.mockReturnValue( of( {
+				url: 'f2', buttons: [ save ], extra: {}, fields: [ { id: 'b', type: 'text', value: '', required: true } ],
+			} ) );
+			createFixture();
+			await settle();
+			component.clickButton( save );
+			await settle();
+			// Gültigkeit kommt auch vom neuen Formular
+			expect( component.formValid ).toBe( false );
+
+			component.formFields()![ 0 ].control!.setValue( 'zwei' );
+			component.clickButton( save );
+			await settle();
+			expect( mockFormService.get.mock.calls.map( c => [ c[ 0 ], c[ 1 ] ] ) ).toEqual( [ [ 'f1', { a: 'eins' } ], [ 'f2', { b: 'zwei' } ] ] );
+		} );
+
+		it( 'sendet ein unverändertes zweites Formular mit dessen Startwerten', async () => {
+			const save: XiriButton = { text: 'Save', action: 'save', type: 'raised', default: true };
+			mockFormService.parse.mockReturnValue( { url: 'f1', buttons: [ save ], extra: {}, fields: [ { id: 'a', type: 'text', value: 'eins' } ] } );
+			mockFormService.get.mockReturnValue( of( { url: 'f2', buttons: [ save ], extra: {}, fields: [ { id: 'b', type: 'text', value: 'zwei' } ] } ) );
+			createFixture();
+			await settle();
+			component.clickButton( save );
+			await settle();
+			component.clickButton( save );
+			await settle();
+			expect( mockFormService.get.mock.calls[ 1 ][ 1 ] ).toEqual( { b: 'zwei' } );
+		} );
+
+		it( 'nimmt den Spinner vom Button, wenn das Formular ungültig ist', async () => {
+			const post: XiriButton = { text: 'P', action: 'post', type: 'raised', url: 'p' };
+			component.formValid = false;
+			component.clickButton( post );
+			expect( component.loadingButton() ).toBe( post );
+			await vi.advanceTimersByTimeAsync( 20 );
+			expect( component.loadingButton() ).toBeNull();
+			expect( mockFormService.get ).not.toHaveBeenCalled();
+		} );
+	} );
 } );

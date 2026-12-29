@@ -257,7 +257,7 @@ export class XiriTableComponent implements OnInit, OnDestroy {
 	sort = viewChild.required<MatSort>( MatSort );
 	table = viewChild.required<MatTable<XiriTableRow>>( MatTable );
 	loading = signal<boolean>( true );
-	// refresh:'table' während eines Loads: Der laufende Request kann vor der Änderung gestartet sein – nachholen.
+	// Reload während eines Loads vorgemerkt, siehe reloadOrQueue().
 	private refreshPending = signal( false );
 	// A reorder POST is in flight; blocks further drops until the table reloaded.
 	reordering = signal( false );
@@ -468,16 +468,13 @@ export class XiriTableComponent implements OnInit, OnDestroy {
 			this.paginator().page
 				.pipe( takeUntilDestroyed( this.destroyRef ) )
 				.subscribe( () => {
-					this.reload();
+					this.reloadOrQueue();
 				} );
 
 			if ( this.options.sort ) {
 				this.sort().sortChange
 					.pipe( takeUntilDestroyed( this.destroyRef ) )
-					.subscribe( () => {
-						this.paginator().firstPage();
-						this.reload();
-					} );
+					.subscribe( () => this.reloadFirstPage() );
 			}
 		}
 		
@@ -730,6 +727,22 @@ export class XiriTableComponent implements OnInit, OnDestroy {
 		this.loadData();
 	}
 
+	// Der laufende Request trägt den alten Stand (Seite, Sortierung, Suche oder vor der Änderung): nachholen statt verwerfen.
+	private reloadOrQueue(): void {
+		if ( this.loading() )
+			this.refreshPending.set( true );
+		else
+			this.reload();
+	}
+
+	// firstPage() lädt über das page-Event selbst, aber nur, wenn die Seite wechselt.
+	private reloadFirstPage(): void {
+		if ( this.paginator().hasPreviousPage() )
+			this.paginator().firstPage();
+		else
+			this.reloadOrQueue();
+	}
+
 	// Schedules the next auto-refresh reload and (re)starts the 1s countdown ticker.
 	private scheduleAutoRefresh( intervalMs: number ): void {
 		this.cancelAutoRefreshTimers();
@@ -768,8 +781,7 @@ export class XiriTableComponent implements OnInit, OnDestroy {
 		this.searchText = $event.trim().toLowerCase();
 
 		if ( this.options.serverSide ) {
-			this.paginator().firstPage();
-			this.reload();
+			this.reloadFirstPage();
 		} else if ( this.tree.enabled ) {
 			this.refreshTree();
 			if ( this.dataSource.paginator )
@@ -1245,10 +1257,8 @@ export class XiriTableComponent implements OnInit, OnDestroy {
 	refreshTable(): void {
 		if ( !this.settings().url )
 			this.refreshPanel();
-		else if ( this.loading() )
-			this.refreshPending.set( true );
 		else
-			this.reload();
+			this.reloadOrQueue();
 	}
 
 	private callReturn( result: unknown ) {

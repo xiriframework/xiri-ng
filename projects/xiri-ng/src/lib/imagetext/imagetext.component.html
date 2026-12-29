@@ -19,7 +19,7 @@
 		}
 		<div class="xiri-imagetext-content">
 			<mat-spinner [hidden]="!loading()" diameter="30"></mat-spinner>
-			<img [hidden]="loading()" (load)="loading.set(false)" [src]="settings().url" [alt]="settings().info" id="ximg"/>
+			<img [hidden]="loading()" (load)="loading.set(false)" (error)="loading.set(false)" [src]="settings().url" [alt]="settings().info" id="ximg"/>
 		</div>
 	</div>
 } @else {
@@ -39,7 +39,7 @@
 		</mat-card-header>
 		<mat-card-content>
 			<mat-spinner [hidden]="!loading()" diameter="30"></mat-spinner>
-			<img [hidden]="loading()" (load)="loading.set(false)" [src]="settings().url" [alt]="settings().info" id="ximg"/>
+			<img [hidden]="loading()" (load)="loading.set(false)" (error)="loading.set(false)" [src]="settings().url" [alt]="settings().info" id="ximg"/>
 		</mat-card-content>
 	</mat-card>
 }

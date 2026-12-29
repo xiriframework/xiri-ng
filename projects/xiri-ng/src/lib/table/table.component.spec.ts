@@ -3013,4 +3013,132 @@ describe( 'XiriTableComponent', () => {
 			expect( button( 'export-excel' ) ).toBeNull();
 		} );
 	} );
+
+	describe( 'Zustandsübergänge beim Laden', () => {
+		const fields = [ { id: 'name', name: 'Name' } ];
+		const options = { serverSide: true, search: true, itemsPerPage: 50 };
+		let requests: Subject<unknown>[];
+		const answer = ( i: number ) => {
+			requests[ i ].next( { data: [ { id: i, name: 'n' + i } ], totalCount: 500 } );
+			fixture.detectChanges();
+		};
+		const payloads = () => mockDataService.post.mock.calls.map( c => c[ 1 ] as Record<string, unknown> );
+
+		beforeEach( () => {
+			requests = [];
+			mockDataService.post.mockReset().mockImplementation( () => {
+				const s = new Subject<unknown>();
+				requests.push( s );
+				return s;
+			} );
+		} );
+
+		it( 'holt Suche, Seite und Sortierung nach, die während eines Loads kamen, mit einem Request', () => {
+			createFixture( { url: 'srv', fields, options } );
+			component.searchDo( 'abc' );
+			component.sort().sort( { id: 'name', start: 'desc', disableClear: false } );
+			expect( requests.length ).toBe( 1 );
+			answer( 0 );
+			expect( payloads().slice( 1 ) ).toEqual( [ { _page: 0, _pageSize: 50, _search: 'abc', _sort: 'name', _sortDir: 'desc' } ] );
+			answer( 1 );
+			expect( requests.length ).toBe( 2 );
+		} );
+
+		it( 'lädt bei Suche und Sortierung von Seite 2 aus je genau einmal', () => {
+			createFixture( { url: 'srv', fields, options } );
+			answer( 0 );
+			component.paginator().nextPage();
+			answer( 1 );
+			component.searchDo( 'abc' );
+			answer( 2 );
+			expect( payloads().slice( 2 ) ).toEqual( [ { _page: 0, _pageSize: 50, _search: 'abc' } ] );
+
+			component.paginator().nextPage();
+			answer( 3 );
+			component.sort().sort( { id: 'name', start: 'asc', disableClear: false } );
+			answer( 4 );
+			expect( payloads().slice( 4 ) ).toEqual( [ { _page: 0, _pageSize: 50, _search: 'abc', _sort: 'name', _sortDir: 'asc' } ] );
+		} );
+
+		it( 'lädt mit saveState die gespeicherte Seite und Sortierung, nicht nur deren Anzeige', () => {
+			mockSessionStorage.getTimeout.mockReturnValue( { pageIndex: 2, pageSize: 50, filter: '', sort: 'name', sortDirection: 'desc' } );
+			createFixture( { url: 'srv', fields, options: { ...options, saveState: true, saveStateId: 'x' } } );
+			answer( 0 );
+			answer( 1 );
+			expect( component.paginator().pageIndex ).toBe( 2 );
+			expect( payloads().at( -1 ) ).toMatchObject( { _page: 2, _sort: 'name', _sortDir: 'desc' } );
+			expect( requests.length ).toBe( 2 );
+		} );
+	} );
+
+	describe( 'Zustandsübergänge beim Inline-Edit', () => {
+		const settings: XiriTableSettings = {
+			url: 'tb', hasFilter: true,
+			fields: [
+				{ id: 'name', name: 'Name', editable: true },
+				{ id: 'art', name: 'Art', editable: true, editableOptionsUrl: 'opts' },
+			],
+			options: { editUrl: 'edit' },
+		};
+		let save: Subject<unknown>;
+
+		const startSave = () => {
+			save = new Subject<unknown>();
+			mockDataService.post.mockImplementation( ( url: string ) =>
+				url === 'edit' ? save : of( { data: [ { id: 1, name: 'alt', art: 'x' } ] } ) );
+			createFixture( settings );
+			const row = component.dataSource.data[ 0 ], column = component.displayedColumns[ 0 ];
+			component.startInlineEdit( row, column );
+			component.setEditValue( row, column, 'neu' );
+			component.saveInlineEdit( row, column );
+			host.filterData.set( { x: 1 } );
+			fixture.detectChanges();
+			expect( component.dataSource.data[ 0 ] ).not.toBe( row );
+			expect( save.observed ).toBe( true );
+			mockResponseHandler.handle.mockClear();
+		};
+		const canEdit = () => {
+			component.startInlineEdit( component.dataSource.data[ 0 ], component.displayedColumns[ 0 ] );
+			return component.savingCell() === null && component.editingCell()?.field === 'name';
+		};
+
+		it( 'speichert trotz Filterwechsel zu Ende, lädt neu und sperrt nichts', () => {
+			startSave();
+			save.next( { done: true } );
+			expect( mockResponseHandler.handle ).toHaveBeenCalledWith( { done: true, refresh: 'table' }, expect.anything() );
+			expect( canEdit() ).toBe( true );
+		} );
+
+		it( 'lädt nicht zusätzlich, wenn die Antwort selbst schon einen Refresh auslöst', () => {
+			startSave();
+			save.next( { done: true, refresh: 'table' } );
+			expect( mockResponseHandler.handle ).toHaveBeenCalledTimes( 1 );
+		} );
+
+		it( 'meldet einen Speicherfehler nach dem Filterwechsel und sperrt nichts', () => {
+			startSave();
+			save.error( { error: { error: 'Save failed' } } );
+			expect( mockSnackbar.error ).toHaveBeenCalledWith( 'Save failed' );
+			expect( component.editingCell() ).toBeNull();
+			expect( canEdit() ).toBe( true );
+		} );
+
+		it.each( [ 'Erfolg', 'Fehler' ] )( 'lässt eine späte Options-Antwort (%s) der vorigen Zelle die neue nicht anfassen', kind => {
+			const opts = new Subject<unknown>();
+			mockDataService.get.mockReturnValue( opts );
+			mockDataService.post.mockReturnValue( of( { data: [ { id: 1, name: 'alt', art: 'x' } ] } ) );
+			createFixture( settings );
+			const row = component.dataSource.data[ 0 ];
+			component.startInlineEdit( row, component.displayedColumns[ 1 ] );
+			component.startInlineEdit( row, component.displayedColumns[ 0 ] );
+			expect( component.editableOptionsLoading() ).toBe( false );
+			if ( kind === 'Erfolg' )
+				opts.next( [ { value: 'a', label: 'A' } ] );
+			else
+				opts.error( { status: 500 } );
+			expect( component.editingCell() ).toEqual( { row, field: 'name' } );
+			expect( component.loadedEditableOptions() ).toEqual( [] );
+			expect( mockSnackbar.error ).not.toHaveBeenCalled();
+		} );
+	} );
 } );

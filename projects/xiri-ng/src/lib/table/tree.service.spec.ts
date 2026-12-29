@@ -276,6 +276,61 @@ describe( 'XiriTableTreeService', () => {
 		expect( service.applySearch( null ).map( r => r.name ) ).toEqual( [ 'Graz', 'Orphan', 'Wien' ] );
 	} );
 
+	it.each( [ 'expandAll', 'collapseAll' ] as const )( 'does not persist %s during a search', action => {
+		service.init( { idField: 'id', parentIdField: 'parentId', treeColumn: 'name', persistStateKey: 'demo3' }, 'name' );
+		service.build( sampleRows() );
+		service.applySearch( byName( 'Wien' ) );
+		service[ action ]();
+		expect( mockLocalStorage[ 'xiri-tree-state-demo3' ] ).toBeUndefined();
+	} );
+
+	describe( 'rebuild (reload, poll)', () => {
+		const settings = { idField: 'id', parentIdField: 'parentId', treeColumn: 'name' };
+		const names = () => service.visibleRows().map( r => r.name );
+		const withNewBranch = () => [ ...sampleRows(), { id: 90, parentId: null, name: 'Linz' }, { id: 91, parentId: 90, name: 'Urfahr' } ];
+
+		it( 'keeps collapsed nodes collapsed without persistStateKey', () => {
+			service.init( settings, 'name' );
+			service.build( sampleRows() );
+			service.collapseAll();
+			service.build( sampleRows() );
+			expect( names() ).toEqual( [ 'Graz', 'Orphan', 'Wien' ] );
+		} );
+
+		it( 'expands new nodes by default', () => {
+			service.init( settings, 'name' );
+			service.build( sampleRows() );
+			service.collapseAll();
+			service.build( withNewBranch() );
+			expect( names() ).toEqual( [ 'Graz', 'Linz', 'Urfahr', 'Orphan', 'Wien' ] );
+		} );
+
+		it( 'keeps new nodes collapsed with collapseAllByDefault', () => {
+			service.init( { ...settings, collapseAllByDefault: true }, 'name' );
+			service.build( sampleRows() );
+			service.build( withNewBranch() );
+			expect( names() ).toEqual( [ 'Graz', 'Linz', 'Orphan', 'Wien' ] );
+		} );
+
+		it( 'does not hide matches when a reload happens during a search', () => {
+			service.init( { ...settings, collapseAllByDefault: true }, 'name' );
+			service.build( sampleRows() );
+			service.applySearch( byName( 'Inzersdorf' ) );
+			service.build( withNewBranch() );
+			expect( service.applySearch( byName( 'Inzersdorf' ) ).map( r => r.name ) ).toEqual( [ 'Wien', 'Favoriten', 'Inzersdorf' ] );
+			expect( service.applySearch( byName( 'Urfahr' ) ).map( r => r.name ) ).toEqual( [ 'Linz', 'Urfahr' ] );
+			expect( service.applySearch( null ).map( r => r.name ) ).toEqual( [ 'Graz', 'Linz', 'Orphan', 'Wien' ] );
+		} );
+
+		it( 'restores the start state after a search typed before the first load', () => {
+			service.init( settings, 'name' );
+			service.applySearch( byName( 'Wien' ) );
+			service.build( sampleRows() );
+			service.applySearch( byName( 'Wien' ) );
+			expect( service.applySearch( null ).some( r => r.name === 'Inzersdorf' ) ).toBe( true );
+		} );
+	} );
+
 	it( 'resolves the +sub url with the {id} placeholder', () => {
 		service.init( { idField: 'id', parentIdField: 'parentId', addSubUrl: '/Group/Add?parent={id}' }, 'name' );
 		service.build( sampleRows() );

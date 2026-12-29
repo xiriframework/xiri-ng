@@ -157,8 +157,10 @@ export class XiriFormComponent implements OnInit {
 		setTimeout( () => {
 			if ( this.formValid )
 				this.send( data );
-			else
+			else {
+				this.loadingButton.set( null );
 				this.checkSubject.next();
+			}
 		}, 10 );
 	}
 	

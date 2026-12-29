@@ -252,6 +252,9 @@ export class XiriButtonComponent implements OnDestroy {
 		} );
 
 		this.dialogRef.afterClosed().pipe( takeUntilDestroyed( this.destroyRef ) ).subscribe( result => {
+			// Menü: ein abgebrochener Dialog darf das Polling eines früheren Eintrags nicht beenden.
+			if ( !result && this.polling() )
+				return;
 			this.processResult( result );
 		} );
 	}

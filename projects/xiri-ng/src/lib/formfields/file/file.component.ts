@@ -19,6 +19,7 @@ import { Subject } from "rxjs";
 import { FocusMonitor } from "@angular/cdk/a11y";
 import { XiriFormField } from "../field.interface";
 import { XiriLocaleService } from '../../services/locale.service';
+import { XiriSnackbarService } from '../../services/snackbar.service';
 import { MatIcon } from '@angular/material/icon';
 import { MatIconButton } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
@@ -70,6 +71,7 @@ export class XiriFileComponent implements ControlValueAccessor, MatFormFieldCont
 	private _elementRef = inject<ElementRef<HTMLElement>>( ElementRef );
 	private cdr = inject( ChangeDetectorRef );
 	private localeService = inject( XiriLocaleService );
+	private snackbar = inject( XiriSnackbarService );
 	
 	
 	static nextId = 0;
@@ -304,7 +306,22 @@ export class XiriFileComponent implements ControlValueAccessor, MatFormFieldCont
 				this.stateChanges.next();
 				this.cdr.markForCheck();
 			}, false );
-			
+
+			// Ohne diesen Zweig bliebe der Wert undefined und das Formular gesperrt, obwohl der Dateiname dasteht.
+			reader.addEventListener( "error", () => {
+				if ( generation !== this.readGeneration )
+					return;
+
+				this.readGeneration++; // die übrigen Reader dieser Auswahl verwerfen
+				this.currentFiles = [];
+				fieldFiles?.setValue( null );
+				fieldText?.setValue( null );
+				this.onChange( this.value );
+				this.snackbar.error( this.localeService.fileReadMessage() );
+				this.stateChanges.next();
+				this.cdr.markForCheck();
+			} );
+
 			reader.readAsDataURL( file );
 		}
 		

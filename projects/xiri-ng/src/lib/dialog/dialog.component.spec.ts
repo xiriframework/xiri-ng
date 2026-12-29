@@ -747,4 +747,42 @@ describe( 'XiriDialogComponent', () => {
 			expect( mockDataService.get ).toHaveBeenCalledTimes( 2 );
 		} );
 	} );
+
+	describe( 'Zustandsübergänge', () => {
+		const formOf = ( url: string, id: string, value: string ) => ( {
+			url, buttons: [ { text: 'Save', action: 'save', type: 'raised', default: true } ], fields: [ { id, type: 'text', value } ],
+		} );
+		const settle = async () => {
+			for ( let i = 0; i < 3; i++ ) {
+				await vi.advanceTimersByTimeAsync( 20 );
+				fixture.detectChanges();
+			}
+		};
+		beforeEach( () => vi.useFakeTimers() );
+
+		it( 'sendet nach einem zweiten Formular vom Server dessen Werte, nicht die des ersten', async () => {
+			mockDataService.get.mockReturnValue( of( formOf( 'f1', 'a', 'eins' ) ) );
+			mockDataService.post.mockReturnValue( of( formOf( 'f2', 'b', 'zwei' ) ) );
+			createComponent( { type: 'load', url: 'f0' } );
+			await settle();
+			component.clickButton( component.buttons()[ 0 ] );
+			await settle();
+			component.clickButton( component.buttons()[ 0 ] );
+			await settle();
+			expect( mockDataService.post.mock.calls.slice( 0, 2 ) ).toEqual( [ [ 'f1', { a: 'eins' } ], [ 'f2', { b: 'zwei' } ] ] );
+		} );
+
+		it.each( [
+			[ 'form', formOf( 'f2', 'b', 'x' ) ],
+			[ 'done', { done: true } ],
+		] )( 'räumt den Inhalt vom Typ component ab, wenn %s folgt', async ( _name, response ) => {
+			mockDataService.get.mockReturnValue( of( { type: 'component', content: [], buttons: [ { text: 'Weiter', action: 'post', url: 'x' } ] } ) );
+			mockDataService.post.mockReturnValue( of( response ) );
+			createComponent( { type: 'load', url: 'f0' } );
+			expect( component.componentData() ).toEqual( [] );
+			component.clickButton( component.buttons()[ 0 ] );
+			await vi.advanceTimersByTimeAsync( 20 );
+			expect( component.componentData() ).toBeNull();
+		} );
+	} );
 } );

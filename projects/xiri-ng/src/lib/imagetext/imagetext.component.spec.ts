@@ -131,4 +131,15 @@ describe( 'XiriImagetextComponent', () => {
 
 		expect( img.hidden ).toBe( false );
 	} );
+
+	it.each( [ false, true ] )( 'zeigt bei einem kaputten Bild keinen Spinner mehr (compact: %s)', compact => {
+		host.settings.update( s => ( { ...s, compact } ) );
+		fixture.detectChanges();
+		const img: HTMLImageElement = fixture.nativeElement.querySelector( 'img#ximg' );
+		img.dispatchEvent( new Event( 'error' ) );
+		fixture.detectChanges();
+
+		expect( fixture.nativeElement.querySelector( 'mat-spinner' ).hidden ).toBe( true );
+		expect( img.hidden ).toBe( false );
+	} );
 } );

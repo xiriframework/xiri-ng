@@ -275,7 +275,7 @@ export interface XiriTableTreeSettings {
   parentIdField: string;                    // Zeilen-Feld mit Parent-ID; null/undefined/0 → Root
   treeColumn?: string;                      // welche Spalte die Einrückung rendert; Default: erste Spalte
   collapseAllByDefault?: boolean;           // Default: false → Tree startet voll ausgeklappt
-  persistStateKey?: string;                 // localStorage-Key (xiri-tree-state-<key>); ohne Key keine Persistenz
+  persistStateKey?: string;                 // localStorage-Key (xiri-tree-state-<key>); ohne Key überlebt der Zustand Reloads, aber nicht die Tabelle
   showCounts?: boolean;                     // "(5)" bei collapsed; Default: true
   addSubHandler?: (parentRow: any) => void; // gesetzt → "+ Sub"-Button pro Zeile (Angular-Consumer)
   addSubUrl?: string;                       // gesetzt → "+ Sub"-Button navigiert hierhin ({id}-Platzhalter)

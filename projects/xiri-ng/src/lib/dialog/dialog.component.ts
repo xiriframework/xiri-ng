@@ -222,6 +222,7 @@ export class XiriDialogComponent implements OnDestroy {
 			this.buttons.set( res.buttons );
 			this.type.set( res.type ? res.type : 'form' );
 			this.extra = res.extra || {};
+			this.componentData.set( null );
 
 			if ( this.type() == 'form' ) {
 				( inFields as XiriFormField[] ).forEach( ( origField: XiriFormField ) => {
@@ -275,6 +276,7 @@ export class XiriDialogComponent implements OnDestroy {
 			this.dialogRef.disableClose = true;
 			this.done.set( true );
 			this.formFields.set( null );
+			this.componentData.set( null );
 
 			this.type.set( '' );
 			setTimeout( () => {
