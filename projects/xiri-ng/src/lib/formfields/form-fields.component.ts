@@ -556,6 +556,8 @@ export class XiriFormFieldsComponent implements OnInit {
 
 			// Neue Feldliste: alte Render-Kopien und Patch-Stände gehören zum vorherigen Formular.
 			this.formGeneration++;
+			// Der Parent kennt sonst nur Werte und Gültigkeit des vorherigen Formulars.
+			this._initialEmitDone = false;
 			this.patchedClones.clear();
 			this.lastPatch.clear();
 
