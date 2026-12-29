@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { Component, signal } from '@angular/core';
+import { By } from '@angular/platform-browser';
 import { XiriButtonComponent, XiriButton, XiriButtonResult, XiriButtonResponse } from './button.component';
 import { XiriDataService } from '../services/data.service';
 import { XiriDownloadService } from '../services/download.service';
@@ -639,6 +640,29 @@ describe('XiriButtonComponent', () => {
 
 			vi.advanceTimersByTime(2000);
 			expect(mockDataService.get).toHaveBeenCalledWith('/status');
+		});
+
+		it('lässt laufendes Polling weiterlaufen, wenn ein weiterer Menü-Dialog abgebrochen wird', () => {
+			vi.useFakeTimers();
+			const dialogs: AfterClosedSubject[] = [new Subject(), new Subject(), new Subject()];
+			let opened = 0;
+			mockDialog.open.mockImplementation(() => ({ afterClosed: () => dialogs[opened++], close: vi.fn() }));
+			mockDataService.get.mockReturnValue(of({ done: true, poll: 1000, pollUrl: '/status' }));
+			const button = fixture.debugElement.query(By.directive(XiriButtonComponent)).componentInstance as XiriButtonComponent;
+			const open = () => button.openMenuDialog(new MouseEvent('click'), { action: 'dialog', url: '/d' });
+
+			open();
+			dialogs[0].next({ done: true, poll: 1000, pollUrl: '/status' });
+			open();
+			dialogs[1].next(null);
+			vi.advanceTimersByTime(2000);
+			expect(mockDataService.get).toHaveBeenCalledTimes(2);
+
+			// eine echte Antwort löst das Polling weiterhin ab
+			open();
+			dialogs[2].next({ done: true });
+			vi.advanceTimersByTime(5000);
+			expect(mockDataService.get).toHaveBeenCalledTimes(2);
 		});
 
 		it('should show backend-defined poll text in the button', () => {
