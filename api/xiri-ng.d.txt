@@ -676,6 +676,7 @@ class XiriLocaleService :: chatLabels(): XiriChatLabels;
 class XiriLocaleService :: constructor();
 class XiriLocaleService :: dateToUnix(date: Date): number;
 class XiriLocaleService :: duplicate: string;
+class XiriLocaleService :: fileReadMessage(): string;
 class XiriLocaleService :: formatNumber(value: number, webformat?: string): string;
 class XiriLocaleService :: maxFileSizeMessage(bytes: number): string;
 class XiriLocaleService :: maxRows(max: number): string;
@@ -2471,6 +2472,7 @@ interface XiriUrl :: path: string;
 interface XiriUrl :: queryParams: Params;
 interface XiriValidationMessages
 interface XiriValidationMessages :: duplicate?: string;
+interface XiriValidationMessages :: fileRead?: string;
 interface XiriValidationMessages :: invalidEmail: string;
 interface XiriValidationMessages :: invalidFormat: string;
 interface XiriValidationMessages :: maxDate: (date: string) => string;

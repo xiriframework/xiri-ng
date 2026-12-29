@@ -7,6 +7,8 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.11.1]
+
 ### Fixed
 
 - **A second form from the server no longer submits the values of the first.** When a form or dialog response replaced the
