@@ -30,9 +30,9 @@ export function exportSheet( fields: XiriTableField[], rows: XiriTableRow[] ): X
 	];
 }
 
-// CSV formula injection guard, same rule as Go sanitizeExportValue: a plain number ("-12,50") is no formula.
+// CSV formula injection guard, same rule as Go sanitizeExportValue: a plain number ("-12,50") or a lone "-" is no formula.
 function protect( s: string ): string {
-	return !/^[+-]?[0-9][0-9.,]*$/.test( s ) && /^[=+\-@\t\r\n]/.test( s ) ? '\'' + s : s;
+	return !/^(-|[+-]?[0-9][0-9.,]*)$/.test( s ) && /^[=+\-@\t\r\n]/.test( s ) ? '\'' + s : s;
 }
 
 /** CSV like the Go export: UTF-8 BOM, ";" separator, locale decimal sign, no thousands separator; text always quoted. */

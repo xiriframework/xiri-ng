@@ -38,6 +38,9 @@ describe( 'table export', () => {
 	it( 'toCsv: Text mit reiner Zahl ungeschützt', () =>
 		expect( toCsv( [ [ '-12,50', '-1.234,56', '+1234', '-1e5' ] ], true ) ).toBe( '\uFEFF"-12,50";"-1.234,56";"+1234";"\'-1e5"\n' ) );
 
+	it( 'toCsv: einzelnes "-" als Platzhalter ungeschützt', () =>
+		expect( toCsv( [ [ '-', '+', '--' ] ], true ) ).toBe( '\uFEFF"-";"\'+";"\'--"\n' ) );
+
 	// Eine xlsx-Textzelle ist nie eine Formel; ein Apostroph stünde nur sichtbar im Wert.
 	it( 'toXlsx: Zahl als Zahl, Text ohne Apostroph', async () => {
 		const files = unzipSync( new Uint8Array( await ( await toXlsx( [ [ '-Preis' ], [ 3.5 ], [ '-x' ], [ '-12,50' ] ] ) ).arrayBuffer() ) );

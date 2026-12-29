@@ -9,6 +9,7 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **CSV export: a lone `-` (empty date) no longer gets a `'` prefix.** Same rule as xiri-go.
 - **`xiri-linechart` uses `color` from its settings** for lines without their own colour (xiri-go `LineChart.Color`);
   it was ignored before.
 - **`goto` and `refresh: "page"` keep query and fragment.** The response handler (also the `refresh: "table"` fallback
