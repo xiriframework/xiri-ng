@@ -21,6 +21,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **Table chips and the description-list badge use the same status colours as `xiri-status`.** Colour names with a status
+  meaning (`red`/`warn`/`error`, `yellow`/`orange`/`warning`, `green`/`success`, `blue`/`info`, the greys/`neutral`) map
+  to the status tokens, all others keep their hue. The badge is now a tinted pill instead of coloured text. New names:
+  `info`, `warning`, `neutral`. The JSON contract is unchanged.
+- **Development dependencies updated** to Angular 22.3.4, Material/CDK 22.3.5, eslint 10.17, vitest 5.1.2, sass 1.109 and
+  other minor versions; fixes all `npm audit` findings. Peer dependencies unchanged.
 - **Stability policy from 1.0** (README "Stability"). `release.sh` stops when the public API loses lines from
   `api/xiri-ng.d.txt` without a major bump; `npm run api:update` refreshes the file.
 
@@ -30,6 +36,10 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`xiri-table`: "Keine Treffer" empty state.** A table that is empty while its search or a filter of the surrounding
+  `xiri-query` is active shows "Keine Treffer" with a "Filter zurücksetzen" button (clears search and query filters)
+  instead of `emptyState`/`textNoData`. New exports: `XIRI_QUERY_HOST` and `XiriQueryHost`.
+- **Forms focus the first invalid field** after a failed submit and after server field errors. Hidden fields are skipped.
 - **Dev warning for unknown `data` keys.** In dev mode `xiri-dyncomponent` warns once per type and key when a
   component's `data` contains a key the xiri-go schema does not know (`xiri: stat.data.foo ist unbekannt`).
   Component types without a schema (host-app types) stay silent.
